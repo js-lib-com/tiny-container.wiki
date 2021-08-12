@@ -1,15 +1,17 @@
-## Glossary
-<dl>
-<dt>Container</dt>
-<dd>A package supplying services for managed classes.</dd>
-<dt>Managed Class</dt>
-<dd>Class managed by container.</dd>
-<dt>Net Class</dt>
-<dd>Managed class annotated as @Remote</dd>
-<dt>Managed Method</dt>
-<dd>Method belonging to a managed class</dd>
-<dt>Net Method</dt>
-<dd>Managed method annotated as @Remote or belonging to a net class</dd>
-<dt>Managed Instance</dt>
-<dd>Instance of a managed class, created by container as opposite by new operator</dd>
-</dl>
+### Container
+A package supplying services for managed classes.
+
+### Managed Class
+Class managed by container.
+
+### Net Class
+Managed class annotated as @Remote.
+
+### Managed Method
+Method belonging to a managed class.
+
+### Net Method
+Managed method annotated as @Remote or belonging to a net class.
+
+### Managed Instance
+Instance of a managed class, created by container as opposite by new operator.

@@ -1,4 +1,3 @@
-## Managed Instance Retrieval
 Instance retrieval is the process of obtaining a managed instance, be it from container caches or fresh created.
 
 1. obtain a managed class key based on interface class and optional instance name,

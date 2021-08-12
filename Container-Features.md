@@ -1,4 +1,3 @@
-## Container Features
 Here is a quick list of services provided by Tiny Container:
 
 ### Declarative implementation binding for managed classes.

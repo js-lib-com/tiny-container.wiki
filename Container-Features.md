@@ -4,7 +4,7 @@ Here is a quick list of services provided by Tiny Container:
 Managed class has interface used by caller to invoke methods on managed instance. Managed instance is create by factory instead of new operator. The actual implementation is declared into application descriptor and bound at application start. Implementation bind cannot be hot changed.
 
 ### Life span management for managed instances, e.g. application, thread or local scope.
-A new managed instance can be created at every request or can be reused from a cache, depending on managed class scope. Scope is declared on managed class declaration. New managed instance are created by `js.container.ManagedClass` but life span is controlled by `js.container.Container` class.
+A new managed instance can be created at every request or can be reused from a cache, depending on managed class scope. Scope is declared on managed class declaration. New managed instance are created by `js.container.ManagedClass` but life span is controlled by [Container](https://www.javadoc.io/static/com.js-lib/tiny-container/1.0.0/index.html?js/container/Container.html) class.
 
 ### External configuration of managed instances from application descriptor.
 If a managed instance implements `js.lang.Configurable` interface container takes care to configure it from application descriptor section. Every managed class has an alias into application descriptor that identify configurable section.

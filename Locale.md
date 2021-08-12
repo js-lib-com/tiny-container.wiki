@@ -1,4 +1,3 @@
-## Locale
 Locale sensitive applications should handle locale detection and content localization. For locale detection there are next options:
 
 - `HeaderLocale` - request header `Accept-Language`

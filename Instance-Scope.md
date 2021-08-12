@@ -1,4 +1,3 @@
-## Instance Scope
 Here are instance scopes supported by current implementation. Although <code>SESSION</code> is listed, it is actually implemented by subclass.
 
 | Scope | Description |

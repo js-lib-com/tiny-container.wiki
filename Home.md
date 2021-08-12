@@ -25,7 +25,7 @@ Tiny Container is heavily based on Servlet Container - does not try to hide this
   
 ```
   
-Tiny Container uses inversion of control and dependency injection and provides declarative services for managed methods. It is implemented as a package that at its core has three classes: {@link js.container.Container}, {@link js.container.ManagedClass} and {@link js.container.ManagedMethod}. Managed classes are in charge with managed instances creation, container takes care of managed instances life span, aka scope, whereas managed methods deal with actual method execution. Container also implements application context interface, {@link js.core.AppContext}, used by application code to access Tiny Container services.
+Tiny Container uses inversion of control and dependency injection and provides declarative services for managed methods. It is implemented as a package that at its core has three classes: `js.container.Container`, `js.container.ManagedClass` and `js.container.ManagedMethod`. Managed classes are in charge with managed instances creation, container takes care of managed instances life span, aka scope, whereas managed methods deal with actual method execution. Container also implements application context interface, `js.core.AppContext`, used by application code to access Tiny Container services.
 
 ```
     +-------------------------------------------------------------------+
@@ -52,23 +52,23 @@ Here is a quick list of services provided by Tiny Container:
     <dt>Declarative implementation binding for managed classes.</dt>
     <dd>Managed class has interface used by caller to invoke methods on managed instance. Managed instance is create by factory instead of new operator. The actual implementation is declared into application descriptor and bound at application start. Implementation bind cannot be hot changed.</dd>
     <dt>Life span management for managed instances, e.g. application, thread or local scope.</dt>
-    <dd>A new managed instance can be created at every request or can be reused from a cache, depending on managed class scope. Scope is declared on managed class declaration. New managed instance are created by {@link js.container.ManagedClass} but life span is controlled by {@link js.container.Container} class.</dd>
+    <dd>A new managed instance can be created at every request or can be reused from a cache, depending on managed class scope. Scope is declared on managed class declaration. New managed instance are created by js.container.ManagedClass but life span is controlled by js.container.Container class.</dd>
     <dt>External configuration of managed instances from application descriptor.</dt>
-    <dd>If a managed instance implements {@link js.lang.Configurable} interface container takes care to configure it from application descriptor section. Every managed class has an alias into application descriptor that identify configurable section.</dd>
+    <dd>If a managed instance implements js.lang.Configurable interface container takes care to configure it from application descriptor section. Every managed class has an alias into application descriptor that identify configurable section.</dd>
     <dt>Managed life cycle for managed instances with application scopes.</dt>
-    <dd>For managed instances implementing {@link js.lang.ManagedLifeCycle} interface container invokes post-create and pre-destroy methods after managed instance creation, respective before destroying. Managed life cycle is supported only by managed classes with application scope.</dd>
+    <dd>For managed instances implementing js.lang.ManagedLifeCycle interface container invokes post-create and pre-destroy methods after managed instance creation, respective before destroying. Managed life cycle is supported only by managed classes with application scope.</dd>
     <dt>Declarative transactions, both mutable and immutable.</dt>
-    <dd>A managed class can be marked as transactional, see {@link js.container.annotation.Transactional} annotation. Container creates a Java Proxy handler and execute managed method inside transaction boundaries.</dd>
+    <dd>A managed class can be marked as transactional, see js.container.annotation.Transactional annotation. Container creates a Java Proxy handler and execute managed method inside transaction boundaries.</dd>
     <dt>Dependency injection for fields and constructor parameters.</dt>
-    <dd>Current container supports two types of dependency injection: field injection using {@link js.container.annotation.Inject} annotation and constructor injection. Injected instance should be managed instance on its turn; is not possible to inject POJO instances.</dd>
+    <dd>Current container supports two types of dependency injection: field injection using js.container.annotation.Inject annotation and constructor injection. Injected instance should be managed instance on its turn; is not possible to inject POJO instances.</dd>
     <dt>Managed classes static fields initialization from application descriptor.</dt>
-    <dd>Inject value objects declared in application descriptor into static fields from managed class implementation. Container uses {@link js.converter.Converter} to convert string to value type. Of course static field should not be final.</dd>
+    <dd>Inject value objects declared in application descriptor into static fields from managed class implementation. Container uses js.converter.Converter to convert string to value type. Of course static field should not be final.</dd>
     <dt>Authenticated remote access to managed methods; authentication occurs at method invocation.</dt>
-    <dd>A method annotated with, or owned by a class annotated with {@link js.container.annotation.Remote} is named net method and is accessible from remote. Remote access is controller by {@link js.container.annotation.Public} and {@link js.container.annotation.Private} annotations. A private net method can be accessed only after authentication.</dd>
+    <dd>A method annotated with, or owned by a class annotated with js.container.annotation.Remote is named net method and is accessible from remote. Remote access is controller by js.container.annotation.Public and `js.container.annotation.Private` annotations. A private net method can be accessed only after authentication.</dd>
     <dt>Declarative asynchronous execution mode for long running logic, executed in separated thread.</dt>
-    <dd>If a managed method is annotated with {@link js.container.annotation.Asynchronous} container creates a separated thread and execute method asynchronously. Asynchronous method should return void.</dd>
+    <dd>If a managed method is annotated with `js.container.annotation.Asynchronous` container creates a separated thread and execute method asynchronously. Asynchronous method should return void.</dd>
     <dt>Method invocation listeners. There are interceptors for before, after and around method invocation.</dt>
-    <dd>Invocation listeners provide a naive, but still useful AOP. There is {@link js.container.annotation.Intercepted} annotation for tagging methods - declaring join points, and related interface to be implemented by interceptors, aka AOP advice. See {@link js.container.Interceptor} interface for sample usage.</dd>
+    <dd>Invocation listeners provide a naive, but still useful AOP. There is `js.container.annotation.Intercepted` annotation for tagging methods - declaring join points, and related interface to be implemented by interceptors, aka AOP advice. See `js.container.Interceptor` interface for sample usage.</dd>
     <dt>Method instrumentation. Uses {@link js.container.InvocationMeter} to monitor method invocations.</dt>
     <dd>Every managed method has a meter that updates internal counters about execution time, invocation and exceptions count. Invocation meter interface is used to collect counter values. Instrumentation manager, {@link js.container.Observer}, collects periodically all managed methods counters and create report on system logger.</dd>
   </dl>
@@ -114,7 +114,7 @@ Container declared transactions are implemented by this class, see ASCII diagram
 
 ```
                      +--------------------+  new  +-------------+  new  +---------+
-                     | TransactionManager +-------&gt; Transaction +-------&gt; Session |
+                     | TransactionManager +-------< Transaction +-------< Session |
                      +---------+----------+       +-------------+       +---------+
                                |
                         +------v------+        
@@ -125,11 +125,11 @@ Container declared transactions are implemented by this class, see ASCII diagram
                                |
                 container      |                          TransactionContext  
                 +--------------v--------------+  store    +----------------------+
-  invoke -------&gt; tx = tm.createTransaction   +-----------> TLS&lt;Session&gt;         |
-         &lt;---+  |                             |           +------+------^--------+    
+  invoke -------< tx = tm.createTransaction   +-----------> TLS<Session>         |
+         <---+  |                             |           +------+------^--------+    
              |  |    instance                 |                  |      |         
              |  |    +----------------------+ |  uses            |      | 
-             |  |    | context              &lt;-+------------------+      | 
+             |  |    | context              <-+------------------+      | 
              |  |    +----------|-----------+ |                         |
              |  |    | method               | |                         |
              |  |    | context.getSession() | |                         |
@@ -164,25 +164,25 @@ Extreme separation of concerns: no business logic allowed on client and no view-
 ## Locale
 Locale sensitive applications should handle locale detection and content localization. For locale detection there are next options:
 
-- <code>HeaderLocale</code> - request header <code>Accept-Language</code>
-- <code>PathLocale</code> - locale code embedded into request path after servlet context: <code>http://host/site/en/index.htm</code>
-- <code>CookieLocale</code> - locale code kept on cookies: experimental
-- <code>UserLocale</code> - locale code is part of user profile managed by application code: experimental
+- `HeaderLocale` - request header `Accept-Language`
+- `PathLocale` - locale code embedded into request path after servlet context: `http://host/site/en/index.htm`
+- `CookieLocale` - locale code kept on cookies: experimental
+- `UserLocale` - locale code is part of user profile managed by application code: experimental
  
 `HeaderLocale` should be used only if `PathLocale` is not present.
  
 A locale sensitive application should declare {@link js.web.LocaleFilter} into deployment descriptor. If application does not use locale settings, locale filter should not be declared. Locale filter is used by framework to detect if application is locale sensitive.
 
 ```
-	&lt;filter&gt;
-		&lt;filter-name&gt;locale-filter&lt;/filter-name&gt;
-		&lt;filter-class&gt;js.web.LocaleFilter&lt;/filter-class&gt;
-	&lt;/filter&gt;
-	&lt;filter-mapping&gt;
-		&lt;filter-name&gt;locale-filter&lt;/filter-name&gt;
-		&lt;url-pattern&gt;/en/*&lt;/url-pattern&gt;
-		&lt;url-pattern&gt;/iw/*&lt;/url-pattern&gt;
-	&lt;/filter-mapping&gt;
+	<filter>
+		<filter-name>locale-filter</filter-name>
+		<filter-class>js.web.LocaleFilter</filter-class>
+	</filter>
+	<filter-mapping>
+		<filter-name>locale-filter</filter-name>
+		<url-pattern>/en/*</url-pattern>
+		<url-pattern>/iw/*</url-pattern>
+	</filter-mapping>
 ```
 
 Locale filter mapping should declare all supported languages.
@@ -201,7 +201,7 @@ For completeness here are application deployment steps, excerpt from spec:
 - Instantiate an instance of each event listener identified by a <code>listener</code> element in the deployment descriptor.
 - For instantiated listener instances that implement ServletContextListener, call the contextInitialized() method.
 - Instantiate an instance of each filter identified by a <code>filter</code> element in the deployment descriptor and call each filter instance’s init() method.
-- Instantiate an instance of each servlet identified by a <code>servlet</code> element that includes a <code>load-on-startup</code> element in the order defined by the load-onstartup element values, and call each servlet instance’s init() method.
+- Instantiate an instance of each servlet identified by a `servlet` element that includes a `load-on-startup` element in the order defined by the load-onstartup element values, and call each servlet instance’s init() method.
 
 ## Deployment Descriptor
 

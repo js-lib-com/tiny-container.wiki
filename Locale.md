@@ -7,7 +7,7 @@ Locale sensitive applications should handle locale detection and content localiz
  
 `HeaderLocale` should be used only if `PathLocale` is not present.
  
-A locale sensitive application should declare {@link js.web.LocaleFilter} into deployment descriptor. If application does not use locale settings, locale filter should not be declared. Locale filter is used by framework to detect if application is locale sensitive.
+A locale sensitive application should declare `js.web.LocaleFilter` into deployment descriptor. If application does not use locale settings, locale filter should not be declared. Locale filter is used by framework to detect if application is locale sensitive.
 
 ```
 	<filter>

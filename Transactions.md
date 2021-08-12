@@ -1,4 +1,3 @@
-## Transactions
 Container declared transactions are implemented by this class, see ASCII diagram. For this uses service provided by external implementation via `TransactionManager` interface.
 
 

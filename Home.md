@@ -74,6 +74,8 @@ Here is a quick list of services provided by Tiny Container:
   </dl>
   
 Here are instance scopes supported by current implementation. Although <code>SESSION</code> is listed, it is actually implemented by subclass.
+| Scope | Description |
+|-------|-------------|
 | APPLICATION | Application level singleton; one instance per application. Once created, instances with APPLICATION scope last for entire application life span and are destroyed just before application exit. |
 | THREAD| Thread local storage. When declaring thread is destroyed local storage is freed and THREAD managed instance is garbage collected. |
 | LOCAL | Local scope creates always a new instance that last till declaring code block exit. |
@@ -100,7 +102,7 @@ Instance retrieval is the process of obtaining a managed instance, be it from co
 Tiny Container is federalized. It does not have a central HTTP requests dispatcher but instead uses standard deployment descriptor to map servlets of different kinds.
 
 ## Transactions
-Container declared transactions are implemented by this class, see ASCII diagram. For this uses service provided by external implementation via {@link TransactionManager} interface.
+Container declared transactions are implemented by this class, see ASCII diagram. For this uses service provided by external implementation via `TransactionManager` interface.
 
 
 1. ContainerProxyHandler invokes createTransaction on TransactionManager

@@ -81,6 +81,3 @@ Here are instance scopes supported by current implementation. Although <code>SES
 | LOCAL | Local scope creates always a new instance that last till declaring code block exit. |
 | SESSION | Stateful across a single HTTP session. Managed instance is stored on HTTP session attribute; when HTTP session expires, attribute is removed and SESSION managed instance becomes candidate for GC. |
   
-## Separation of Concerns
-Extreme separation of concerns: no business logic allowed on client and no view-control logic allowed on server.
-

@@ -80,24 +80,7 @@ Here are instance scopes supported by current implementation. Although <code>SES
 | THREAD| Thread local storage. When declaring thread is destroyed local storage is freed and THREAD managed instance is garbage collected. |
 | LOCAL | Local scope creates always a new instance that last till declaring code block exit. |
 | SESSION | Stateful across a single HTTP session. Managed instance is stored on HTTP session attribute; when HTTP session expires, attribute is removed and SESSION managed instance becomes candidate for GC. |
-
-
   
-## Arguments and Value
-
-```
-   HTTP Request                    HTTP Response
-  +----------------------+        +---------------+
-  | PathArgs ? QueryArgs |        | StatusCode    |
-  +----------------------+        +---------------+
-  | HeaderArgs           |        | HeaderValue   |
-  | Accept               |        |               |
-  +----------------------+        +---------------+
-  | ContentType          |        | ContentType   |
-  | BodyArgs             |        | BodyValue     |
-  +----------------------+        +---------------+
-```
-
 ## Separation of Concerns
 Extreme separation of concerns: no business logic allowed on client and no view-control logic allowed on server.
 

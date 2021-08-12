@@ -81,9 +81,6 @@ Here are instance scopes supported by current implementation. Although <code>SES
 | LOCAL | Local scope creates always a new instance that last till declaring code block exit. |
 | SESSION | Stateful across a single HTTP session. Managed instance is stored on HTTP session attribute; when HTTP session expires, attribute is removed and SESSION managed instance becomes candidate for GC. |
 
-## Request Routing
-Tiny Container is federalized. It does not have a central HTTP requests dispatcher but instead uses standard deployment descriptor to map servlets of different kinds.
-
 ## Transactions
 Container declared transactions are implemented by this class, see ASCII diagram. For this uses service provided by external implementation via `TransactionManager` interface.
 

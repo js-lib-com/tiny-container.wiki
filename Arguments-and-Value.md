@@ -1,4 +1,3 @@
-## Arguments and Value
 
 ```
    HTTP Request                    HTTP Response

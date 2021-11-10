@@ -3,7 +3,7 @@ Used to mark a session bean method as an asynchronous method or to designate all
 ```
 import javax.ejb.Asynchronous;
 
-public class AppService {
+public class Service {
 	@Asynchronous
 	public void process() { }
 }

@@ -1,8 +1,8 @@
 # Tiny Container
 Light weight Java EE compliant, modular container for solutions where size and code reuse matters. 
 
-## Code Reuse
-Code reuse is promoted by reducing application dependencies; in fact one can create a functional application using only Java SE and Tiny Container services exposed by standard JEE annotations. Of course for complex applications third party dependencies are required.
+## Business Code Reuse
+Business code reuse is promoted by reducing application dependencies; in fact one can create a functional application using only Java SE and Tiny Container services exposed by standard JEE annotations. Of course for complex applications third party dependencies are required.
 
 ![](images/app-dependencies.png)
 

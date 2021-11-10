@@ -1,5 +1,7 @@
+Annotations are used by business code to declare container services. 
+
 | Annotation | Description |
-|-----|-----|
+|------------|-------------|
 | [@Asynchronous](Asynchronous-Annotation) | Used to mark a session bean method as an asynchronous method or to designate all business methods of a session bean class as asynchronous. |
 | [@Inject](Inject-Annotation) | Identifies injectable constructors, methods, and fields. May apply to static as well as instance members. |
 | [@PostConstruct](PostConstruct-Annotation) | The PostConstruct annotation is used on a method that needs to be executed after dependency injection is done to perform any initialization. |

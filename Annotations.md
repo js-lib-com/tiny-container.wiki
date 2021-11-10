@@ -1,9 +1,11 @@
-- [@Asynchronous](Asynchronous-Annotation)
-- [@Inject](Inject-Annotation)
-- [@PostConstruct](PostConstruct-Annotation)
-- [@PreDestroy](PreDestroy-Annotation)
-- [@Remote](Remote-Annotation)
-- [@Resource](Resource-Annotation)
-- [@RolesAllowed](RolesAllowed-Annotation)
-- [@Schedule](Schedule-Annotation)
-- [@Startup](Startup-Annotation)
+| Annotation | Description |
+|-----|-----|
+| [@Asynchronous](Asynchronous-Annotation) | Used to mark a session bean method as an asynchronous method or to designate all business methods of a session bean class as asynchronous. |
+| [@Inject](Inject-Annotation) | Identifies injectable constructors, methods, and fields. May apply to static as well as instance members. |
+| [@PostConstruct](PostConstruct-Annotation) | The PostConstruct annotation is used on a method that needs to be executed after dependency injection is done to perform any initialization. |
+| [@PreDestroy](PreDestroy-Annotation) | The PreDestroy annotation is used on methods as a callback notification to signal that the instance is in the process of being removed by the container. |
+| [@Remote](Remote-Annotation) | Declares the remote business interface(s) for a session bean. |
+| [@Resource](Resource-Annotation) | The Resource annotation marks a resource that is needed by the application.  |
+| [@RolesAllowed](RolesAllowed-Annotation) | Specifies the list of roles permitted to access method(s) in an application. |
+| [@Schedule](Schedule-Annotation) | Schedule a timer for automatic creation with a timeout schedule based on a cron-like time expression. |
+| [@Startup](Startup-Annotation) | Mark a singleton bean for eager initialization during the application startup sequence. |

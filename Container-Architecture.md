@@ -8,8 +8,8 @@ Container core and its modules plus third party dependencies.
 | Module | Description |
 |--------|-------------|
 | [SPI](SPI-Module) | Service Provider Interface |
-| [CDI](CDI-Module.md) | Container Dependencies Injection |
-| [Core](Container-Core.md) | Tiny Container micro kernel |
+| [CDI](CDI-Module) | Container Dependencies Injection |
+| [Core](Container-Core) | Tiny Container micro kernel |
 | Web | Java servlet and HTTP-RMI remote access to application services |
 | REST | REST access to application services |
 | MVC | Model View Controller framework for legacy applications |

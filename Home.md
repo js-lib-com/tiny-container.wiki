@@ -48,7 +48,7 @@ public class AppService {
 Since application consumes container services via Java standard annotations it can replace Tiny Container without source code changes. There is no direct dependencies from application to Tiny Container implementation.
 
 ## Embedded
-Tiny Container is designed to be embedded into standalone applications. Because it is so small it can be distributed in application archive.
+Tiny Container is designed to be embedded into standalone applications. Because it is so small it can be distributed in application archive. Business logic from backend can be migrated to standalone application whit no change. `AppService` from above code sample is copied as it is into a console application.
 
 ```
 public class Main {
@@ -56,15 +56,15 @@ public class Main {
 		AppContainer.create(new Module()).getInstance(Main.class).execute();
 	}
 
-	private final IService service;
+	private final AppService service;
 
 	@Inject
-	private Main(IService service) {
+	private Main(AppService service) {
 		this.service = service;
 	}
 
 	private void execute() throws Exception {
-		service.business();
+		service.process();
 	}
 }	
 ```

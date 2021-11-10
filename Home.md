@@ -63,8 +63,8 @@ public class Main {
 }	
 ```
 
-![](../images/container-concept.png)
+![](images/container-concept.png)
 
 ---
 
-![](../images/cdi-collaboration.png)
+![](images/cdi-collaboration.png)

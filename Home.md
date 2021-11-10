@@ -2,7 +2,7 @@
 Light weight Java EE compliant, modular container for solutions where size and code reuse matters. It is designed for backend services consumed by mobile and [PWA](https://en.wikipedia.org/wiki/Progressive_web_application) applications.
 
 ## Business Code Reuse
-Business code reuse is promoted by reducing application dependencies; in fact one can create a functional application using only Java SE and Tiny Container services exposed by standard JEE annotations. Of course for complex applications third party dependencies are required.
+Business code reuse is promoted by reducing business services dependencies; in fact one can create a functional service using only Java SE and Tiny Container services exposed by standard JEE annotations. Of course for complex applications third party dependencies are required.
 
 ![](images/app-dependencies.png)
 

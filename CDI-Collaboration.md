@@ -1,4 +1,5 @@
-njector keeps track of registered bindings. A binding  is a mapping between an instance key and a provider.  Binding are loaded at injector creation.
+# CDI Collaboration
+Injector keeps track of registered bindings. A binding  is a mapping between an instance key and a provider.  Binding are loaded at injector creation.
 
 There two kinds of providers: provisioning and scope providers. Provisioning providers are those that actually create instances. Scope providers uses a cache for instance reuse , giving instances a certain life span.
 

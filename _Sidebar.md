@@ -5,7 +5,7 @@
 - Extensions
 
 - Internals
-  - [container architecture](Container-Architecture)
+  - [Container Architecture](Container-Architecture)
   - [Container Core](Container-Core)
   - Modules
     - [SPI](SPI-Module)

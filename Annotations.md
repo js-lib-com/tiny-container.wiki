@@ -1,4 +1,4 @@
-Annotations are used by business code to declare container services. Depending on their type, annotations apply to classes and / or members: constructors, methods or fields. Also some annotations may have attributes some may not, in which case are named mark annotations.
+Annotations are used by business code to declare container services. Depending on their type, annotations apply to classes and / or members: constructors, methods or fields. Also some annotations may have attributes some may not, in which case they are named mark annotations.
 
 | Annotation | Description |
 |------------|-------------|

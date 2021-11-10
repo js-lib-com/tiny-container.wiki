@@ -67,5 +67,9 @@ public class Main {
 }	
 ```
 
-## Modularity
+## Services Modularity
+Container intercepts client requests for business services adding configured container services. Except for very few built-in services, all container services are provided by extension modules that can be included on application dependencies list only when needed. It is also possible to integrate external services using service adapters.
+
 ![](images/container-concept.png)
+
+For external services application uses only adapter API and there is no direct dependency.

@@ -72,4 +72,4 @@ Container intercepts client requests for business services adding configured con
 
 ![](images/container-concept.png)
 
-For external services application uses only adapter API and there is no direct dependency.
+For external services application uses only adapter API and there is no direct dependency. For modules description see [container architecture](Container-Architecture.md)

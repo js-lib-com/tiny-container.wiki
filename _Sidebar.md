@@ -1,6 +1,8 @@
 [Home](Home)
 
 - User's Guide
+  - [Overview](Home)
+  - [Annotations](Annotations)
 
 - Extensions
 

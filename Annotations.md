@@ -1,5 +1,7 @@
 Annotations are used by business code to declare container services. Depending on their type, annotations apply to classes and / or members: constructors, methods or fields. Also some annotations may have attributes some may not, in which case they are named mark annotations.
 
+There are annotations that can be applied to both classes and member; if applied to class all members are considered annotated.
+
 | Annotation | Description |
 |------------|-------------|
 | [@Asynchronous](Asynchronous-Annotation) | Used to mark a session bean method as an asynchronous method or to designate all business methods of a session bean class as asynchronous. |

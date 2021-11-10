@@ -1,5 +1,7 @@
 # CDI Module
+CDI - Container Dependencies Injection is the container adapter for external dependency injection.
 
 ---
 
-[container architecture](Container-Architecture)
+- [Container Architecture](Container-Architecture)
+- [Home](Home)

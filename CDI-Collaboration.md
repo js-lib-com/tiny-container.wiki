@@ -5,7 +5,7 @@ There two kinds of providers: provisioning and scope providers. Provisioning pro
 Provisioning providers generates events when create a new instance. To catch provision events one should create a `ProvisionListener`.
 
 
-![](https://github.com/js-lib-com/tiny-container/blob/development/docs/cdi-collaboration.png)
+![](images/cdi-collaboration.png)
 
 
 Ultimately, when business method ask container to create a new instance, container invoke a provider from injector. But container need to know when a new instance is created so that to run instance post construction processor.

@@ -45,6 +45,7 @@ public class AppService {
 
 Since application consumes container services via Java standard annotations it can replace Tiny Container without source code changes. There is no direct dependencies from application to Tiny Container implementation.
 
+## Embedded
 Tiny Container is designed to be embedded into standalone applications. Because it is so small it can be distributed in application archive.
 
 ```

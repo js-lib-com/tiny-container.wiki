@@ -11,6 +11,4 @@
   - [Container Core](Container-Core)
   - [Modules](Modules)
 
-
-
-
+[Glossary](Glossary)

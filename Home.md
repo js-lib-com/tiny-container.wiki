@@ -64,7 +64,3 @@ public class Main {
 ```
 
 ![](images/container-concept.png)
-
----
-
-![](images/cdi-collaboration.png)

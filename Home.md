@@ -49,6 +49,8 @@ public class AppService {
 Tiny Container is designed to be embedded into standalone applications. Because it is so small it can be distributed in application archive. Business logic from backend can migrate to standalone application with no changes. `AppService` from above code sample is copied as it is into a console application.
 
 ```
+import js.tiny.container.AppContainer;
+
 public class Main {
 	public static void main(String... args) throws Exception {
 		AppContainer.create(new Module()).getInstance(Main.class).execute();
@@ -66,6 +68,8 @@ public class Main {
 	}
 }	
 ```
+
+Unfortunately console applications have a dependency on Tiny Container: `import js.tiny.container.AppContainer;`, that cannot be avoided. But is the only one.
 
 ## Services Modularity
 Container intercepts client requests for business services adding configured container services. Except for very few built-in services, all container services are provided by extension modules that can be included on application dependencies list only when needed. It is also possible to integrate external services using service adapters.

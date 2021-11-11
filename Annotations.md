@@ -2,6 +2,8 @@ Annotations are the only means for business code to declare container services. 
 
 There are annotations that can be applied to both classes and member; if applied to class all members are considered annotated.
 
+Almost all annotations are provided by Java SE or EE. There are couple of extension annotations specific to Tiny Container but are optional. In fact for code portability is recommended to use only Java standard annotations. This way business code can migrate without changes to alternative containers.
+
 | Annotation | Description |
 |------------|-------------|
 | [@Asynchronous](Asynchronous-Annotation) | Used to mark a session bean method as an asynchronous method or to designate all business methods of a session bean class as asynchronous. |

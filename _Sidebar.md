@@ -5,8 +5,7 @@
   - [Annotations](Annotations)
 
 - Runtimes
-    - Apache Tomcat
-      - [Overview](Tomcat-Integration)
+    - [Apache Tomcat](Tomcat-Integration)
       - [Context Parameters](Tomcat-Context-Parameter)
       - [Environment](Tomcat-Environment)
       - [Security](Tomcat-Security)

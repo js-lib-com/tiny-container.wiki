@@ -6,10 +6,10 @@
 
 - Runtimes
     - Apache Tomcat
-      [Overview](Tomcat-Integration)
-      [Context Parameters](Tomcat-Context-Parameter)
-      [Environment](Tomcat-Environment)
-      [Security](Tomcat-Security)
+      - [Overview](Tomcat-Integration)
+      - [Context Parameters](Tomcat-Context-Parameter)
+      - [Environment](Tomcat-Environment)
+      - [Security](Tomcat-Security)
 
     - Tiny Server
 

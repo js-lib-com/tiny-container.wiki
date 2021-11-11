@@ -1,9 +1,9 @@
 
 ```xml
 <Realm className="org.apache.catalina.realm.JNDIRealm"
-  connectionURL="ldap://sndc01.eonsn.ro/DC=eonsn,DC=ro"
-  connectionName="CN=ammsbind,OU=Service Accounts,OU=CS,OU=MT,DC=eonsn,DC=ro"
-  connectionPassword="Start123$"
+  connectionURL="ldap://dc.company.com/DC=company,DC=com"
+  connectionName="CN=user,OU=Service Accounts,DC=company,DC=com"
+  connectionPassword="password"
   userSearch="(&amp;(userPrincipalName={0}@eonsn.ro)(objectClass=user))"
   userSubtree="true"
   referrals="follow"

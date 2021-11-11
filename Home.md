@@ -5,6 +5,8 @@ Usually business services are consumed by remote clients. For this, business ser
 
 Being so small Tiny Container is well suited for embedded systems with limited resources like [Raspberry Pi](https://www.raspberrypi.org/), micro-services or as wrapper to isolate business code from deployment runtimes: applications or web servers, cloud services or even embed into standalone applications.
 
+Tiny Container is highly modular; its architecture resemble mico-kernel pattern. It has a core from couple classes and container service modules loaded at runtime with standard Java service loader.
+
 ## Business Code Reuse
 Business code reuse is promoted by reducing business services dependencies; in fact one can create a functional service using only Java SE and Tiny Container services exposed by standard JEE annotations. Of course for complex applications third party dependencies are required.
 

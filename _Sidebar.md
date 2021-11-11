@@ -2,6 +2,8 @@
 
 - User's Guide
   - [Overview](Home)
+  - [Web Applications](Web-App-Guide)
+  - [Console Applications](Console-App-Guide)
   - [Annotations](Annotations)
 
 - Runtimes

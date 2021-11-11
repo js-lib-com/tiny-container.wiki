@@ -1,6 +1,8 @@
 ## Tiny Container
 Tiny Container is a light weight Java EE compliant, modular container for solutions where size and code reuse matters. It is designed for backend business services consumed by smart clients like mobile and [PWA](https://en.wikipedia.org/wiki/Progressive_web_application) applications. Tiny Container intercepts calls for business services and add cross-cutting services; one can see it as an alternative to [AOP](https://en.wikipedia.org/wiki/Aspect-oriented_programming).
 
+![](images/container-concept.png)
+
 Usually business services are consumed by remote clients. For this, business services are exposed for remote access via built-in connectors for [HTTP-RMI](HTTP-RMI) and REST. Adding a new protocol is matter to write a more or less simple connector.
 
 Being so small Tiny Container is well suited for embedded systems with limited resources like [Raspberry Pi](https://www.raspberrypi.org/), micro-services or as wrapper to isolate business code from deployment runtimes: applications or web servers, cloud services or even embed into standalone applications.
@@ -79,6 +81,6 @@ Unfortunately console applications have a dependency on Tiny Container: `import 
 ## Services Modularity
 Container intercepts client requests for business services adding configured container services. Except for very few built-in services, all container services are provided by extension modules that can be included on application dependencies list only when needed. It is also possible to integrate external services using service adapters.
 
-![](images/container-concept.png)
+![](images/container-services.png)
 
 For external services application uses only adapter API and there is no direct dependency. For modules description see [container architecture](Container-Architecture)

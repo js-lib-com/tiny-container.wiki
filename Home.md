@@ -79,8 +79,10 @@ public class Main {
 Unfortunately console applications have a dependency on Tiny Container: `import js.tiny.container.AppContainer;`, that cannot be avoided. But is the only one.
 
 ## Services Modularity
-Container intercepts client requests for business services adding configured container services. Except for very few built-in services, all container services are provided by extension modules that can be included on application dependencies list only when needed. It is also possible to integrate external services using service adapters.
+Tiny Container intercepts client requests for business services adding configured container services. Except for very few built-in services, all container services are provided by extension modules that can be included on application dependencies list only when needed. Container service modules are loaded at runtime with standard Java service loader.
+
+Tiny Container can also integrate external services using service adapters. For external services business code depends only on adapter API and there is no direct dependency.
 
 ![](images/container-services.png)
 
-For external services application uses only adapter API and there is no direct dependency. For modules description see [container architecture](Container-Architecture)
+For modules description see [container modules](Modules)

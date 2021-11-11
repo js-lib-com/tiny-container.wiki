@@ -46,7 +46,7 @@ public class AppService {
 ```
 
 ## Embedded
-Tiny Container is designed to be embedded into standalone applications. Because it is so small it can be distributed in application archive. Business logic from backend can be migrated to standalone application whit no change. `AppService` from above code sample is copied as it is into a console application.
+Tiny Container is designed to be embedded into standalone applications. Because it is so small it can be distributed in application archive. Business logic from backend can migrate to standalone application with no changes. `AppService` from above code sample is copied as it is into a console application.
 
 ```
 public class Main {

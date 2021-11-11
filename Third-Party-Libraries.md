@@ -6,7 +6,7 @@ Libraries used by Tiny Container can be grouped into:
 
 Except files upload from Apache all libraries are provided by [java(script) project](https://github.com/js-lib-com).
 
-Because of modular nature of Tiny Container the list of third party dependencies of an application depends on actual used modules. Here is the complete libraries list of the current Tiny Container implementation:
+Because of modular nature of Tiny Container, the list of third party dependencies of an application depends on actual used modules. Here is the complete libraries list of the current Tiny Container implementation:
 
 | Library | Version | Description |
 |---------|---------|-------------|

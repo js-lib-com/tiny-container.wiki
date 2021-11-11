@@ -1,5 +1,5 @@
 ## Tiny Container
-Tiny Container is a light weight Java EE compliant, modular container for solutions where size and code reuse matters. It intercepts business services calls and add cross-cutting services; one can see it as an alternative to [AOP](https://en.wikipedia.org/wiki/Aspect-oriented_programming).
+Tiny Container is a light weight Java EE compliant, modular container for solutions where size and code reuse matters. It is designed for backend business services consumed by smart clients like mobile and [PWA](https://en.wikipedia.org/wiki/Progressive_web_application) applications. Tiny Container intercepts calls for business services and add cross-cutting services; one can see it as an alternative to [AOP](https://en.wikipedia.org/wiki/Aspect-oriented_programming).
 
 It is designed for backend business services consumed by mobile and [PWA](https://en.wikipedia.org/wiki/Progressive_web_application) applications. For this, business services are exposed for remote access via built-in connectors for [HTTP-RMI](HTTP-RMI) and REST. Adding a new protocol is matter to write a more or less simple connector.
 

@@ -8,7 +8,7 @@ Business code reuse is promoted by reducing business services dependencies; in f
 
 ![](images/app-dependencies.png)
 
-This code snippet is functional and has no dependency on Tiny Container. It can be moved without changes into another application server.
+This code snippet is functional and has no dependency on Tiny Container. It can be moved without changes into another applications server.
 
 ```
 import javax.annotation.PostConstruct;
@@ -44,8 +44,6 @@ public class AppService {
 	private void timer() { }
 }
 ```
-
-Since application consumes container services via Java standard annotations it can replace Tiny Container without source code changes. There is no direct dependencies from application to Tiny Container implementation.
 
 ## Embedded
 Tiny Container is designed to be embedded into standalone applications. Because it is so small it can be distributed in application archive. Business logic from backend can be migrated to standalone application whit no change. `AppService` from above code sample is copied as it is into a console application.

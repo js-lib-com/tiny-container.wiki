@@ -14,7 +14,7 @@
 
 - Extensions
 
-- Internals
+- Implementation Details
   - [Container Architecture](Container-Architecture)
   - [Container Core](Container-Core)
   - [Modules](Modules)

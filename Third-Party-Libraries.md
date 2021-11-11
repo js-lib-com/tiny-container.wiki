@@ -1,3 +1,11 @@
+Libraries used by Tiny Container:
+- utility classes providing common functionality,
+- set of simplified APIs,
+- injector based on Java Inject API,
+- Apache files upload.
+
+Except files upload from Apache all libraries are provided by java(script) project.
+
 | Library | Description |
 |---------|-------------|
 | [j(s) Commons](https://github.com/js-lib-com/commons) | Common Java functionality for `j(s)-lib` ecosystem. |

@@ -52,6 +52,7 @@ Tiny Container is designed to be embedded into standalone applications. Because 
 
 ```
 import js.tiny.container.AppContainer;
+import javax.inject.Inject;
 
 public class Main {
 	public static void main(String... args) throws Exception {

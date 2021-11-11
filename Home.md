@@ -1,5 +1,5 @@
 ## Tiny Container
-Light weight Java EE compliant, modular container for solutions where size and code reuse matters. It is designed for backend services consumed by mobile and [PWA](https://en.wikipedia.org/wiki/Progressive_web_application) applications. For this, business services are exposed for remote access via built-in connectors for [HTTP-RMI](HTTP-RMI) and REST. Adding a new protocol is matter to write a more or less simple connector.
+Tiny Container is a light weight Java EE compliant, modular container for solutions where size and code reuse matters. It is designed for backend business services consumed by mobile and [PWA](https://en.wikipedia.org/wiki/Progressive_web_application) applications. For this, business services are exposed for remote access via built-in connectors for [HTTP-RMI](HTTP-RMI) and REST. Adding a new protocol is matter to write a more or less simple connector.
 
 Beeing so small Tiny Container is well suited for micro-services or as wrapper to isolate business code from deployment runtimes: applications or web servers, cloud services or even embed into standalone applications.
 

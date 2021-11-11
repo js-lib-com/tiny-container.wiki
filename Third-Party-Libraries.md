@@ -1,4 +1,4 @@
-Libraries used by Tiny Container:
+Libraries used by Tiny Container can be grouped into:
 - utility classes providing common functionality,
 - set of simplified APIs,
 - injector based on Java Inject API,

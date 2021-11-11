@@ -78,6 +78,37 @@ public class Main {
 
 Unfortunately console applications have a dependency on Tiny Container: `import js.tiny.container.AppContainer;`, that cannot be avoided. But is the only one.
 
+And if this dependency realy bother one can confine it only on application boostrap class, by spliting above main class in two.
+
+```
+import js.tiny.container.AppContainer;
+
+public class Main {
+	public static void main(String... args) throws Exception {
+		AppContainer.create(new Module()).getInstance(MainService.class).execute();
+	}
+}	
+```
+
+Separated main service without Tiny Container depedency.
+
+```
+import javax.inject.Inject;
+
+public class MainService {
+	private final AppService service;
+
+	@Inject
+	private Main(AppService service) {
+		this.service = service;
+	}
+
+	public void execute() throws Exception {
+		service.process();
+	}
+}	
+```
+
 ## Services Modularity
 Tiny Container intercepts client requests for business services adding configured container services. Except for very few built-in services, all container services are provided by extension modules that can be included on application dependencies list only when needed. Container service modules are loaded at runtime with standard Java service loader.
 

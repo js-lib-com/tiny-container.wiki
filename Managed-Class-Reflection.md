@@ -19,6 +19,7 @@ public class AppService {
 }
 ```
 
+## Working Example
 Here is a real world, but simplified example of how reflection is used, in this particular case on HTTP-RMI servlet. 
 
 On HTTP request we have information about business method to invoke: service class name, method name and invocation arguments, serialized by order.

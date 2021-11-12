@@ -36,17 +36,17 @@ public class HttpRmiServlet {
 	private final ArgumentsReaderFactory argumentsReaderFactory;
 	private final ValueWriterFactory valueWriterFactory;
 
-	public void service(HttpServletRequest httpRequest, HttpServletResponse httpResponse) {
-		String serviceName = getInterfaceName(httpRequest);
-		String methodName = getMethodName(httpRequest);
+	public void service(HttpServletRequest request, HttpServletResponse response) {
+		String serviceName = getInterfaceName(request);
+		String methodName = getMethodName(request);
 
 		Class<?> serviceClass = Classes.forOptionalName(serviceName);
 		IManagedClass<?> managedClass = container.getManagedClass(serviceClass);
 		IManagedMethod managedMethod = managedClass.getManagedMethod(methodName);
 
-		Type[] formalParameters = managedMethod.getParameterTypes();
-		ArgumentsReader argumentsReader = argumentsReaderFactory.getArgumentsReader(httpRequest, formalParameters);
-		Object[] arguments = argumentsReader.read(httpRequest, formalParameters);
+		Type[] parameters = managedMethod.getParameterTypes();
+		ArgumentsReader argumentsReader = argumentsReaderFactory.getArgumentsReader(request, parameters);
+		Object[] arguments = argumentsReader.read(request, formalParameters);
 
 		Object instance = container.getInstance(managedClass);
 		Object value = managedMethod.invoke(instance, arguments);
@@ -56,7 +56,7 @@ public class HttpRmiServlet {
 		httpResponse.setContentType(contentType.getValue());
 
 		ValueWriter valueWriter = valueWriterFactory.getValueWriter(contentType);
-		valueWriter.write(httpResponse, value);
+		valueWriter.write(response, value);
 	}
 }
 ```

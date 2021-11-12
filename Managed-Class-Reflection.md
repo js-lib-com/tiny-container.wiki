@@ -31,19 +31,6 @@ From managed method we get the formal parameter types, as defined by method sign
 Method invocation returned value is serialized back to client via HTTP response.
 
 ```Java
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-
-import js.tiny.container.http.ContentType;
-import js.tiny.container.http.encoder.ArgumentsReader;
-import js.tiny.container.http.encoder.ArgumentsReaderFactory;
-import js.tiny.container.http.encoder.ValueWriter;
-import js.tiny.container.http.encoder.ValueWriterFactory;
-
-import js.tiny.container.servlet.ITinyContainer;
-import js.tiny.container.spi.IManagedClass;
-import js.tiny.container.spi.IManagedMethod;
-
 public class HttpRmiServlet {
 	private transient ITinyContainer container;
 	private final ArgumentsReaderFactory argumentsReaderFactory;

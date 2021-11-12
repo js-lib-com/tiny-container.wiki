@@ -19,7 +19,9 @@ public class AppService {
 }
 ```
 
-Here is how reflection is used on HTTP-RMI servlet.
+Here is a real world, but simplified example of how reflection is used, in this particular case on HTTP-RMI servlet. 
+
+On HTTP request we have information about business method to invoke: service class name, method name and invocation arguments, serialized by order.
 
 ```Java
 import javax.servlet.http.HttpServletRequest;
@@ -34,16 +36,16 @@ import js.tiny.container.servlet.ITinyContainer;
 import js.tiny.container.spi.IManagedClass;
 import js.tiny.container.spi.IManagedMethod;
 
-class HttpRmiServlet {
+public class HttpRmiServlet {
 	private transient ITinyContainer container;
 	private final ArgumentsReaderFactory argumentsReaderFactory;
 	private final ValueWriterFactory valueWriterFactory;
 
 	public void service(HttpServletRequest httpRequest, HttpServletResponse httpResponse) throws IOException, ServletException {
-		String interfaceName = getInterfaceName(httpRequest);
+		String serviceName = getInterfaceName(httpRequest);
+		Class<?> serviceClass = Classes.forOptionalName(serviceName);
 
-		Class<?> interfaceClass = Classes.forOptionalName(interfaceName);
-		IManagedClass<?> managedClass = container.getManagedClass(interfaceClass);
+		IManagedClass<?> managedClass = container.getManagedClass(serviceClass);
 		IManagedMethod managedMethod = managedClass.getManagedMethod(methodName);
 
 		final Type[] formalParameters = managedMethod.getParameterTypes();

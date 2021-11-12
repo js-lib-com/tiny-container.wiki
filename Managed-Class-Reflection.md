@@ -13,7 +13,6 @@ public class AppService {
 	
 	public void process() {
 		IManagedClass<AppWorker> managedClass =  container.getManagedClass(AppWorker.class);
-		// invoke a method at runtime when we know its name
 		IManagedMethod managedMethod = managedClass.getManagedMethod("execute");
 		managedMethod.invoke(container.getInstance(managedClass));
 	}

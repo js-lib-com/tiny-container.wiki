@@ -1,4 +1,4 @@
-Tiny Container services are declared on business code using standard Java annotations. This ensure code independence on container implementation and ensure code reuse; business code can be moved into any running context supporting Java standard annotations.
+Tiny Container services are declared on business code using standard Java annotations. This ensure code independence on container implementation and promote code reuse; business code can be moved into any running context supporting Java standard annotations.
 
 This code snippet is functional and has no dependency on Tiny Container. It can be moved without changes into another applications server.
 

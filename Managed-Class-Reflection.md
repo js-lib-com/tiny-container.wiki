@@ -19,7 +19,7 @@ public class AppService {
 
 Using reflection on Tiny Container follows the same pattern as on Java: obtain managed class from which get the managed method by name and call `invoke` on an instance. For brevity, exceptions, arguments and returned value are not included in code snippet.
 
-## Method Names
+## Method Name
 Managed classes does not allow for method overloaded because Tiny Container should be able to interoperate with code written in programming languages without overloading, e.g. JavaScript. This simplifies managed method retrieval using reflection since it is sufficient to know only the method name - not the full signature.
 
 ## Working Example

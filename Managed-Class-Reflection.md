@@ -17,7 +17,7 @@ public class AppService {
 }
 ```
 
-Using reflection on Tiny Container follows the same pattern as on Java: obtain managed class from which get the managed method by name and call `invoke` on an instance. For brevity, arguments and returned value are not included in code snippet.
+Using reflection on Tiny Container follows the same pattern as on Java: obtain managed class from which get the managed method by name and call `invoke` on an instance. For brevity, exceptions, arguments and returned value are not included in code snippet.
 
 ## Working Example
 The best way to learn how to use reflection is an working example. Here is a real world, but simplified example of how reflection is used, in this particular case on HTTP-RMI servlet. 

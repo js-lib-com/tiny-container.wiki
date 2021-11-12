@@ -1,8 +1,12 @@
 [Home](Home)
 
 - User's Guide
-  - [Overview](Home)
+  - [Overview](Apps-Basics)
+    - [Managed Instances](Apps-Basics#Managed-Instances)
+  - [Web Applications](Web-App-Guide)
+  - [Console Applications](Console-App-Guide)
   - [Annotations](Annotations)
+  - [Reflection](Managed-Class-Reflection)
 
 - Runtimes
     - [Apache Tomcat](Tomcat-Integration)
@@ -17,6 +21,7 @@
 - Implementation Details
   - [Container Architecture](Container-Architecture)
   - [Container Core](Container-Core)
+  - [Container Life Cycle](Container-Life-Cycle)
   - [Modules](Modules)
   - [Third Party Libraries](Third-Party-Libraries)
 

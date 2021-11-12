@@ -16,7 +16,7 @@ Business code reuse is promoted by reducing business services dependencies; in f
 
 This code snippet is functional and has no dependency on Tiny Container. It can be moved without changes into another applications server.
 
-```
+```java
 import javax.annotation.PostConstruct;
 import javax.annotation.PreDestroy;
 import javax.annotation.Resource;
@@ -54,7 +54,7 @@ public class AppService {
 ## Embedded
 Tiny Container is designed to be embedded into standalone applications. Because it is so small it can be distributed in application archive. Business logic from backend can migrate to standalone application with no changes and vice versa. `AppService` from above code sample is copied as it is into a console application.
 
-```
+```java
 import js.tiny.container.AppContainer;
 import javax.inject.Inject;
 
@@ -80,7 +80,7 @@ Unfortunately console applications have a dependency on Tiny Container: `import 
 
 And if this dependency realy bother one can confine it only on application boostrap class, by spliting above main class in two.
 
-```
+```java
 import js.tiny.container.AppContainer;
 
 public class Main {
@@ -92,7 +92,7 @@ public class Main {
 
 Separated main service without Tiny Container depedency.
 
-```
+```java
 import javax.inject.Inject;
 
 public class MainService {

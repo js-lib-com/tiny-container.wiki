@@ -1,0 +1,57 @@
+Tiny Container services are declared on business code using standard Java annotations. This ensure code independence on container implementation and ensure code reuse; business code can be moved into any running context supporting Java standard annotations.
+
+This code snippet is functional and has no dependency on Tiny Container. It can be moved without changes into another applications server.
+
+```java
+import javax.annotation.PostConstruct;
+import javax.annotation.PreDestroy;
+import javax.annotation.Resource;
+import javax.annotation.security.RolesAllowed;
+import javax.ejb.Asynchronous;
+import javax.ejb.Remote;
+import javax.ejb.Schedule;
+import javax.ejb.Startup;
+import javax.inject.Inject;
+
+@Remote
+@RolesAllowed("admin")
+@Startup
+public class AppService {
+	@Resource(name = "service.name")
+	private String name;
+
+	@Inject
+	private AppWorker worker;
+	
+	@PostConstruct
+	public void postConstruct() { }
+
+	@PreDestroy
+	public void preDestroy() { }
+
+	@Asynchronous
+	public void process() { }
+
+	@Schedule(minute = "30", hour = "4")
+	private void timer() { }
+}
+```
+
+Anyway, for special use cases, where programmatic control is needed one can sacrifice business code reuse and directly access Tiny Container APIs.
+
+In next hypothetical example one may want to access current HTTP request details but need to import Tiny Container packages.
+
+```java
+import js.tiny.container.AppContainer;
+import js.tiny.container.servlet.RequestContext;
+
+public class AppService {
+	@Inject
+	private AppContainer container;
+	
+	public void process() {
+		RequestContext request = container.getInstance(RequestContext.class);
+		// do something with current request
+	}
+}
+```

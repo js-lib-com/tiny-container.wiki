@@ -1,3 +1,4 @@
+## Container Services
 Tiny Container services are declared on business code using standard Java annotations. This ensure code independence on container implementation and promote code reuse; business code can be moved into any running context supporting Java standard annotations.
 
 This code snippet is functional and has no dependency on Tiny Container. It can be moved without changes into another applications server.
@@ -52,6 +53,27 @@ public class AppService {
 	public void process() {
 		RequestContext request = container.getInstance(RequestContext.class);
 		// do something with current request
+	}
+}
+```
+
+## Managed Instance
+In order to benefit from container provided services application instances should be created via injection, usually using annotation. We can see injection as `new` Java operator. Also, the same as with Java, there is also the possible to create instance `reflexively` using Tiny Container APIs. This may be the only option to invoke a method on a class when we have its name.
+
+```java
+import js.tiny.container.spi.IContainer;
+import js.tiny.container.spi.IManagedClass;
+import js.tiny.container.spi.IManagedMethod;
+
+public class AppService {
+	@Inject
+	private IContainer container;
+	
+	public void process() {
+		IManagedClass<AppWorker> managedClass =  container.getManagedClass(AppWorker.class);
+		// invoke a method at runtime when we know its name
+		IManagedMethod managedMethod = managedClass.getManagedMethod("execute");
+		managedMethod.invoke(container.getInstance(managedClass));
 	}
 }
 ```

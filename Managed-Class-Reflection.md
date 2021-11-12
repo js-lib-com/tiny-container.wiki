@@ -36,7 +36,7 @@ public class HttpRmiServlet {
 	private final ArgumentsReaderFactory argumentsReaderFactory;
 	private final ValueWriterFactory valueWriterFactory;
 
-	public void service(HttpServletRequest httpRequest, HttpServletResponse httpResponse) throws IOException, ServletException {
+	public void service(HttpServletRequest httpRequest, HttpServletResponse httpResponse) {
 		String serviceName = getInterfaceName(httpRequest);
 		String methodName = getMethodName(httpRequest);
 

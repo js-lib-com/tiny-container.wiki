@@ -39,7 +39,7 @@ public class AppService {
 
 Anyway, for special use cases, where programmatic control is needed one can sacrifice business code reuse and directly access Tiny Container APIs.
 
-In next hypothetical example one may want to access current HTTP request details but need to import Tiny Container packages.
+In next hypothetical example one may want to access current HTTP request details, but need to import Tiny Container packages.
 
 ```java
 import js.tiny.container.AppContainer;

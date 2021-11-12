@@ -40,7 +40,7 @@ public class HttpRmiServlet {
 		String serviceName = getInterfaceName(request);
 		String methodName = getMethodName(request);
 
-		Class<?> serviceClass = Classes.forOptionalName(serviceName);
+		Class<?> serviceClass = Classes.forName(serviceName);
 		IManagedClass<?> managedClass = container.getManagedClass(serviceClass);
 		IManagedMethod managedMethod = managedClass.getManagedMethod(methodName);
 

@@ -74,4 +74,4 @@ public class HttpRmiServlet {
 }
 ```
 
-Now, is probably clear that this kind of processing is not possible without reflection. This is in fact the rationales behind using managed classes and methods abstractions on Tiny Container.
+Now, is probably clear that this kind of processing is not possible without reflection. This is in fact the main reason for using managed classes and methods abstractions on Tiny Container.

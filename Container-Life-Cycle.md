@@ -2,6 +2,8 @@ Tiny Container mediates client access to business services implemented by applic
 
 Tiny Container architecture resemble micro-kernel pattern being composed from core and container services modules. Now, all container services, including injection are loaded from modules.
 
+Injection service is implemented by third party injector for which container provides and adapter.
+
 ![](images/container-life-cycle.png)
 
 ## Bootstrap

@@ -2,6 +2,7 @@
 
 - User's Guide
   - [Overview](Apps-Basics)
+    - [Managed Instances](Apps-Basics#Managed-Instances)
   - [Web Applications](Web-App-Guide)
   - [Console Applications](Console-App-Guide)
   - [Annotations](Annotations)

@@ -27,13 +27,17 @@ import javax.servlet.http.HttpServletResponse;
 
 import js.tiny.container.http.encoder.ArgumentsReader;
 import js.tiny.container.http.encoder.ArgumentsReaderFactory;
-import js.tiny.container.servlet.ITinyContainer;
+import js.tiny.container.http.encoder.ValueWriter;
+import js.tiny.container.http.encoder.ValueWriterFactory;
 
+import js.tiny.container.servlet.ITinyContainer;
 import js.tiny.container.spi.IManagedClass;
 import js.tiny.container.spi.IManagedMethod;
 
 class HttpRmiServlet {
 	private transient ITinyContainer container;
+	private final ArgumentsReaderFactory argumentsReaderFactory;
+	private final ValueWriterFactory valueWriterFactory;
 
 	public void service(HttpServletRequest httpRequest, HttpServletResponse httpResponse) throws IOException, ServletException {
 		String interfaceName = getInterfaceName(httpRequest);
@@ -47,8 +51,10 @@ class HttpRmiServlet {
 		Object[] arguments = argumentsReader.read(httpRequest, formalParameters);
 
 		Object instance = container.getInstance(managedClass);
-		value = managedMethod.invoke(instance, arguments);
-	}
+		Object value = managedMethod.invoke(instance, arguments);
 
+		ValueWriter valueWriter = valueWriterFactory.getValueWriter(contentType);
+		valueWriter.write(httpResponse, value);
+	}
 }
 ```

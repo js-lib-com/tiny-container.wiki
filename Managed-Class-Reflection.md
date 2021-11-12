@@ -34,6 +34,7 @@ Method invocation returned value is serialized back to client via HTTP response.
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
+import js.tiny.container.http.ContentType;
 import js.tiny.container.http.encoder.ArgumentsReader;
 import js.tiny.container.http.encoder.ArgumentsReaderFactory;
 import js.tiny.container.http.encoder.ValueWriter;
@@ -62,6 +63,10 @@ public class HttpRmiServlet {
 
 		Object instance = container.getInstance(managedClass);
 		Object value = managedMethod.invoke(instance, arguments);
+
+		ContentType contentType = valueWriterFactory.getContentTypeForValue(value);
+		httpResponse.setStatus(HttpServletResponse.SC_OK);
+		httpResponse.setContentType(contentType.getValue());
 
 		ValueWriter valueWriter = valueWriterFactory.getValueWriter(contentType);
 		valueWriter.write(httpResponse, value);

@@ -18,3 +18,37 @@ public class AppService {
 	}
 }
 ```
+
+Here is how reflection is used on HTTP-RMI servlet.
+
+```Java
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
+import js.tiny.container.http.encoder.ArgumentsReader;
+import js.tiny.container.http.encoder.ArgumentsReaderFactory;
+import js.tiny.container.servlet.ITinyContainer;
+
+import js.tiny.container.spi.IManagedClass;
+import js.tiny.container.spi.IManagedMethod;
+
+class HttpRmiServlet {
+	private transient ITinyContainer container;
+
+	public void service(HttpServletRequest httpRequest, HttpServletResponse httpResponse) throws IOException, ServletException {
+		String interfaceName = getInterfaceName(httpRequest);
+
+		Class<?> interfaceClass = Classes.forOptionalName(interfaceName);
+		IManagedClass<?> managedClass = container.getManagedClass(interfaceClass);
+		IManagedMethod managedMethod = managedClass.getManagedMethod(methodName);
+
+		final Type[] formalParameters = managedMethod.getParameterTypes();
+		ArgumentsReader argumentsReader = argumentsReaderFactory.getArgumentsReader(httpRequest, formalParameters);
+		Object[] arguments = argumentsReader.read(httpRequest, formalParameters);
+
+		Object instance = container.getInstance(managedClass);
+		value = managedMethod.invoke(instance, arguments);
+	}
+
+}
+```

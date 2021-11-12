@@ -5,6 +5,7 @@
   - [Web Applications](Web-App-Guide)
   - [Console Applications](Console-App-Guide)
   - [Annotations](Annotations)
+  - [Reflection](Managed-Class-Reflection)
 
 - Runtimes
     - [Apache Tomcat](Tomcat-Integration)

@@ -1,3 +1,4 @@
+Tiny Container architecture resemble micro-kernel pattern being composed from core and container services modules.
 
 ![](images/container-life-cycle.png)
 

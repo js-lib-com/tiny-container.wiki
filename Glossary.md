@@ -1,5 +1,5 @@
 ### Business Code
-Application code that deals with business services. It is named `business code` to emphasize that application should focus only on concrete business logic, but not on support logic, which should be provided by containers.
+Application code that deals with business services. It is named `business code` to emphasize that application should focus only on concrete business, but not on support logic, which should be provided by containers.
 
 ### Container
 A package supplying services for managed classes.

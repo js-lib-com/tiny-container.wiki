@@ -32,9 +32,9 @@ Method invocation returned value is serialized back to client via HTTP response.
 
 ```Java
 public class HttpRmiServlet {
-	private transient ITinyContainer container;
-	private final ArgumentsReaderFactory argumentsReaderFactory;
-	private final ValueWriterFactory valueWriterFactory;
+	private ITinyContainer container;
+	private ArgumentsReaderFactory argumentsReaderFactory;
+	private ValueWriterFactory valueWriterFactory;
 
 	public void service(HttpServletRequest request, HttpServletResponse response) {
 		String serviceName = getInterfaceName(request);

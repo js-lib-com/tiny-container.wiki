@@ -11,9 +11,9 @@ Injection service is implemented by third party `javax.inject` implementation, f
 
 ![](images/container-life-cycle.png)
 
+## Class Loading
+Managed classes are loaded on the fly.
+
 ## Destroy
 - destroy managed classes,
 - unload service modules.
-
-## Class Loading
-Managed classes are loaded on the fly.

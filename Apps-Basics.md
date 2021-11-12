@@ -58,7 +58,7 @@ public class AppService {
 ```
 
 ## Managed Instances
-In order to benefit from container provided services application instances should be created via injection, usually using annotation. We can see injection as `new` Java operator. Also, the same as with Java, there is the option to create instance `reflexively` using Tiny Container APIs. This may be the only option to invoke a method on a class when we have only the method name, e.g. get method name from a configuration file or from user interface.
+In order to benefit from container provided services application instances should be created via injection, usually using annotation. We can see injection as `new` Java operator. Also, the same as with Java, there is the option to create instance `reflexively` using Tiny Container APIs. This may be the only option to invoke a method when we know its name at runtime, e.g. get method name from a configuration file, from user interface or from remote.
 
 ```java
 import js.tiny.container.spi.IContainer;

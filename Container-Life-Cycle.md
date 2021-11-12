@@ -5,7 +5,6 @@ Tiny Container architecture resemble micro-kernel pattern being composed from co
 Injection service is implemented by third party `javax.inject` implementation, for which container provides an adapter.
 
 ## Bootstrap
-On container creation:
 - load class descriptors from application descriptor, from injector modules or annotations discovery,
 - create and configure injector adapter which delegates injector implementation,
 - load service modules.

@@ -24,6 +24,12 @@ Here is a real world, but simplified example of how reflection is used, in this 
 
 On HTTP request we have information about business method to invoke: service class name, method name and invocation arguments, serialized by order.
 
+First we get service and method names from HTTP request and load service Java class. With Java class we obtains manager class from container and from managed class we get by name the managed method.
+
+From managed method we get formal parameter types, as defined by method signature, and use them to deserialize method invocation arguments from HTTP request. Once arguments loaded obtain service instance from container and invoke managed method.
+
+Mathod invocation returned value is serialized back to client via HTTP response.
+
 ```Java
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
@@ -44,12 +50,13 @@ public class HttpRmiServlet {
 
 	public void service(HttpServletRequest httpRequest, HttpServletResponse httpResponse) throws IOException, ServletException {
 		String serviceName = getInterfaceName(httpRequest);
-		Class<?> serviceClass = Classes.forOptionalName(serviceName);
+		String methodName = getMethodName(httpRequest);
 
+		Class<?> serviceClass = Classes.forOptionalName(serviceName);
 		IManagedClass<?> managedClass = container.getManagedClass(serviceClass);
 		IManagedMethod managedMethod = managedClass.getManagedMethod(methodName);
 
-		final Type[] formalParameters = managedMethod.getParameterTypes();
+		Type[] formalParameters = managedMethod.getParameterTypes();
 		ArgumentsReader argumentsReader = argumentsReaderFactory.getArgumentsReader(httpRequest, formalParameters);
 		Object[] arguments = argumentsReader.read(httpRequest, formalParameters);
 

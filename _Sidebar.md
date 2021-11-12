@@ -1,7 +1,7 @@
 [Home](Home)
 
 - User's Guide
-  - [Overview](Home)
+  - [Overview](Apps-Basics)
   - [Web Applications](Web-App-Guide)
   - [Console Applications](Console-App-Guide)
   - [Annotations](Annotations)

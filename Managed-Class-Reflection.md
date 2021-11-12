@@ -28,7 +28,7 @@ First we get service and method names from HTTP request and load service Java cl
 
 From managed method we get formal parameter types, as defined by method signature, and use them to deserialize method invocation arguments from HTTP request. Once arguments loaded obtain service instance from container and invoke managed method.
 
-Mathod invocation returned value is serialized back to client via HTTP response.
+Method invocation returned value is serialized back to client via HTTP response.
 
 ```Java
 import javax.servlet.http.HttpServletRequest;

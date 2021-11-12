@@ -1,1 +1,19 @@
-bla, bla, bla
+In order to benefit from container provided services, class instances should be created via injection, usually using annotation. We can see injection as Java `new` operator. Also, the same as with Java, there is the option to create instance `reflectively` using Tiny Container APIs. This may be the only option to invoke a method when we know its name at runtime, e.g. get method name from a configuration file, from user interface or from remote.
+
+```java
+import js.tiny.container.spi.IContainer;
+import js.tiny.container.spi.IManagedClass;
+import js.tiny.container.spi.IManagedMethod;
+
+public class AppService {
+	@Inject
+	private IContainer container;
+	
+	public void process() {
+		IManagedClass<AppWorker> managedClass =  container.getManagedClass(AppWorker.class);
+		// invoke a method at runtime when we know its name
+		IManagedMethod managedMethod = managedClass.getManagedMethod("execute");
+		managedMethod.invoke(container.getInstance(managedClass));
+	}
+}
+```

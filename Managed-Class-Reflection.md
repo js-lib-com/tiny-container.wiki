@@ -26,7 +26,7 @@ On HTTP request we have information about business method to invoke: service cla
 
 First we get service and method names from HTTP request and load service Java class. With Java class we obtains managed class from container and from managed class we get by name the managed method.
 
-From managed method we get formal parameter types, as defined by method signature, and use them to deserialize method invocation arguments from HTTP request. Once arguments loaded obtain service instance from container and invoke managed method.
+From managed method we get the formal parameter types, as defined by method signature, and use them to deserialize method invocation arguments from HTTP request. Once arguments loaded obtain service instance from container and invoke managed method.
 
 Method invocation returned value is serialized back to client via HTTP response.
 

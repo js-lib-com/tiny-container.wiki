@@ -1,6 +1,6 @@
 Mark non final fields for initialization from runtime context parameter. Context parameters are configured on runtime environment and loaded at container start. Both static and instance fields can be initialized from context.
 
-By default context parameter is not mandatory. If parameter is missing from runtime environment, field is left to is compile time value, either default / null value or that explicitly initialized by code. Anyway, if {@link #mandatory()} attribute is configured to true, container should throw runtime exception if context parameter is missing.
+By default context parameter is not mandatory. If parameter is missing from runtime environment, field is left to its compile time value, either default / null value or that explicitly initialized by code. Anyway, if {@link #mandatory()} attribute is configured to true, container should throw runtime exception if context parameter is missing.
 
 ```java
 public class Service {
@@ -12,7 +12,7 @@ public class Service {
 }
 ```
 
-This annotation is not standard and should be avoided if business code portability is desired.
+Tiny Container takes care to convert context parameter string value into injected field type.
 
 ```xml
 <Context reloadable="true">
@@ -21,4 +21,4 @@ This annotation is not standard and should be avoided if business code portabili
 </Context>
 ```
 
-Tiny Container takes care to convert context parameter string value into injected field type.
+This annotation is not standard and should be avoided if business code portability is desired.

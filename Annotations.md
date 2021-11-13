@@ -7,6 +7,7 @@ Almost all annotations are provided by Java SE or EE. There are couple of extens
 | Annotation | Description |
 |------------|-------------|
 | [@Asynchronous](Asynchronous-Annotation) | Used to mark a session bean method as an asynchronous method or to designate all business methods of a session bean class as asynchronous. |
+| [@ContextParam](ContextParam-Annotation) | Mark fields to be initialized from runtime context parameter. Both static and instance fields can be initialized from context. |
 | [@Inject](Inject-Annotation) | Identifies injectable constructors, methods, and fields. May apply to static as well as instance members. |
 | [@PostConstruct](PostConstruct-Annotation) | The PostConstruct annotation is used on a method that needs to be executed after dependency injection is done to perform any initialization. |
 | [@PreDestroy](PreDestroy-Annotation) | The PreDestroy annotation is used on methods as a callback notification to signal that the instance is in the process of being removed by the container. |

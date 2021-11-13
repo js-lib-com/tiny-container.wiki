@@ -4,7 +4,7 @@ By default context parameter is not mandatory. If parameter is missing from runt
 
 ```java
 public class Service {
-	@ContextParam("service.name")
+	@ContextParam(value = "service.name", mandatory = true)
 	private static String name;
 
 	@ContextParam("service.port")

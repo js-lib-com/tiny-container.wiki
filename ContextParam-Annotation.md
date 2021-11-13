@@ -13,3 +13,10 @@ public class Service {
 ```
 
 This annotation is not standard and should be avoided if business code portability is desired.
+
+```xml
+<Context reloadable="true">
+	<Parameter name="service.name" value="Business Service" />
+	<Parameter name="service.port" value="1964" />
+</Context>
+```

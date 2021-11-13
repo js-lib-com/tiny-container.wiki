@@ -20,3 +20,5 @@ This annotation is not standard and should be avoided if business code portabili
 	<Parameter name="service.port" value="1964" />
 </Context>
 ```
+
+Tiny Container takes care to convert context parameter string value into injected field type.

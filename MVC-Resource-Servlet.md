@@ -1,3 +1,5 @@
+This servlet is part of MVC - Model View Controller, module. Tiny Container supports this architecture for legacy application, the recommended paradigm being client - server.
+
 Servlet implementation for resources generated dynamically, mostly views based on templates. Usually resources servlet is enacted for web resources requested by links and forms. This servlet actually invokes controller method that returns the `Resource`, then serialize that resource back to client.
 
 In order to enable this servlet it should be declared into deployment descriptor. Usually resources servlet is mapped to `.xsp` extension but there is no formal requirements for that. XSP name stands for X(HT)ML Server Pages and refers to server generated pages from X(HT)ML templates.

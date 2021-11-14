@@ -8,7 +8,7 @@ In order to enable this servlet it should be declared into deployment descriptor
 <web-app>
 	<servlet>
 		<servlet-name>xsp-servlet</servlet-name>
-		<servlet-class>js.tiny.container.mvcResourceServlet</servlet-class>
+		<servlet-class>js.tiny.container.mvc.ResourceServlet</servlet-class>
 		<load-on-startup>1</load-on-startup>
 	</servlet>
 	...

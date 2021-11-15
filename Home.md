@@ -117,3 +117,9 @@ Tiny Container can also integrate external services using service adapters. For 
 ![](images/container-services.png)
 
 For modules description see [container modules](Modules)
+
+## Guidelines
+
+- Cat principle.
+
+[The Cat and the Fox](http://fables.kids-cademy.com/play.htm?fable=the-cat-and-the-fox)

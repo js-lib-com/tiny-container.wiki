@@ -120,6 +120,7 @@ For modules description see [container modules](Modules)
 
 ## Guidelines
 
-- Cat principle.
+### Concern Separation
 
-[The Cat and the Fox](http://fables.kids-cademy.com/play.htm?fable=the-cat-and-the-fox)
+### Cat Principle
+Given a certain job provides only a single way to accomplish it. The name is inspired Aesop fable [The Cat and the Fox](http://fables.kids-cademy.com/play.htm?fable=the-cat-and-the-fox).

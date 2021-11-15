@@ -5,6 +5,5 @@ Model View Controller framework for legacy applications.
 
 ---
 
-- [MVC](MVC-Module)
 - [Container Architecture](Container-Architecture)
 - [Home](Home)

@@ -123,4 +123,4 @@ For modules description see [container modules](Modules)
 ### Concern Separation
 
 ### Cat Principle
-Given a certain job provides only a single way to accomplish it. The name is inspired Aesop fable [The Cat and the Fox](http://fables.kids-cademy.com/play.htm?fable=the-cat-and-the-fox). It can be also found on [The Zen of Python](https://www.python.org/dev/peps/pep-0020/) phrased as: `There should be one-- and preferably only one --obvious way to do it`.
+Given a certain job provides a single, obvious way to accomplish it. The name is inspired Aesop fable [The Cat and the Fox](http://fables.kids-cademy.com/play.htm?fable=the-cat-and-the-fox). It can be also found on [The Zen of Python](https://www.python.org/dev/peps/pep-0020/) phrased as: `There should be one-- and preferably only one --obvious way to do it`.

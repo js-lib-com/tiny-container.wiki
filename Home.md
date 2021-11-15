@@ -120,6 +120,9 @@ For modules description see [container modules](Modules)
 
 ## Guidelines
 
+### Smart Clients
+Client devices are not dumb anymore, for a decade or more now. There is no need to load presentation from server; load content and create presentation customized for device, on client.
+
 ### Concern Separation
 
 ### Cat Principle

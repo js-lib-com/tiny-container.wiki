@@ -78,7 +78,7 @@ public class Main {
 }	
 ```
 
-Unfortunately console applications have a dependency on Tiny Container: `import js.container.AppContainer;`, that cannot be avoided. But is the only one.
+Unfortunately console applications have a dependency on non Java standard API: `import js.container.AppContainer;`, that cannot be avoided. But is the only one.
 
 And if this dependency realy bother one can confine it only on application boostrap class, by spliting above main class in two.
 

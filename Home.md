@@ -52,7 +52,9 @@ public class AppService {
 ```
 
 ## Embedded
-Tiny Container is designed to be embedded into standalone applications. Because it is so small it can be distributed in application archive. Business logic from backend can migrate to standalone application with no changes and vice versa. `AppService` from above code sample is copied as it is into a console application.
+Tiny Container is designed to be embedded into standalone applications that run in Java SE environment. 
+
+Because it is so small it can be distributed in application archive. Business logic from backend can migrate to standalone application with no changes and vice versa. `AppService` from above code sample is copied as it is into a console application.
 
 ```java
 import js.tiny.container.AppContainer;

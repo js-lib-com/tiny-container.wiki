@@ -61,7 +61,7 @@ import js.container.AppContainer;
 import javax.inject.Inject;
 
 public class Main {
-	public static void main(String... args) throws Exception {
+	public static void main(String... arguments) {
 		try (AppContainer container = AppContainer.create(new Module())) {
 			container.getInstance(Main.class).execute();
 		}
@@ -88,7 +88,7 @@ And if this dependency realy bother one can confine it only on application boost
 import js.container.AppContainer;
 
 public class Main {
-	public static void main(String... args) throws Exception {
+	public static void main(String... arguments) {
 		try (AppContainer container = AppContainer.create(new Module())) {
 			container.getInstance(Main.class).execute();
 		}

@@ -74,7 +74,7 @@ public class Main {
 		this.service = service;
 	}
 
-	private void execute() throws Exception {
+	private void execute() {
 		service.process();
 	}
 }	

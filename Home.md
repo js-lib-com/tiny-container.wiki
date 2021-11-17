@@ -57,7 +57,7 @@ Tiny Container is designed to be embedded into standalone applications that run 
 Because it is so small it can be distributed in application archive. Business logic from backend can migrate to standalone application with no changes and vice versa. `AppService` from above code sample is copied as it is into a console application.
 
 ```java
-import js.tiny.container.AppContainer;
+import js.container.AppContainer;
 import javax.inject.Inject;
 
 public class Main {
@@ -78,12 +78,12 @@ public class Main {
 }	
 ```
 
-Unfortunately console applications have a dependency on Tiny Container: `import js.tiny.container.AppContainer;`, that cannot be avoided. But is the only one.
+Unfortunately console applications have a dependency on Tiny Container: `import js.container.AppContainer;`, that cannot be avoided. But is the only one.
 
 And if this dependency realy bother one can confine it only on application boostrap class, by spliting above main class in two.
 
 ```java
-import js.tiny.container.AppContainer;
+import js.container.AppContainer;
 
 public class Main {
 	public static void main(String... args) throws Exception {

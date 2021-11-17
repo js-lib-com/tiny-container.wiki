@@ -30,3 +30,7 @@ resource = < managed method request path >
 This servlet keeps a cache of resource methods mapped to request path. It is lazily loaded by resource connector at this managed class post load. Request handler method, `#handleRequest(RequestContext)` gets a request context that has request path prepared, `RequestContext#getRequestPath()` that is used to route request to resource method. Once method identified its arguments are deserialized from HTTP request. If arguments does not match method signature, resource servlet responds with method not found with status code 404. If method execution fails, sends server error - `HttpServletResponse#sendError(int, String)` with status code 500.
 
 If resource is private and HTTP request is not part of an authorized context this servlet redirect to login page, if container has one defined. If there is not login page performs servlet container authentication via `HttpServletRequest#authenticate(HttpServletResponse)`.
+
+---
+
+- [MVC](MVC-Module)

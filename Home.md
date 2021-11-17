@@ -52,7 +52,9 @@ public class AppService {
 ```
 
 ## Embedded
-Tiny Container is designed to be embedded into standalone applications. Because it is so small it can be distributed in application archive. Business logic from backend can migrate to standalone application with no changes and vice versa. `AppService` from above code sample is copied as it is into a console application.
+Tiny Container is designed to be embedded into standalone applications that run in Java SE environment. 
+
+Because it is so small it can be distributed in application archive. Business logic from backend can migrate to standalone application with no changes and vice versa. `AppService` from above code sample is copied as it is into a console application.
 
 ```java
 import js.tiny.container.AppContainer;
@@ -117,3 +119,14 @@ Tiny Container can also integrate external services using service adapters. For 
 ![](images/container-services.png)
 
 For modules description see [container modules](Modules)
+
+## Guidelines
+
+### Smart Clients
+Client devices are not dumb anymore, for a decade or more now. There is no need to load presentation from server; load content and create presentation customized for device, on client.
+
+### Concern Separation
+Everybody knows what separation of concern is, just Tiny Container takes it seriously.
+
+### Cat Principle
+Given a certain job provides a single, obvious way to accomplish it. The name is inspired Aesop fable [The Cat and the Fox](http://fables.kids-cademy.com/play.htm?fable=the-cat-and-the-fox). It can be also found on [The Zen of Python](https://www.python.org/dev/peps/pep-0020/) phrased as: `There should be one-- and preferably only one --obvious way to do it`.

@@ -92,7 +92,7 @@ public class Main {
 }	
 ```
 
-Separated main service without Tiny Container depedency.
+Separated main service without any non standard depedency.
 
 ```java
 import javax.inject.Inject;

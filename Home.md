@@ -109,7 +109,7 @@ public class MainService {
 		this.service = service;
 	}
 
-	public void execute() throws Exception {
+	public void execute() {
 		service.process();
 	}
 }	

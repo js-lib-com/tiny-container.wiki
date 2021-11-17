@@ -62,7 +62,9 @@ import javax.inject.Inject;
 
 public class Main {
 	public static void main(String... args) throws Exception {
-		AppContainer.create(new Module()).getInstance(Main.class).execute();
+		try (AppContainer container = AppContainer.create(new Module())) {
+			container.getInstance(Main.class).execute();
+		}
 	}
 
 	private final AppService service;
@@ -87,7 +89,9 @@ import js.container.AppContainer;
 
 public class Main {
 	public static void main(String... args) throws Exception {
-		AppContainer.create(new Module()).getInstance(MainService.class).execute();
+		try (AppContainer container = AppContainer.create(new Module())) {
+			container.getInstance(Main.class).execute();
+		}
 	}
 }	
 ```

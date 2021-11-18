@@ -90,7 +90,7 @@ import js.container.AppContainer;
 public class Main {
 	public static void main(String... arguments) {
 		try (AppContainer container = AppContainer.create(new Module())) {
-			container.getInstance(Main.class).execute();
+			container.getInstance(MainService.class).execute();
 		}
 	}
 }	

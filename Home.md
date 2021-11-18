@@ -57,12 +57,14 @@ Tiny Container is designed to be embedded into standalone applications that run 
 Because it is so small it can be distributed in application archive. Business logic from backend can migrate to standalone application with no changes and vice versa. `AppService` from above code sample is copied as it is into a console application.
 
 ```java
-import js.tiny.container.AppContainer;
+import js.app.container.AppContainer;
 import javax.inject.Inject;
 
 public class Main {
-	public static void main(String... args) throws Exception {
-		AppContainer.create(new Module()).getInstance(Main.class).execute();
+	public static void main(String... arguments) {
+		try (AppContainer container = AppContainer.create(new Module())) {
+			container.getInstance(Main.class).execute();
+		}
 	}
 
 	private final AppService service;
@@ -72,27 +74,29 @@ public class Main {
 		this.service = service;
 	}
 
-	private void execute() throws Exception {
+	private void execute() {
 		service.process();
 	}
 }	
 ```
 
-Unfortunately console applications have a dependency on Tiny Container: `import js.tiny.container.AppContainer;`, that cannot be avoided. But is the only one.
+Unfortunately console applications have a dependency on non Java standard API: `import js.app.container.AppContainer;`, that cannot be avoided. But is the only one and, anyway, is not a dependency on Tiny Container; specific container implementation is loaded as a Java service. 
 
 And if this dependency realy bother one can confine it only on application boostrap class, by spliting above main class in two.
 
 ```java
-import js.tiny.container.AppContainer;
+import js.app.container.AppContainer;
 
 public class Main {
-	public static void main(String... args) throws Exception {
-		AppContainer.create(new Module()).getInstance(MainService.class).execute();
+	public static void main(String... arguments) {
+		try (AppContainer container = AppContainer.create(new Module())) {
+			container.getInstance(MainService.class).execute();
+		}
 	}
 }	
 ```
 
-Separated main service without Tiny Container depedency.
+Separated main service without any non standard depedency.
 
 ```java
 import javax.inject.Inject;
@@ -105,7 +109,7 @@ public class MainService {
 		this.service = service;
 	}
 
-	public void execute() throws Exception {
+	public void execute() {
 		service.process();
 	}
 }	

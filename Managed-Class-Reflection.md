@@ -12,7 +12,7 @@ public class AppService {
 	public void process() {
 		IManagedClass<AppWorker> managedClass =  container.getManagedClass(AppWorker.class);
 		IManagedMethod managedMethod = managedClass.getManagedMethod("execute");
-		managedMethod.invoke(container.getInstance(managedClass));
+		managedMethod.invoke(managedClass.getInstance());
 	}
 }
 ```
@@ -51,7 +51,7 @@ public class HttpRmiServlet {
 		ArgumentsReader argumentsReader = argumentsReaderFactory.getArgumentsReader(request, parameters);
 		Object[] arguments = argumentsReader.read(request, formalParameters);
 
-		Object instance = container.getInstance(managedClass);
+		Object instance = managedClass.getInstance();
 		Object value = managedMethod.invoke(instance, arguments);
 
 		ContentType contentType = valueWriterFactory.getContentTypeForValue(value);
@@ -64,4 +64,4 @@ public class HttpRmiServlet {
 }
 ```
 
-Now, is probably clear that this kind of processing is not possible without reflection. This is in fact the main reason for using managed classes and methods abstractions on Tiny Container.
+Now, is probably clear that this kind of processing is not possible without reflection.

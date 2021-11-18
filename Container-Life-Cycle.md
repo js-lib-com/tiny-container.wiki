@@ -17,3 +17,22 @@ Managed classes are loaded on the fly.
 ## Destroy
 - destroy managed classes,
 - unload service modules.
+
+## Classes Interraction
+There are two scenarios for those two container types: application embedded container and web container.
+
+For embedded, Tiny Container is a service provider for `AppContainerProvider` interface. Application uses `AppContainer` factory method to load and run provider, implemented by bootstrap class. Boostrap create a new container instance and finalize container configuration. When container is out of scope, autoclose takes care to close container.
+
+![](images/container-life-cycle-classes.png)
+
+Web container implements servlet context listener and its life cycle is controled by servlet container. For that, context descriptor `web.xml` should declare the listener.
+
+```xml
+<web-app>
+	<listener>
+		<listener-class>js.tiny.container.servlet.TinyContainer</listener-class>
+	</listener>
+</web-app>
+```
+
+On context start, servlet container create a new container instance and execute context initialization that takes care to finalize container configuration via boostrap class. Container is closed on context destroyed.

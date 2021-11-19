@@ -24,7 +24,7 @@
 - Implementation Details
   - [Container Architecture](Container-Architecture)
   - [Container Core](Container-Core)
-  - [Container Lifecycle](Container-Life-Cycle)
+  - [Container Lifecycle](Container-Lifecycle)
   - [Modules](Modules)
   - [Third Party Libraries](Third-Party-Libraries)
 

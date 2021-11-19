@@ -5,7 +5,7 @@ Container declared transactions are implemented by this class, see ASCII diagram
 2. TransactionManager creates transaction and transactional resource session
 3. TransactionManager returns transaction that contains session instance
 4. ContainerProxyHandler stores session on TransactionContext
-5. ContainerProxyHandler uses transaction instance to control transaction life cycle
+5. ContainerProxyHandler uses transaction instance to control transaction lifecycle
 6. ContainerProxyHandler invokes business method
 7. business method uses TransactionalContext to retrieve session instance
 8. ContainerProxyHandler close transaction and release session from TransactionContext

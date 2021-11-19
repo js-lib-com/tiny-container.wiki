@@ -18,7 +18,7 @@ Here is transaction handling algorithm implemented by managed proxy handler.
 - TransactionManager creates transaction and session object
 - TransactionManager returns transaction that contains session object
 - ManagedProxyHandler stores session object on TransactionalResource
-- ManagedProxyHandler uses transaction instance to control transaction life cycle
+- ManagedProxyHandler uses transaction instance to control transaction lifecycle
 - ManagedProxyHandler invokes service method
 - service method uses TransactionalResource to retrieve session object
 - ManagedProxyHandler close transaction and release session from TransactionalResource

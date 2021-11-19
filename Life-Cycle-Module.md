@@ -1,5 +1,5 @@
-# Life Cycle Module
-Managed instance life cycle based on `javax.annotation.PostConstruct` and `javax.annotation.PreDestroy` annotations.
+# Lifecycle Module
+Managed instance lifecycle based on `javax.annotation.PostConstruct` and `javax.annotation.PreDestroy` annotations.
 
 ---
 

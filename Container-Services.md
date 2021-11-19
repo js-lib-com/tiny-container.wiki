@@ -23,7 +23,7 @@ There are two kinds of dependencies injection: on new instance and on already cr
 | Dependency Injection | Current container supports two types of dependency injection: field injection using {@link js.container.annotation.Inject} annotation and constructor injection. Injected instance should be managed instance on its turn; is not possible to inject POJO instances. |
 | Resource Injection | Resource injection via JNDI lookup. This include both resource objects like data source instances and simple environment entries. |
 | Bean Instance Pool | automatically increase and reduce the number of available bean instances so that there is not much load on the current server. |
-| Managed Life Cycle | For managed instances implementing {@link js.lang.ManagedLifeCycle} interface container invokes post-create and pre-destroy methods after managed instance creation, respective before destroying. Managed life cycle is supported only by managed classes with application scope. |
+| Managed Lifecycle | For managed instances implementing {@link js.lang.ManagedLifeCycle} interface container invokes post-create and pre-destroy methods after managed instance creation, respective before destroying. Managed lifecycle is supported only by managed classes with application scope. |
 
 ## Method Services
 

@@ -1,9 +1,9 @@
 # Container Core
 Tiny Container micro kernel.
 
-Container creates managed classes and handle managed instances life cycle, that is, instances creation and caching. Basic container functionality is managed methods invocation, methods that implement application defined logic for dynamic resources  generation and services. One can view container as a bridge between servlets and application defined resources and services or as an environment in which an application runs.
+Container creates managed classes and handle managed instances lifecycle, that is, instances creation and caching. Basic container functionality is managed methods invocation, methods that implement application defined logic for dynamic resources  generation and services. One can view container as a bridge between servlets and application defined resources and services or as an environment in which an application runs.
 
-At is core container deals with managed classes. Container has a pool of managed classes and every managed class has a pool of managed methods. Beside managed life cycle container provides a host of declarative services to managed instances. Anyway, Container class does not implement managed instances services by itself but delegates factories and processors, implemented by js.container package or as plug-ins.
+At is core container deals with managed classes. Container has a pool of managed classes and every managed class has a pool of managed methods. Beside managed lifecycle container provides a host of declarative services to managed instances. Anyway, Container class does not implement managed instances services by itself but delegates factories and processors, implemented by js.container package or as plug-ins.
 
 <pre>
       +-------------------------------------------------------------------+
@@ -31,7 +31,7 @@ At is core container deals with managed classes. Container has a pool of managed
 <dd>A new managed instance can be created at every request or can be reused from a cache, depending on managed class scope. Instance scope is declared on managed class descriptor.</dd>
 <dt>External configuration of managed instances from application descriptor.</dt>
 <dd>If a managed instance implements {@link js.lang.Configurable} interface container takes care to configure it from managed class configuration section. Every managed class has an alias into application descriptor that identify configurable section. </dd>
-<dt>Managed life cycle for managed instances.</dt>
+<dt>Managed lifecycle for managed instances.</dt>
 <dd>For managed instances implementing {@link ManagedLifeCycle} interface container invokes post-create and pre-destroy methods after managed instance creation, respective before destroying.</dd>
 <dt>Declarative transactions, both mutable and immutable.</dt>
 <dd>A managed class can be marked as transactional, see {@link Transaction} annotation. Container creates a Java Proxy handler and execute managed method inside transaction boundaries.</dd>
@@ -92,13 +92,13 @@ In sample below there is a predefined section `managed-class` that has element `
 
 For `pojo-classes` and `converters` predefined sections see {@link #pojoStaticInitialization(Config)}, respective {@link #convertersInitialization(Config)}.
 
-## Life Cycle
+## Lifecycle
 
-Container has a managed life cycle on its own. This means it is created automatically, initialized and configured, post-constructed and just before ending its life, pre-destroyed. Accordingly, container's life passes five phases:
+Container has a managed lifecycle on its own. This means it is created automatically, initialized and configured, post-constructed and just before ending its life, pre-destroyed. Accordingly, container's life passes five phases:
 
 1. Construct container - create factories and processors for instance management but leave classes pool loading for next step, see {@link #Container()},
 2. Create managed classes pool - scans application and class descriptors and creates all managed classes described there, see {@link #config(Config)},
-3. Start managed classes with managed life cycle - this step should occur after all managed classes were loaded and container is fully initialized, see {@link #start()}; this is because a managed instance may have dependencies on other managed classes for injection,
+3. Start managed classes with managed lifecycle - this step should occur after all managed classes were loaded and container is fully initialized, see {@link #start()}; this is because a managed instance may have dependencies on other managed classes for injection,
 4. Container is running - this stage has no single entry point; it is the sum of all services container provide while is up and running,
 5. Destroy container - destroy and release caches, factories and processors; this is container global clean-up invoked at application unload, see {@link #destroy()}.
 
@@ -123,7 +123,7 @@ Instance retrieval is the process of obtaining a managed instance, be it from sc
 
  Container with inversion of control, dependency injection and declarative services.  
  This library core package. Contains server master and application factories, logic for managed classes, methods and remote methods 
- with support for managed life cycle, external configuration and interceptors, resource methods to resource path bindings and 
+ with support for managed lifecycle, external configuration and interceptors, resource methods to resource path bindings and 
  unchecked runtime exceptions.
  <p>
  A managed class is a standard Java class declared as managed into application descriptor. Into application descriptor there is a
@@ -156,7 +156,7 @@ Instance retrieval is the process of obtaining a managed instance, be it from sc
  <ul>
  <li>Declarative implementation binding.
  <li>Life span management for managed class.
- <li>Managed {@link js.lang.ManagedLifeCycle life cycle} for managed classes with server and application scopes.
+ <li>Managed {@link js.lang.ManagedLifeCycle lifecycle} for managed classes with server and application scopes.
  <li>{@link js.tiny.container.annotation.Inject Dependency} injection for fields and constructor parameters.
  <li>External configuration of managed instance fields from application descriptor.
  <li>Managed classes static fields initialization from application descriptor.

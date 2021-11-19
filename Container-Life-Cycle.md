@@ -25,7 +25,7 @@ For embedded, Tiny Container is a service provider for `AppContainerProvider` in
 
 ![](images/container-life-cycle-classes.png)
 
-Web container implements servlet context listener and its life cycle is controled by servlet container. For that, context descriptor `web.xml` should declare the listener.
+Web container implements servlet context listener and its lifecycle is controled by servlet container. For that, context descriptor `web.xml` should declare the listener.
 
 ```xml
 <web-app>

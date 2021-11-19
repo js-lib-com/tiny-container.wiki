@@ -9,8 +9,8 @@ A new managed instance can be created at every request or can be reused from a c
 ### External configuration of managed instances from application descriptor.
 If a managed instance implements `js.lang.Configurable` interface container takes care to configure it from application descriptor section. Every managed class has an alias into application descriptor that identify configurable section.
 
-### Managed life cycle for managed instances with application scopes.
-For managed instances implementing `js.lang.ManagedLifeCycle` interface container invokes post-create and pre-destroy methods after managed instance creation, respective before destroying. Managed life cycle is supported only by managed classes with application scope.
+### Managed lifecycle for managed instances with application scopes.
+For managed instances implementing `js.lang.ManagedLifeCycle` interface container invokes post-create and pre-destroy methods after managed instance creation, respective before destroying. Managed lifecycle is supported only by managed classes with application scope.
 
 ### Declarative transactions, both mutable and immutable.
 A managed class can be marked as transactional, see `js.container.annotation.Transactional` annotation. Container creates a Java Proxy handler and execute managed method inside transaction boundaries.

@@ -26,9 +26,9 @@ The essential characteristics of a managed class are:
  order to initialize its internal state. Since is immutable, initialization is fully completed on construction, there is no
  setters. If constructor fails to validate its internal state throws {@link ConfigException} and container creation aborts.
  <p>
- Managed class holds information used by container for managed instances life cycle, that is, instances creation or reusing,
+ Managed class holds information used by container for managed instances lifecycle, that is, instances creation or reusing,
  initialization and instance declarative services. Here are managed class core properties and related class descriptor
- attributes, used by container for instances life cycle:
+ attributes, used by container for instances lifecycle:
  <ul>
  <li>{@link #interfaceClasses} used to identify managed instances - initialized from <code>interface</code> attribute or child
  element,

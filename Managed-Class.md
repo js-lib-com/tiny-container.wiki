@@ -1,4 +1,4 @@
-# Managed Class
+Managed class implements extension points for class and instance services and facilitates remote access to business methods via reflection.
 
 A managed class is a component of an application designed to be executed into a container. It is focused strictly on business concerns, whereas aditional, cross-cutting concerns are handled by container.
 

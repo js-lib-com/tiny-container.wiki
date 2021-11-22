@@ -38,5 +38,11 @@ Web container implements servlet context listener and its lifecycle is controled
 On context start, servlet container create a new container instance and execute context initialization that takes care to finalize container configuration via boostrap class. Container is closed on context destroyed.
 
 ## Service Dependencies
+Services, both business and container, depend on each other creating a dependencies graph. This graph is relevant when create service instances and, maybe more important, when destroy instances. Container takes care to destroy instances in the reversed creation order.
 
 ![](images/service-dependencies.png)
+
+In order to keep dependencies under control there are some constraint:
+
+- dependencies graph is directed and cannot have circular dependencies,
+- container service cannot depend on other services, business nor container services.

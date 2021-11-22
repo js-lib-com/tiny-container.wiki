@@ -1,4 +1,6 @@
 ## Container Services
+Container services allow developer to focus strictly on business concerns, whereas additional, cross-cutting concerns are handled by container. Application developer is not required to be an expert at system-level programming; usually does not program transactions, security, remote access, or other services into the business logic but relies on container for these.
+
 Tiny Container services are declared on business code using standard Java annotations. This ensure code independence on container implementation and promote code reuse; business code can be moved into any running context supporting Java standard annotations.
 
 This code snippet is functional and has no dependency on Tiny Container. It can be moved without changes into another applications server.
@@ -43,12 +45,12 @@ Anyway, for special use cases, where programmatic control is needed one can sacr
 In next hypothetical example one may want to access current HTTP request details, but need to import Tiny Container packages.
 
 ```java
-import js.tiny.container.AppContainer;
+import js.tiny.container.spi.IContainer;
 import js.tiny.container.servlet.RequestContext;
 
 public class AppService {
 	@Inject
-	private AppContainer container;
+	private IContainer container;
 	
 	public void process() {
 		RequestContext request = container.getInstance(RequestContext.class);

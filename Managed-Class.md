@@ -1,31 +1,10 @@
-# Managed Class
+Managed class implements extension points for class and instance services and facilitates remote access to business methods via reflection.
 
-A managed class is a component of an application designed to be executed into a container. It is focused strictly on business concerns, whereas aditional, cross-cutting concerns are handled by container.
+Managed class resemble Java {@link Class} and is configurable from external class descriptor and by annotations. Class descriptor is a configuration element from <code>managed-classes</code> section from application descriptor. Managed class parses and validates class descriptor and annotations and initialize its state accordingly; managed class is immutable. Also takes care to parse managed class configuration, if exist into application descriptor, see below <code>Descriptor</code> section. Anyway, managed class has no means to create instances, like Java class has. This is because instance creation
+algorithm is implemented into container and exposes by {@link IFactory} interface.
 
-Application developer is not required to be an expert at system-level programming; usually does not program transactions, concurrency, security, distribution, or other services into the application logic but relies on container for these.
+As stated, managed class parses given class descriptor and scans all interfaces and implementation classes annotations in order to initialize its internal state. Since is immutable, initialization is fully completed on construction, there is no setters. If constructor fails to validate its internal state throws {@link ConfigException} and container creation aborts.
 
-The essential characteristics of a managed class are:
-
-- It typically contains only business logic that operates on the business data.
-- Instances are managed at runtime by container.
-- Can be customized at deployment time by editing its environment entries.
-- Various service information, such as transaction and security attributes, may be specified together with the business logic in the form of metadata annotations, or separately, in an XML deployment descriptor.
-- Client access is mediated by the container in which the managed class is deployed.
-- A managed class can be included in an assembled application without requiring source code changes or recompilation.
-
----
-
- Managed class resemble Java {@link Class} and is configurable from external class descriptor and by annotations. Class
- descriptor is a configuration element from <code>managed-classes</code> section from application descriptor. Managed class
- parses and validates class descriptor and annotations and initialize its state accordingly; managed class is immutable. Also
- takes care to parse managed class configuration, if exist into application descriptor, see below <code>Descriptor</code>
- section. Anyway, managed class has no means to create instances, like Java class has. This is because instance creation
- algorithm is implemented into container and exposes by {@link IFactory} interface.
- <p>
- As stated, managed class parses given class descriptor and scans all interfaces and implementation classes annotations in
- order to initialize its internal state. Since is immutable, initialization is fully completed on construction, there is no
- setters. If constructor fails to validate its internal state throws {@link ConfigException} and container creation aborts.
- <p>
  Managed class holds information used by container for managed instances lifecycle, that is, instances creation or reusing,
  initialization and instance declarative services. Here are managed class core properties and related class descriptor
  attributes, used by container for instances lifecycle:

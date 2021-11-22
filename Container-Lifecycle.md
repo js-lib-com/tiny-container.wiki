@@ -42,7 +42,7 @@ Services, both business and container, depend on each other creating a dependenc
 
 ![](images/service-dependencies.png)
 
-In order to keep dependencies under control there are some constraint:
+In order to keep dependencies under control there are some constraints:
 
 - dependencies graph is directed and cannot have circular dependencies,
 - container service cannot depend on other services, business nor container services.

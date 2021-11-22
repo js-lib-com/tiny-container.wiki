@@ -1,5 +1,4 @@
-# Container Architecture
-Container core and its modules plus third party dependencies.
+Tiny Container architecture is inspired by micro-kernel pattern having a minimalistic core and container services extensions. Core is responsible for container life cycle and extension points handling. All container services - including built-in, are loaded using Java services loader facility.
 
 ![](images/container-architecture.png)
 

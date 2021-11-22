@@ -36,3 +36,7 @@ Web container implements servlet context listener and its lifecycle is controled
 ```
 
 On context start, servlet container create a new container instance and execute context initialization that takes care to finalize container configuration via boostrap class. Container is closed on context destroyed.
+
+## Service Dependencies
+
+![](images/service-dependencies.png)

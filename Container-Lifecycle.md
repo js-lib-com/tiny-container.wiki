@@ -45,6 +45,6 @@ Services, both business and container, depend on each other creating a dependenc
 In order to keep dependencies under control there are some constraints:
 
 - dependencies graph is directed and cannot have circular dependencies,
-- container service cannot depend on other services, business nor container services.
+- container service cannot depend on other services, business nor container.
 
-Container takes care to destroy instances in the reversed creation order. For that it keeps track of instances creation order by registering an instance provision listener with injector.
+Container takes care to destroy instances in the reversed creation order. For that it keeps track of instances creation order by registering an instance provision listener with the injector.

@@ -29,7 +29,9 @@ Here is sequence diagram for method invocation with invocation processors execut
 As already stated every processor is responsible for calling `invokeNextProcessor` on processors chain. Processors chain has a list of invocation processors and an internal iterator on it. Managed method itself is an invocation processor and is last on the list but it does not call `invokeNextProcessor` so that processors chain is finished.
 
 ## Services Scanning
-On parent [managed class](Managed-Class) creation all child managed methods are created and method services scan is executed. Current implementation consider only [IMethodInvocationProcessor](/js-lib-com/tiny-container/blob/development/tiny-spi/src/main/java/js/tiny/container/spi/IMethodInvocationProcessor.java), but only those that bind successfully to managed method.
+On parent [managed class](Managed-Class) creation all child managed methods are created and method services scan is executed. Current implementation consider only [IMethodInvocationProcessor](/js-lib-com/tiny-container/blob/development/tiny-spi/src/main/java/js/tiny/container/spi/IMethodInvocationProcessor.java), but only those that bind successfully to managed method. 
+
+Discovered invocation processors are added to managed method list; every managed method has its own processors list that can be empty. In next code snippet is from actual managed method implementation.
 
 ```java
 if (service instanceof IMethodInvocationProcessor) {

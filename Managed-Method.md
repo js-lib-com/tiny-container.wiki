@@ -3,7 +3,9 @@ Managed method deals with method invocation services. It is a thin wrapper for J
 ## Method Invocation Chain
 
 ```java
-
+ManagedClass<AppWorker> managedClass =  container.getManagedClass(AppWorker.class);
+IManagedMethod managedMethod = managedClass.getManagedMethod("execute");
+managedMethod.invoke(container.getInstance(managedClass));
 ```
 
 ---

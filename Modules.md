@@ -3,8 +3,7 @@
 | Module | Description |
 |--------|-------------|
 | [SPI](SPI-Module) | SPI - Service Provider Interface module for internal interfaces implemented by all container core, built-in and extension services and external service adapters. |
-| [CDI](CDI-Module) | CDI - Container Dependencies Injection is the container adapter for external dependency injection. |
-| [Core](Container-Core) | Tiny Container micro kernel. |
+| [Core](Container-Core) | Tiny Container micro kernel with dependency injection. |
 | [Web](Web-Module) | Java Servlet and HTTP-RMI remote access to business services. |
 | [REST](REST-Module) | REST access to business services based on JAX-RS annotations. |
 | [MVC](MVC-Module) | Model View Controller framework for legacy applications. |

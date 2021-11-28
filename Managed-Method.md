@@ -18,6 +18,8 @@ Value value = managedMethod.invoke(container.getInstance(managedClass), argument
 
 Internally uses an invocation processor chain on which processors are responsible for 
 
+![](images/method-class.png)
+
 ---
 
 [Managed Class](Managed-Class)

@@ -16,7 +16,7 @@ Object[] arguments = getArguments();
 Value value = managedMethod.invoke(container.getInstance(managedClass), arguments);
 ```
 
-Internally uses an invocation processor chain and each processor from chain is responsible for invoking the next one via `invokeNextProcessor`.
+Managed method uses internally an invocation processor chain and each processor from chain is responsible for invoking the next one via `invokeNextProcessor`.
 
 ![](images/method-class.png)
 

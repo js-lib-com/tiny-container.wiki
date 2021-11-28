@@ -22,9 +22,11 @@ Managed method itself is an invocation processor and is indeed part of invocatio
 
 ![](images/method-class.png)
 
-Here is sequence diagram for method invocation with invocation processors execution. For brevity only return from method is figured but with a small imagination effort one can see return for every request message. As stated above every processor is responsible for calling `invokeNextProcessor` on processors chain. Processors chain has a list of invocation processors and an internal iterator on it. Managed method itself is an invocation processor and is last on the list but it does not call `invokeNextProcessor` so that processors chain is finished.
+Here is sequence diagram for method invocation with invocation processors execution. For brevity only return from method is figured but with a small imagination effort one can see return for every request message.
 
 ![](images/method-invocation-sequence.png)
+
+As already stated every processor is responsible for calling `invokeNextProcessor` on processors chain. Processors chain has a list of invocation processors and an internal iterator on it. Managed method itself is an invocation processor and is last on the list but it does not call `invokeNextProcessor` so that processors chain is finished.
 ---
 
 [Managed Class](Managed-Class)

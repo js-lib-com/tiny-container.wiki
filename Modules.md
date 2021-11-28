@@ -8,7 +8,6 @@
 | [Web](Web-Module) | Java Servlet and HTTP-RMI remote access to business services. |
 | [REST](REST-Module) | REST access to business services based on JAX-RS annotations. |
 | [MVC](MVC-Module) | Model View Controller framework for legacy applications. |
-| [Lifecycle](Lifecycle-Module) | Managed instance lifecycle based on `@PostConstruct` and `@PreDestroy` annotations. |
 | [Resource](Resource-Module) | JNDI resource injection on managed instance, both both resource adapters (aka connectors) and simple environment entries. |
 | [Interceptor](Interceptor-Module) | Execute custom made interceptor logic before, after or around the business methods. |
 | [Performance Monitor](Performance-Monitor-Module) | Managed method meters that updates internal counters about execution time, invocation and exceptions count. |
@@ -21,3 +20,4 @@
 ---
 
 - [Home](Home)
+- [Container Architecture](Container-Architecture)

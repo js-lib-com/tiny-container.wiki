@@ -18,7 +18,7 @@ Value value = managedMethod.invoke(container.getInstance(managedClass), argument
 ## Method Invocation Chain
 Managed method uses internally an invocation processors chain and each processor from chain is responsible for invoking the next one via `invokeNextProcessor`.
 
-Managed method itself is an invocation processor and is indeed part of invocation processors chain. Managed method priority is arranged so that it is executed after all container services. When reach managed method processors chain is interrupted because managed method does not call `invokeNextProcessor`.
+Managed method itself is an invocation processor and is indeed part of invocation processors chain. Managed method priority is arranged so that it is executed after all container services. When reach managed method, processors chain is interrupted because managed method does not dare to call `invokeNextProcessor`.
 
 ![](images/method-class.png)
 

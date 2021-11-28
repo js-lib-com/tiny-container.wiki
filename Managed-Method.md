@@ -42,6 +42,7 @@ interface IMethodInvocationProcessor {
 	Object onMethodInvocation(IInvocationProcessorsChain chain, IInvocation invocation) throws Exception;
 }
 ```
+Invocation processor implementation is responsible for invoking next processor from chain, explicitly calling `invokeNextProcessor`. Next processor from chain can be executed before, after or between current processor logic.
 
 Discovered invocation processors are added to managed method list; every managed method has its own processors list that can be empty. Next code snippet is from actual managed method implementation.
 

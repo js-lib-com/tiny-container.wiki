@@ -31,6 +31,35 @@ As already stated every processor is responsible for calling `invokeNextProcesso
 ## Annotation Scanning
 Managed method provides an utility method for Java annotations scanning. Since this scanning occurs at runtime, annotation should have proper retention. Scan is performed on both implementation and interface classes, in this order and return first found. Interface should be that declared by parent managed class - see [Managed Class](Managed-Class), not detected from Java method declaring class.
 
+Annotation is declared on interface method.
+
+```java
+interface IService {
+	@Asynchronous
+	void task(List<Service> services);
+}
+
+class Service implements IService {
+	public void task(List<Service> services) {
+	}
+}
+```
+
+Annotation is declared on implementation method.
+
+```java
+interface IService {
+	void task(List<Service> services);
+}
+
+class Service implements IService {
+	@Asynchronous
+	public void task(List<Service> services) {
+	}
+}
+```
+
+If annotation is declared on both interface and implementation, implementation takes precedence.
 
 ---
 

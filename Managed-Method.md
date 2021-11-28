@@ -1,6 +1,9 @@
-Managed method deals with method invocation services. It is a thin wrapper for Java method and keeps a list of invocation processors ordered by processor priority. When invoke, managed method first executes processors in sequence then delegates wrapped Java method. Managed method is also responsible for container services and annotations scanning.
+Managed method deals, beside the actual application method invocation, with container services execution. It is the central join point where container services cross-cut business services. 
+
+It is a thin wrapper for Java method and keeps a list of invocation processors ordered by processor priority. Managed method is also responsible for container services and annotations scanning.
 
 ## Method Invocation Chain
+Managed method invocation is the central join point for container and business services. When invoke, managed method first executes container services in sequence, then delegates wrapped Java method.
 
 ```java
 ManagedClass<AppWorker> managedClass =  container.getManagedClass(AppWorker.class);

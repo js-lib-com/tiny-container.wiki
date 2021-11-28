@@ -1,4 +1,4 @@
-Managed method deals, beside the actual application method invocation, with container services execution. It is the central join point where container services cross-cut business services. 
+Managed method deals, beside the actual application method invocation, with container services execution. It is the central join point where container services cross-cut business services. On application code, container services are declared with Java annotations persisted at runtime.
 
 ![](images/method-invocation.png)
 

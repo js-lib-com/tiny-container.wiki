@@ -31,6 +31,18 @@ As already stated every processor is responsible for calling `invokeNextProcesso
 ## Services Scanning
 On parent [managed class](Managed-Class) creation all child managed methods are created and method services scan is executed. Current implementation consider only [IMethodInvocationProcessor](/js-lib-com/tiny-container/blob/development/tiny-spi/src/main/java/js/tiny/container/spi/IMethodInvocationProcessor.java), but only those that bind successfully to managed method. 
 
+Invocation processor is used in two steps:
+- on service scanning managed method binding is performed and invocation processor registered only if bound successfully,
+- when managed method is executed, invocation processor is executed via processors chain.
+
+```java
+interface IMethodInvocationProcessor {
+	boolean bind(IManagedMethod managedMethod);
+
+	Object onMethodInvocation(IInvocationProcessorsChain chain, IInvocation invocation) throws Exception;
+}
+```
+
 Discovered invocation processors are added to managed method list; every managed method has its own processors list that can be empty. Next code snippet is from actual managed method implementation.
 
 ```java

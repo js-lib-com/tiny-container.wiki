@@ -22,6 +22,9 @@ Managed method itself is an invocation processor and is indeed part of invocatio
 
 ![](images/method-class.png)
 
+Here is sequence diagram for method invocation with invocation processors execution. For brevity only return from method is figured but with a small imagination effort one can see return from every request message.
+
+![](images/method-invocation-sequence.png)
 ---
 
 [Managed Class](Managed-Class)

@@ -28,6 +28,10 @@ Here is sequence diagram for method invocation with invocation processors execut
 
 As already stated every processor is responsible for calling `invokeNextProcessor` on processors chain. Processors chain has a list of invocation processors and an internal iterator on it. Managed method itself is an invocation processor and is last on the list but it does not call `invokeNextProcessor` so that processors chain is finished.
 
+## Annotation Scanning
+Managed method provides an utility method for Java annotations scanning. This this scanning occurs on runtime annotation should have proper retention. Scan is performed on both implementation and interface classes, in this order and return first found. Interface should be that declared by parent managed class - see {@link IManagedClass#getInterfaceClass()}, not detected from Java method declaring class.
+
+
 ---
 
 [Managed Class](Managed-Class)

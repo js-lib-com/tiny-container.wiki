@@ -7,12 +7,13 @@ It is a thin wrapper for Java method that implements business logic and keeps a 
 ## Method Invocation Chain
 Managed method invocation is the central join point for container services and business logic. When invoke, managed method first executes container services in sequence, and only after that it delegates wrapped Java method.
 
-Usual pattern to invoke managed method is to obtain parent managed class form which we get the method. Parent managed class instance is also obtained from container.
+Usual pattern to invoke managed method is to obtain parent managed class form which we get the method. Parent managed class instance is also obtained from container. Method arguments, if required, can be provided after managed class instance. Also invoked method can return a value assigned with auto-cast.
 
 ```java
 ManagedClass<AppWorker> managedClass =  container.getManagedClass(AppWorker.class);
 IManagedMethod managedMethod = managedClass.getManagedMethod("execute");
-managedMethod.invoke(container.getInstance(managedClass));
+Object[] arguments = getArguments();
+Value value = managedMethod.invoke(container.getInstance(managedClass), arguments);
 ```
 
 Internally uses an invocation processor chain on which processors are responsible for 

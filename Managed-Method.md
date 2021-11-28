@@ -27,6 +27,7 @@ Here is sequence diagram for method invocation with invocation processors execut
 ![](images/method-invocation-sequence.png)
 
 As already stated every processor is responsible for calling `invokeNextProcessor` on processors chain. Processors chain has a list of invocation processors and an internal iterator on it. Managed method itself is an invocation processor and is last on the list but it does not call `invokeNextProcessor` so that processors chain is finished.
+
 ---
 
 [Managed Class](Managed-Class)

@@ -14,7 +14,7 @@ A managed class has an `interface class` used to identify the managed class on b
 
 ![](images/managed-class.png)
 
-Container uses interface class to identify managed class in its classes pool. For this reason is not possible to use the same interface class for two different managed classes.
+Because container uses interface class to identify managed class in its classes pool. For this reason is not possible to use the same interface class for two different managed classes.
 
 Managed class provides access to implementation [methods](Managed-Method) via method name allowing business method invocation via reflection. Usual usage pattern is to obtain parent managed class form which we get the method. Parent managed class instance is also obtained from container.
 

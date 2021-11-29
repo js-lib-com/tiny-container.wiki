@@ -35,7 +35,7 @@ if (service instanceof IClassPostLoadedProcessor) {
 }
 ```
 
-These container services generally deals with static fields initialization, but is not limited to.
+These container services generally deals with static fields initialization on implementation class, but is not limited to.
 
 ## Instance Post-Construct Processors
 Managed class implements `IInstanceCreatedListener` interface and every time a new instance is created by injector its `onInstanceCreated(Object)` listener is executed. This is indeed true only for newly created instances, for instances reused from scope caches this listener is not signaled.

@@ -49,4 +49,4 @@ instancePostConstructors.forEach(processor -> {
 New instance event is signaled so that when injector instance is returned it has all post-constructors applied.
 
 ## Instance Pre-Destroy Processors
-These services are actually executed on container close and are relevant only for instances that are still active when container is closed. For instances destroyed by garbage collector this processors are not executed, even if declared. 
+These services are actually executed on and have relevance only for instances that are still active when container is shutdown. For managed instances destroyed by garbage collector this processors are not executed, even if declared. 

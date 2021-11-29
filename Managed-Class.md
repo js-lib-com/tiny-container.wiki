@@ -25,7 +25,7 @@ Value value = managedMethod.invoke(managedClass.getInstance(), arguments);
 
 Managed class provides access to implementation [methods](Managed-Method) using method name, allowing business method invocation via reflection. Usual usage pattern is to obtain parent managed class from container then get the method. Managed class instance is also obtained from managed class itself.
 
-## Post-Loaded Processors
+## Class Post-Loaded Processors
 These are container services executed immediately after managed class creation, but before make it available for container usage. These services are executed on container services scanning.
 
 ```
@@ -35,8 +35,10 @@ if (service instanceof IClassPostLoadedProcessor) {
 }
 ```
 
-## Post-Construct Processor
+## Instance Post-Construct Processors
+Managed class implements `IInstanceCreatedListener` interface and every time a new instance is created by injector its `onInstanceCreated(Object)` listener is executed. This is indeed true only for newly created instances, for instances reused from scope caches this listener is not signaled.
+
 services executed after instances creation,
 
-## Pre-Destroy Processor
+## Instance Pre-Destroy Processors
 services executed before instances destruction.

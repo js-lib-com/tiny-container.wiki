@@ -10,17 +10,17 @@ Container services are provided at relevant extension points and are grouped int
 Container services are implemented as extension [modules](Modules) - discovered and loaded at runtime with standard Java service loader, and custom services are supported. At application code level container services are declared with Java [annotations](Annotations) with runtime retention. Managed class provides an utility method for annotations scanning.
 
 ## Usage Pattern
-A managed class has a bind declared to container injector with a scope depending on application needs. On injector bindings, managed class is identified by its `interface class`. Here the term `interface class` denotes a class that identify managed class and usually is indeed Java interface. Anyway, it can be as well an abstract or a concrete base class; it can also be missing in which case interface class is initialized from implementation class.
+A managed class has an `interface class` used to identify the managed class on both container classes pool and on injector bindings. Here the term `interface class` denotes a class that identify managed class and usually is indeed Java interface. Anyway, it can be as well an abstract or a concrete base class; it can also be missing in which case interface class is initialized from implementation class.
 
 ![](images/managed-class.png)
 
-Container uses interface class to identify managed class in its classes pool. For this reason is not possible to use the same interface class for two different managed classes.
-
-Managed class provides access to implementation [methods](Managed-Method) via method name allowing business method invocation via reflection. Usual usage pattern is to obtain parent managed class form which we get the method. Parent managed class instance is also obtained from container.
+Because container uses interface class to identify managed class in its classes pool, is not possible to use the same interface class for two different managed classes.
 
 ```java
 ManagedClass<AppWorker> managedClass =  container.getManagedClass(AppWorker.class);
 IManagedMethod managedMethod = managedClass.getManagedMethod("execute");
 Object[] arguments = getArguments();
-Value value = managedMethod.invoke(container.getInstance(managedClass), arguments);
+Value value = managedMethod.invoke(managedClass.getInstance(), arguments);
 ```
+
+Managed class provides access to implementation [methods](Managed-Method) using method name, allowing business method invocation via reflection. Usual usage pattern is to obtain parent managed class from container then get the method. Managed class instance is also obtained from managed class itself.

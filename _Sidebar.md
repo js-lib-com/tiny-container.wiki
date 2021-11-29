@@ -22,7 +22,6 @@
 - Extensions
 
 - Implementation Details
-  - [Overview](Container-Overview)
   - [Container Architecture](Container-Architecture)
   - [Managed Class](Managed-Class)
   - [Managed Method](Managed-Method)

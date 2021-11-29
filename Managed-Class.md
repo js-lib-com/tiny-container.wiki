@@ -14,7 +14,7 @@ A managed class has an `interface class` used to identify the managed class on b
 
 ![](images/managed-class.png)
 
-Because container uses interface class to identify managed class in its classes pool. For this reason is not possible to use the same interface class for two different managed classes.
+Because container uses interface class to identify managed class in its classes pool, is not possible to use the same interface class for two different managed classes.
 
 ```java
 ManagedClass<AppWorker> managedClass =  container.getManagedClass(AppWorker.class);

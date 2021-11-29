@@ -10,7 +10,7 @@ Container services are provided at relevant extension points and are grouped int
 Container services are implemented as extension [modules](Modules) - discovered and loaded at runtime with standard Java service loader, and custom services are supported. At application code level container services are declared with Java [annotations](Annotations) with runtime retention. Managed class provides an utility method for annotations scanning.
 
 ## Usage Pattern
-A managed class has a bind declared to container injector with a scope depending on application needs. On injector bindings, managed class is identified by its `interface class`. Here the term `interface class` denotes a class that identify managed class and usually is indeed Java interface. Anyway, it can be as well an abstract or a concrete base class; it can also be missing in which case interface class is initialized from implementation class.
+A managed class has an `interface class` used to identify the managed class on both container classes pool and on injector bindings. Here the term `interface class` denotes a class that identify managed class and usually is indeed Java interface. Anyway, it can be as well an abstract or a concrete base class; it can also be missing in which case interface class is initialized from implementation class.
 
 ![](images/managed-class.png)
 

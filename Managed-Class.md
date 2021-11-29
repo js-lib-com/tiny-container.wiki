@@ -9,7 +9,14 @@ Container services are implemented as extension modules - discovered and loaded 
 
 A managed class has a bind declared to container injector with a scope depending on application needs. There is a method to retrieve managed class instance, see {@link #getInstance()}. On injector bindings managed class is identified by `interface class`. Here term `interface` denotes a class that identify managed class and indeed usually is Java interface. Anyway, it can be as well an abstract or a concrete base class. The point is, managed class implementation must implement or extend this `interface`.
 
-Managed class provides access to implementation methods via method name allowing business method invocation via reflection.
+Managed class provides access to implementation methods via method name allowing business method invocation via reflection. Usual usage pattern is to obtain parent managed class form which we get the method. Parent managed class instance is also obtained from container.
+
+```java
+ManagedClass<AppWorker> managedClass =  container.getManagedClass(AppWorker.class);
+IManagedMethod managedMethod = managedClass.getManagedMethod("execute");
+Object[] arguments = getArguments();
+Value value = managedMethod.invoke(container.getInstance(managedClass), arguments);
+```
 
 ---
 

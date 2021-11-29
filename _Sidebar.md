@@ -29,5 +29,5 @@
   - [Modules](Modules)
   - [Third Party Libraries](Third-Party-Libraries)
 
-[Guidelines](Guidelines)
-[Glossary](Glossary)
+- [Guidelines](Guidelines)
+- [Glossary](Glossary)

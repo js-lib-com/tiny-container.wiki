@@ -7,7 +7,6 @@ Container services are provided at relevant extension points and are grouped int
 - [Instance Post-Construct Processor](Instance-Post-Construct-Processor): services executed after instances creation,
 - [Instance Pre-Destroy Processor](Instance-Pre-Destroy-Processor): services executed before instances destruction.
 
-## Container Services
 Container services are implemented as extension [modules](Modules) - discovered and loaded at runtime with standard Java service loader, and custom services are supported. At application code level container services are declared with Java [annotations](Annotations) with runtime retention. Managed class provides an utility method for annotations scanning.
 
 ## Usage Pattern
@@ -25,3 +24,12 @@ Value value = managedMethod.invoke(managedClass.getInstance(), arguments);
 ```
 
 Managed class provides access to implementation [methods](Managed-Method) using method name, allowing business method invocation via reflection. Usual usage pattern is to obtain parent managed class from container then get the method. Managed class instance is also obtained from managed class itself.
+
+## Post-Loaded Processor
+services executed after managed class creation,
+
+## Post-Construct Processor
+services executed after instances creation,
+
+## Pre-Destroy Processor
+services executed before instances destruction.

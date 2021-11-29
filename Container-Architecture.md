@@ -2,6 +2,14 @@ Tiny Container architecture is inspired by micro-kernel pattern having a minimal
 
 ![](images/container-architecture.png)
 
+## Container Core
+
+## Built-in Services
+
+## Web Services
+
+## Optional Services
+
 ---
 
 - [Modules](Modules)

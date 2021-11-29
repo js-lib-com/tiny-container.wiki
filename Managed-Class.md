@@ -1,6 +1,6 @@
 A managed class is created by a parent container and is a this wrapper for Java class implementing application business logic. Managed class is immutable and provides class and instance container services and facilitates remote access to business methods, via reflection. Method invocation container services are provided by [managed method](Managed-Method).
 
-A managed class has a bind declared to container injector with a scope depending on application needs. On injector bindings, managed class is identified by its `interface class`. Here term `interface` denotes a class that identify managed class and usually is indeed Java interface. Anyway, it can be as well an abstract or a concrete base class; it can also be missing in which case interface class is initialized from implementation class.
+A managed class has a bind declared to container injector with a scope depending on application needs. On injector bindings, managed class is identified by its `interface class`. Here the term `interface class` denotes a class that identify managed class and usually is indeed Java interface. Anyway, it can be as well an abstract or a concrete base class; it can also be missing in which case interface class is initialized from implementation class.
 
 ![](images/class-services.png)
 

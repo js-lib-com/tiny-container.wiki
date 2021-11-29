@@ -1,4 +1,17 @@
-Managed class implements extension points for class and instance services and facilitates remote access to business methods via reflection.
+Managed class implements class and instance container services and facilitates remote access to business methods, via reflection. A managed class is created by a parent container and is a this wrapper for Java class implementing application business logic.
+
+Container services are provided at relevant extension points and are grouped into:
+- [Class Post-Loaded Processor](Class-Post-Loaded-Processor): services executed after managed class creation,
+- [Instance Post-Construct Processor](Instance-Post-Construct-Processor): services executed after instances creation,
+- [Instance Pre-Destroy Processor](Instance-Pre-Destroy-Processor): services executed before instances destruction.
+
+Container services are implemented as extension modules - discovered and loaded at runtime with standard Java service loader, and custom services are supported. At application code level container services are declared with Java annotations with runtime retention. Managed class provides an utility method for annotations scanning.
+
+A managed class has a bind declared to container injector with a scope depending on application needs. There is a method to retrieve managed class instance, see {@link #getInstance()}. On injector bindings managed class is identified by `interface class`. Here term `interface` denotes a class that identify managed class and indeed usually is Java interface. Anyway, it can be as well an abstract or a concrete base class. The point is, managed class implementation must implement or extend this `interface`.
+
+Managed class provides access to implementation methods via method name allowing business method invocation via reflection.
+
+---
 
 Managed class resemble Java {@link Class} and is configurable from external class descriptor and by annotations. Class descriptor is a configuration element from <code>managed-classes</code> section from application descriptor. Managed class parses and validates class descriptor and annotations and initialize its state accordingly; managed class is immutable. Also takes care to parse managed class configuration, if exist into application descriptor, see below <code>Descriptor</code> section. Anyway, managed class has no means to create instances, like Java class has. This is because instance creation
 algorithm is implemented into container and exposes by {@link IFactory} interface.

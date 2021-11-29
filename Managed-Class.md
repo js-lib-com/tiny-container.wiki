@@ -1,5 +1,7 @@
 A managed class is created by a parent container and is a this wrapper for Java class implementing application business logic. Managed class is immutable and provides class and instance container services and facilitates remote access to business methods, via reflection. Method invocation container services are provided by [managed method](Managed-Method).
 
+A managed class has a bind declared to container injector with a scope depending on application needs. On injector bindings, managed class is identified by its `interface class`. Here term `interface` denotes a class that identify managed class and usually is indeed Java interface. Anyway, it can be as well an abstract or a concrete base class; it can also be missing in which case interface class is initialized from implementation class.
+
 ![](images/class-services.png)
 
 Container services are provided at relevant extension points and are grouped into:
@@ -8,8 +10,6 @@ Container services are provided at relevant extension points and are grouped int
 - [Instance Pre-Destroy Processor](Instance-Pre-Destroy-Processor): services executed before instances destruction.
 
 Container services are implemented as extension [modules](Modules) - discovered and loaded at runtime with standard Java service loader, and custom services are supported. At application code level container services are declared with Java [annotations](Annotations) with runtime retention. Managed class provides an utility method for annotations scanning.
-
-A managed class has a bind declared to container injector with a scope depending on application needs. There is a method to retrieve managed class instance. On injector bindings managed class is identified by `interface class`. Here term `interface` denotes a class that identify managed class and indeed usually is Java interface. Anyway, it can be as well an abstract or a concrete base class. The point is, managed class implementation must implement or extend this `interface`.
 
 Container uses interface class to identify managed class in its classes pool. For this reason is not possible to use the same interface class for two different managed classes.
 

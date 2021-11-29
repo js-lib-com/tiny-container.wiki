@@ -23,7 +23,6 @@
 
 - Implementation Details
   - [Container Architecture](Container-Architecture)
-  - [Container Core](Container-Core)
   - [Managed Class](Managed-Class)
   - [Managed Method](Managed-Method)
   - [Container Lifecycle](Container-Lifecycle)

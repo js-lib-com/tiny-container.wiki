@@ -74,4 +74,5 @@ public class Service implements IService {
 	}
 }
 ```
+
 To declared a pre-destroy hook one should use [@PreDestroy](PreDestroy-Annotation) annotation on implementation class. Interface annotation is supported but it does not make too much sense to expose a pre-destroy hook.

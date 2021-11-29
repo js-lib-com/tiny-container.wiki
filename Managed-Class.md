@@ -5,6 +5,8 @@ Container services are provided at relevant extension points and are grouped int
 - [Instance Post-Construct Processor](Instance-Post-Construct-Processor): services executed after instances creation,
 - [Instance Pre-Destroy Processor](Instance-Pre-Destroy-Processor): services executed before instances destruction.
 
+![](images/class-services.png)
+
 Container services are implemented as extension modules - discovered and loaded at runtime with standard Java service loader, and custom services are supported. At application code level container services are declared with Java annotations with runtime retention. Managed class provides an utility method for annotations scanning.
 
 A managed class has a bind declared to container injector with a scope depending on application needs. There is a method to retrieve managed class instance, see {@link #getInstance()}. On injector bindings managed class is identified by `interface class`. Here term `interface` denotes a class that identify managed class and indeed usually is Java interface. Anyway, it can be as well an abstract or a concrete base class. The point is, managed class implementation must implement or extend this `interface`.

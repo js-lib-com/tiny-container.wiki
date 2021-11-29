@@ -25,8 +25,8 @@ Value value = managedMethod.invoke(managedClass.getInstance(), arguments);
 
 Managed class provides access to implementation [methods](Managed-Method) using method name, allowing business method invocation via reflection. Usual usage pattern is to obtain parent managed class from container then get the method. Managed class instance is also obtained from managed class itself.
 
-## Post-Loaded Processor
-Container services executed immediately after managed class creation, but before make it available for container usage. These services are executed on container services scanning.
+## Post-Loaded Processors
+These are container services executed immediately after managed class creation, but before make it available for container usage. These services are executed on container services scanning.
 
 ```
 if (service instanceof IClassPostLoadedProcessor) {

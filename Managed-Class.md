@@ -49,7 +49,7 @@ instancePostConstructors.forEach(processor -> {
 New instance event is signaled so that when injector instance is returned it has all post-constructors applied.
 
 ## Instance Pre-Destroy Processors
-Pre-destroy processors are designed to release external resource when managed class is closed. These services are actually executed on and have relevance only for instances that are still active when container is shutdown. For managed instances destroyed by garbage collector this processors are not executed, even if declared. 
+Pre-destroy processors are designed to flush internal state and release external resources when managed class is closed. These services are actually executed on and have relevance only for instances that are still active when container is shutdown. For managed instances destroyed by garbage collector this processors are not executed, even if declared. 
 
 To declared a pre-destroy hook one should use [@PreDestroy](PreDestroy-Annotation) annotation on implementation class. Interface annotation is supported but it does not make too much sense to expose a pre-destroy hook.
 

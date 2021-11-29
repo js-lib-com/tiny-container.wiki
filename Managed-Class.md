@@ -28,7 +28,7 @@ Managed class provides access to implementation [methods](Managed-Method) using 
 ## Class Post-Loaded Processors
 These are container services executed immediately after managed class creation, but before make it available for container usage. These services are executed on container services scanning.
 
-```
+```java
 if (service instanceof IClassPostLoadedProcessor) {
 	IClassPostLoadedProcessor processor = (IClassPostLoadedProcessor) service;
 	processor.onClassPostLoaded(this);
@@ -40,13 +40,24 @@ Managed class implements `IInstanceCreatedListener` interface and every time a n
 
 Managed class keeps a list of instance post-constructors initialized on service scanning and executes all of them against newly created instance. 
 
-```
+```java
 instancePostConstructors.forEach(processor -> {
 	processor.onInstancePostConstruct(instance);
 });
 ```
 
 New instance event is signaled so that when injector instance is returned it has all post-constructors applied.
+
+```java
+public class Service implements IService {
+	@PostConstruct
+	private void postConstruct() {
+		log.trace("postConstruct()");
+	}
+}
+```
+
+To declared a post-construct hook one should use [@PostConstruct](PostConstruct-Annotation) annotation on implementation class. Interface annotation is supported but it does not make too much sense to expose a post-construct hook.
 
 ## Instance Pre-Destroy Processors
 Pre-destroy processors are designed to flush internal state and release external resources when managed class is closed. These services are actually executed on and have relevance only for instances that are still active when container is shutdown. For managed instances destroyed by garbage collector this processors are not executed, even if declared. 

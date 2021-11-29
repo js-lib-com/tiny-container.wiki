@@ -20,7 +20,7 @@ Because container uses interface class to identify managed class in its classes 
 ManagedClass<AppWorker> managedClass =  container.getManagedClass(AppWorker.class);
 IManagedMethod managedMethod = managedClass.getManagedMethod("execute");
 Object[] arguments = getArguments();
-Value value = managedMethod.invoke(container.getInstance(managedClass), arguments);
+Value value = managedMethod.invoke(managedClass.getInstance(), arguments);
 ```
 
-Managed class provides access to implementation [methods](Managed-Method) using method name, allowing business method invocation via reflection. Usual usage pattern is to obtain parent managed class from container then get the method. Managed class instance is also obtained from container.
+Managed class provides access to implementation [methods](Managed-Method) using method name, allowing business method invocation via reflection. Usual usage pattern is to obtain parent managed class from container then get the method. Managed class instance is also obtained from managed class itself.

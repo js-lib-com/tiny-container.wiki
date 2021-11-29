@@ -11,7 +11,7 @@ Container services are implemented as extension [modules](Modules) - discovered 
 
 A managed class has a bind declared to container injector with a scope depending on application needs. There is a method to retrieve managed class instance. On injector bindings managed class is identified by `interface class`. Here term `interface` denotes a class that identify managed class and indeed usually is Java interface. Anyway, it can be as well an abstract or a concrete base class. The point is, managed class implementation must implement or extend this `interface`.
 
-Container uses interface classes to identify managed classes in its classes pool. For this reason is not possible to use the same interface class for two different managed classes.
+Container uses interface class to identify managed class in its classes pool. For this reason is not possible to use the same interface class for two different managed classes.
 
 Managed class provides access to implementation [methods](Managed-Method) via method name allowing business method invocation via reflection. Usual usage pattern is to obtain parent managed class form which we get the method. Parent managed class instance is also obtained from container.
 

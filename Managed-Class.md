@@ -62,7 +62,7 @@ To declared a post-construct hook one should use [@PostConstruct](PostConstruct-
 ## Instance Pre-Destroy Processors
 Pre-destroy processors are designed to flush internal state and release external resources when managed class is closed. These services are actually executed on and have relevance only for instances that are still active when container is shutdown. For managed instances destroyed by garbage collector this processors are not executed, even if declared. 
 
-To declared a pre-destroy hook one should use [@PreDestroy](PreDestroy-Annotation) annotation on implementation class. Interface annotation is supported but it does not make too much sense to expose a pre-destroy hook.
+Managed class has a close method, executed on container shutdown. This close method takes care to detect if managed class has an instance active on an injector scope cache and execute its `@PreDestroy` method.
 
 ```java
 public class Service implements IService {
@@ -73,4 +73,4 @@ public class Service implements IService {
 }
 ```
 
-Managed class has a close method, executed on container shutdown. This close method takes care to detect if managed class has an instance active on an injector scope cache and execute its `@PreDestroy` method.
+To declared a pre-destroy hook one should use [@PreDestroy](PreDestroy-Annotation) annotation on implementation class. Interface annotation is supported but it does not make too much sense to expose a pre-destroy hook.

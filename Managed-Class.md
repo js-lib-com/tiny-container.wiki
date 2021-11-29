@@ -38,7 +38,13 @@ if (service instanceof IClassPostLoadedProcessor) {
 ## Instance Post-Construct Processors
 Managed class implements `IInstanceCreatedListener` interface and every time a new instance is created by injector its `onInstanceCreated(Object)` listener is executed. This is indeed true only for newly created instances, for instances reused from scope caches this listener is not signaled.
 
-services executed after instances creation,
+Managed class keeps a list of instance post-constructors initialized on service scanning. 
+
+```
+instancePostConstructors.forEach(processor -> {
+	processor.onInstancePostConstruct(instance);
+});
+```
 
 ## Instance Pre-Destroy Processors
 services executed before instances destruction.

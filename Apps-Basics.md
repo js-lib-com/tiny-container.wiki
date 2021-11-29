@@ -1,4 +1,4 @@
-The ultimate goal of writing code is to provides business services to clients. In abstract, always there will be a client that consume some services and in many cases there is the need to cross-cutting services; otherwise [AOP](https://en.wikipedia.org/wiki/Aspect-oriented_programming) would not be invented. 
+The ultimate goal of code writing is to provide customers with business services. In the abstract, there will always be a customer who consumes some services and in many cases transversal services are needed; otherwise [AOP](https://en.wikipedia.org/wiki/Aspect-oriented_programming) would not have been invented.
 
 Container services allow developer to focus strictly on business concerns, whereas additional, cross-cutting concerns are handled by container. Application developer is not required to be an expert at system-level programming; usually does not program transactions, security, remote access, or other services into the business logic but relies on container for these.
 

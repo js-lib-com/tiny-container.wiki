@@ -62,7 +62,7 @@ public class Service implements IService {
 To declared a post-construct hook one should use [@PostConstruct](PostConstruct-Annotation) annotation on implementation class. Interface annotation is supported but it does not make too much sense to expose a post-construct hook.
 
 ## Instance Pre-Destroy Processors
-Pre-destroy processors are designed to flush internal state and release external resources when managed class is closed. These services are actually executed on and have relevance only for instances that are still active when container is shutdown. For managed instances destroyed by garbage collector this processors are not executed, even if declared. 
+Pre-destroy processors are designed to flush internal state and release external resources when managed class is closed. These services are actually executed on and have relevance only for instances with scope that are still active when container is shutdown. For managed instances destroyed by garbage collector this processors are not executed, even if declared. 
 
 Managed class has a close method, executed on container shutdown. This close method takes care to detect if managed class has an instance active on an injector scope cache and execute its `@PreDestroy` method.
 

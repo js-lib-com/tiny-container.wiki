@@ -19,3 +19,6 @@ There is not order guaranteed on pre-destroy hooks execution. Clean up logic sho
 ## Warning
 `javax.annotation.PreDestroy` annotation is processed only for managed instances with scope that are still active on container graceful shutdown.
 
+---
+
+- [Annotations](Annotations)

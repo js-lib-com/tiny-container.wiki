@@ -2,6 +2,8 @@
 
 Pre-destroy methods are used to flush internal state on persistent external memory and release external resources when container is shutdown. Since they prevent data loss and resources leak, pre-destroy methods should treated with respect, even if they are executed only on container graceful shutdown.
 
+To declared a pre-destroy hook one should use `@PreDestroy` annotation on implementation class. Interface annotation is supported but it does not make too much sense to expose a pre-destroy hook.
+
 ```java
 public class Service implements IService {
 	@PreDestroy
@@ -12,7 +14,7 @@ public class Service implements IService {
 }
 ```
 
-To declared a pre-destroy hook one should use `@PreDestroy` annotation on implementation class. Interface annotation is supported but it does not make too much sense to expose a pre-destroy hook.
+There is not order guaranteed on pre-destroy hooks execution. Clean up logic should not rely on a particular order for managed instances destruction. As a rule of thumb every managed instance should care about it own state and resources.
 
 ## Warning
 `javax.annotation.PreDestroy` annotation is processed only for managed instances with scope that are still active on container graceful shutdown.

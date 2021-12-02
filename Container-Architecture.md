@@ -14,6 +14,9 @@ Tiny Container architecture is inspired by micro-kernel pattern having a minimal
 
 ## Optional Services
 
+![Alt text](https://rawgithub.com/potherca-blog/StackOverflow/master/question.13808020.include-an-svg-hosted-on-github-in-markdown/controllers_brief.svg)
+<img src="https://rawgithub.com/potherca-blog/StackOverflow/master/question.13808020.include-an-svg-hosted-on-github-in-markdown/controllers_brief.svg">
+
 ---
 
 - [Modules](Modules)

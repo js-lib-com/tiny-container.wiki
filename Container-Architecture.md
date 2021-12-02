@@ -4,18 +4,13 @@ Tiny Container architecture is inspired by micro-kernel pattern having a minimal
 
 ## Container Core
 
-![](http://js-lib.com/container-architecture.svg)
-
-<img src="http://js-lib.com/container-architecture.svg" />
+<object data="images/container-architecture.svg" type="image/svg+xml"></object>
 
 ## Built-in Services
 
 ## Web Services
 
 ## Optional Services
-
-![Alt text](https://rawgithub.com/potherca-blog/StackOverflow/master/question.13808020.include-an-svg-hosted-on-github-in-markdown/controllers_brief.svg)
-<img src="https://rawgithub.com/potherca-blog/StackOverflow/master/question.13808020.include-an-svg-hosted-on-github-in-markdown/controllers_brief.svg">
 
 ---
 

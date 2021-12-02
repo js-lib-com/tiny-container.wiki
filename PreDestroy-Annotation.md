@@ -6,7 +6,7 @@ Pre-destroy methods are used to flush internal state on persistent external memo
 public class Service implements IService {
 	@PreDestroy
 	private void preDestroy() {
-		log.trace("preDestroy()");
+		// internal state flush and external resources release
 	}
 }
 ```

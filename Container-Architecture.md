@@ -4,7 +4,7 @@ Tiny Container architecture is inspired by micro-kernel pattern having a minimal
 
 ## Container Core
 
-![](images/container-architecture.svg)
+![](http://js-lib.com/container-architecture.svg)
 
 ## Built-in Services
 

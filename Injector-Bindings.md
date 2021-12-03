@@ -15,3 +15,16 @@ Tiny Container uses the same DSL but with couple minor extensions and there are 
 | named(String) | Convenient variant for {@link #with(Annotation)} when qualifier annotation is <code>Names.named(name)</code>. |
 | with(Annotation) | Add binding qualifier annotation. Qualifier value is used together with binding type to define instance key. This property is optional with default to null. |
 | with(Class<? extends Annotation>) | Variant of `with(Annotation)` when type qualifier value is the annotation type itself. |
+
+## with
+Attribute `with` is used to declare binding type qualifier. Given annotation qualifier should implement hash code and equal as described by [Annotation#hashCode](https://docs.oracle.com/javase/8/docs/api/java/lang/annotation/Annotation.html#hashCode--), respective [Annotation#equals](https://docs.oracle.com/javase/8/docs/api/java/lang/annotation/Annotation.html#equals-java.lang.Object-).
+
+```java
+bind(IPerson.class).with(Names.name("developer").to(Developer.class);
+```
+
+```java
+@Inject
+@Named("developer")
+private IPerson developer;
+```

@@ -5,10 +5,12 @@ Tiny Container architecture is inspired by micro-kernel pattern having a minimal
 ## Container Core
 
 ## Built-in Services
+Built-in services are mandatory and includes into every Tiny Container distributions. Current implementation mandates only managed instances life cycle and start-up.
 
 ## Web Services
 
 ## Optional Services
+All container services, beside the built-in ones, are optional. Application developer is free to choose what the business logic need and to include into project.
 
 ## REST
 

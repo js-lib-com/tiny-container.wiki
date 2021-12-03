@@ -65,7 +65,7 @@ public class AppService {
 ## Dependency Injection
 Dependency injection is the only mandatory service that Tiny Container provides, plus two injection related built-in services for managed instance life cycle and eager start-up.
 
-Tiny Container does not provide dependency injection by itself; instead it relies on external injector, that must implement `javax.inject` API.
+Tiny Container does not provide dependency injection by itself; instead it relies on external injector, that must implement `javax.inject` API. Injector implementation is loaded as Java service.
 
 On the other hand Java does specifies how injection should be used, that is, how to create and inject instances but leaves injector bindings declaration to implementation will.
 

@@ -17,8 +17,10 @@ Life cycle deals with instance [post-construct](PostConstruct-Annotation) and [p
 All container services, beside the built-in ones, are optional. Application developer is free to choose what the business logic need and to include into project.
 
 ## REST
+REST access to business services based on JAX-RS annotations.
 
 ## MVC
+Model View Controller framework for legacy applications.
 
 ---
 

@@ -69,11 +69,11 @@ Tiny Container does not provide dependency injection by itself; instead it relie
 
 On the other hand Java does specifies how injection should be used, that is, how to create and inject instances but leaves injector bindings declaration to implementation will.
 
-Anyway, there is an excelent solution implemented by [Google Guice](https://javadoc.io/doc/com.google.inject/guice/latest/com/google/inject/Binder.html) for bindings declaration, that uses a domain specific language - [DSL](https://en.wikipedia.org/wiki/Domain-specific_language).
+Anyway, there is an excellent solution implemented by [Google Guice](https://javadoc.io/doc/com.google.inject/guice/latest/com/google/inject/Binder.html) for bindings declaration, that uses a domain specific language - [DSL](https://en.wikipedia.org/wiki/Domain-specific_language).
 
-Tiny Container uses the same DSL but with couple minor extensions and there are actualy two options for injection bindings declaration: declarative via XML descriptor and imperative using module classes.
+Tiny Container uses the same DSL but with couple minor extensions and there are actually two options for injector bindings declaration: declarative via XML descriptor and imperative using module classes.
 
-Both example declare the same injection bindings. First is a XML descriptor that is loaded from application resources.
+Both example declare the same injection bindings. First is a XML descriptor that is loaded from application resources. Root attribute `package` is used whenever a class is declared using its simple name. The other attributes are all part of injector bindings DSL.
 
 ```xml
 <module package="js.tiny.container.console">
@@ -89,20 +89,9 @@ Both example declare the same injection bindings. First is a XML descriptor that
 </module>
 ```
 
-And here a module class. This option has the clear advantage of type checked by compiler.
+And here a module class. This option has the clear advantage of type checked by compiler. Package declaration and imports omitted for brevity.
 
 ```java
-package js.tiny.container.console;
-
-import javax.inject.Singleton;
-import javax.persistence.EntityManager;
-
-import js.injector.AbstractModule;
-
-import js.hera.dev.HostSystem;
-import js.tiny.container.timer.Timer;
-import js.transaction.eclipselink.EntityManagerImpl;
-
 public class Module extends AbstractModule {
 	@Override
 	protected void configure() {

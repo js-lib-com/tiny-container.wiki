@@ -19,7 +19,7 @@
       - [Environment](Tomcat-Environment)
       - [Security](Tomcat-Security)
 
-    - Tiny Server
+    - [Tiny Server](Tiny-Server)
 
 - [Extensions](Extensions)
 

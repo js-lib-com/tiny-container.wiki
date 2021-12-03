@@ -20,6 +20,10 @@ Tiny Container uses the same DSL but with couple minor extensions and there are 
 ## to
 Attribute `to` is used to set implementation class.
 
+```java
+bind(IPerson.class).to(Developer.class);
+```
+
 ## with
 Attribute `with` is used to declare binding type qualifier. Given annotation qualifier should implement hash code and equal as described by [Annotation#hashCode](https://docs.oracle.com/javase/8/docs/api/java/lang/annotation/Annotation.html#hashCode--), respective [Annotation#equals](https://docs.oracle.com/javase/8/docs/api/java/lang/annotation/Annotation.html#equals-java.lang.Object-).
 

@@ -68,7 +68,7 @@ Tiny Container uses an external injector that should implement `javax.inject` AP
 There two options for injection bindings declaration: declarative XML descriptor and imperative module.
 
 ```xml
-<app package="js.tiny.container.console">
+<module package="js.tiny.container.console">
 	<binding bind="javax.persistence.EntityManager" to="js.transaction.eclipselink.EntityManagerImpl" />
 	<binding bind="js.tiny.container.timer.Timer" in="SINGLETON" />
 	
@@ -77,7 +77,7 @@ There two options for injection bindings declaration: declarative XML descriptor
 
 	<binding bind="IDeviceDAO" to="DeviceDAO" in="SINGLETON" />
 	<binding bind="IService" to="Service" in="SINGLETON" />
-</app>
+</module>
 ```
 
 ```java

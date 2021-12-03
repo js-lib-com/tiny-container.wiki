@@ -72,7 +72,8 @@ There two options for injection bindings declaration: declarative XML descriptor
 	<binding bind="javax.persistence.EntityManager" to="js.transaction.eclipselink.EntityManagerImpl" />
 	<binding bind="js.tiny.container.timer.Timer" in="javax.inject.Singleton" />
 	
-	<binding bind="GreetingsFactory" />
+	<binding bind="IGreetingsFactory" named="casual" to="CasualGreetingsFactory" />
+	<binding bind="IGreetingsFactory" named="formal" to="FormalGreetingsFactory" />
 	<binding bind="js.hera.dev.HostSystem" on="http://dht-sensor.local" />
 
 	<binding bind="IDeviceDAO" to="DeviceDAO" in="javax.inject.Singleton" />
@@ -98,7 +99,8 @@ public class Module extends AbstractModule {
 		bind(EntityManager.class).to(EntityManagerImpl.class);
 		bind(Timer.class).in(Singleton.class);
 		
-		bind(GreetingsFactory.class);
+		bind(IGreetingsFactory.class).named("casual").to(CasualGreetingsFactory);
+		bind(IGreetingsFactory.class).named("formal").to(FormalGreetingsFactory);
 		bind(HostSystem.class).on("http://dht-sensor.local");
 
 		bind(IDeviceDAO.class).to(DeviceDAO.class).in(Singleton.class);

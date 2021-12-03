@@ -71,7 +71,7 @@ On the other hand Java does specifies how injection should be used, that is, how
 
 Anyway, there is an excelent solution implemented by [Google Guice](https://javadoc.io/doc/com.google.inject/guice/latest/com/google/inject/Binder.html) for bindings declaration, that uses a domain specific language - [DSL](https://en.wikipedia.org/wiki/Domain-specific_language).
 
-Tiny Container uses the same EDSL but with couple minor extensions and there are actualy two options for injection bindings declaration: declarative via XML descriptor and imperative using module classes.
+Tiny Container uses the same DSL but with couple minor extensions and there are actualy two options for injection bindings declaration: declarative via XML descriptor and imperative using module classes.
 
 Both example declare the same injection bindings. First is a XML descriptor that is loaded from application resources.
 

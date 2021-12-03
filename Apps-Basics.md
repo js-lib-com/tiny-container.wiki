@@ -68,15 +68,15 @@ Tiny Container uses an external injector that should implement `javax.inject` AP
 There two options for injection bindings declaration: declarative XML descriptor and imperative module.
 
 ```xml
-<app>
+<app package="js.tiny.container.console">
 	<entity-manager interface="javax.persistence.EntityManager" class="js.transaction.eclipselink.EntityManagerImpl" />
 	<timer class="js.tiny.container.timer.Timer" scope="SINGLETON" />
 	
-	<greetings class="js.tiny.container.console.GreetingsFactory" />
+	<greetings class="GreetingsFactory" />
 	<humidity-sensor interface="js.hera.dev.HostSystem" type="REMOTE" url="http://dht-sensor.local" />
 
-	<device-dao interface="js.tiny.container.console.IDeviceDAO" class="js.tiny.container.console.DeviceDAO" scope="SINGLETON" />
-	<service interface="js.tiny.container.console.IService" class="js.tiny.container.console.Service" scope="SINGLETON" />
+	<device-dao interface="IDeviceDAO" class="DeviceDAO" scope="SINGLETON" />
+	<service interface="IService" class="Service" scope="SINGLETON" />
 </app>
 ```
 

@@ -7,7 +7,7 @@ Tiny Container architecture is inspired by micro-kernel pattern having a minimal
 ## Built-in Services
 Built-in services are mandatory and included into every Tiny Container distributions. Current implementation mandates only managed instances start-up and life cycle.
 
-By default managed instances are created on the fly, when first needed. Anyway, there are services that need to be launched at container start, e.g. services with timer methods. In this case uses `Startup` annotation to ensure instance is created on container start.
+By default managed instances are created on the fly, when first needed. Anyway, there are services that need to be launched at container start, e.g. services with timer methods. In this case uses [Startup](Startup-Annotation) annotation to ensure instance is created on container start.
 
 Life cycle deals with instance [post-construct](PostConstruct-Annotation) and [pre-destroy](PreDestroy-Annotation).
 

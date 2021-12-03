@@ -13,18 +13,18 @@ Tiny Container uses the same DSL but with couple minor extensions and there are 
 | [annotatedWith(Annotation)](#with) | Compatible variant for `with(Annotation)`. |
 | [annotatedWith(Class<? extends Annotation>)](#with) | Compatible variant for `with(Class)`. |
 | [in(Class<? extends Annotation>)](#in) | Declares the instance life span. When using this attribute, a new `scoped provider` is created that wraps current provider. |
-| instance(T) | |
-| named(String) | Convenient variant for {@link #with(Annotation)} when qualifier annotation is <code>Names.named(name)</code>. |
-| on(String) | |
-| on(URI) | |
-| provider(Provider<T>) | |
-| provider(ITypedProvider<T>) | |
-| service() | |
-| to(Class<? extends T>) | Set binding implementation class. |
-| toInstance(T) | Compatible variant for {@link #to(Class)}. |
-| toProvider(Provider<T>) | Compatible variant for {@link #provider(Provider)}. |
-| with(Annotation) | Add binding qualifier annotation. Qualifier value is used together with binding type to define instance key. This property is optional with default to null. |
-| with(Class<? extends Annotation>) | Variant of `with(Annotation)` when type qualifier value is the annotation type itself. |
+| [instance(T)](#instance) | |
+| [named(String)](#with) | Convenient variant for {@link #with(Annotation)} when qualifier annotation is <code>Names.named(name)</code>. |
+| [on(String)](#on) | |
+| [on(URI)](#on) | |
+| [provider(Provider<T>)](#provider) | |
+| [provider(ITypedProvider<T>)](#provider) | |
+| [service()](#service) | |
+| [to(Class<? extends T>)](#to) | Set binding implementation class. |
+| [toInstance(T)](#instance) | Compatible variant for {@link #to(Class)}. |
+| [toProvider(Provider<T>)](#provider) | Compatible variant for {@link #provider(Provider)}. |
+| [with(Annotation)](#with) | Add binding qualifier annotation. Qualifier value is used together with binding type to define instance key. This property is optional with default to null. |
+| [with(Class<? extends Annotation>)](#with) | Variant of `with(Annotation)` when type qualifier value is the annotation type itself. |
 
 ## in
 

@@ -63,9 +63,17 @@ public class AppService {
 ```
 
 ## Dependency Injection
-Tiny Container uses an external injector that should implement `javax.inject` API.
+Dependency injection is the only mandatory service that Tiny Container provides, plus two injection related built-in services for managed instance life cycle and eager start-up.
 
-There two options for injection bindings declaration: declarative XML descriptor and imperative module.
+Tiny Container does not provide dependency injection by itself; instead it relies on external injector, that must implement `javax.inject` API. Injector implementation is loaded as Java service.
+
+On the other hand Java does specifies how injection should be used, that is, how to create and inject instances but leaves injector bindings declaration to implementation will.
+
+Anyway, there is an excellent solution implemented by [Google Guice](https://javadoc.io/doc/com.google.inject/guice/latest/com/google/inject/Binder.html) for bindings declaration, that uses a domain specific language - [DSL](https://en.wikipedia.org/wiki/Domain-specific_language).
+
+Tiny Container uses the same DSL but with couple minor extensions and there are actually two options for injector bindings declaration: declarative via XML descriptor and imperative using module classes.
+
+Both example declare the same injection bindings. First is a XML descriptor that is loaded from application resources. Root attribute `package` is used whenever a class is declared using its simple name. The other attributes are all part of injector bindings DSL.
 
 ```xml
 <module package="js.tiny.container.console">
@@ -81,18 +89,9 @@ There two options for injection bindings declaration: declarative XML descriptor
 </module>
 ```
 
+And here the module class that declares exactly the same injector bindings. This option has the clear advantage of type checked by compiler. Beside that, module class allows for, instance and provider bindings that are not possible with XML descriptor.
+
 ```java
-package js.tiny.container.console;
-
-import javax.inject.Singleton;
-import javax.persistence.EntityManager;
-
-import js.injector.AbstractModule;
-
-import js.hera.dev.HostSystem;
-import js.tiny.container.timer.Timer;
-import js.transaction.eclipselink.EntityManagerImpl;
-
 public class Module extends AbstractModule {
 	@Override
 	protected void configure() {
@@ -108,6 +107,7 @@ public class Module extends AbstractModule {
 	}
 }
 ```
+Package declaration and imports was omitted for brevity. See [Injector Bindings](Injector-Bindings) for details.
 
 ## Managed Instances
 In order to benefit from container provided services, class instances should be created via injection, usually using annotation. We can see injection as Java `new` operator. Also, the same as with Java, there is the option to create instance `reflectively` using Tiny Container APIs. This may be the only option to invoke a method when we know its name at runtime, e.g. get method name from a configuration file, from user interface or from remote.

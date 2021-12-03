@@ -9,6 +9,7 @@
     - [REST](REST-Guide)
     - [MVC](MVC-Guide)
   - [Console Applications](Console-App-Guide)
+  - [Injector Bindings](Injector-Bindings)
   - [Annotations](Annotations)
   - [Reflection](Managed-Class-Reflection)
 

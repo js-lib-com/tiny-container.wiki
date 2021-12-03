@@ -15,7 +15,7 @@ Tiny Container uses the same DSL but with couple minor extensions and there are 
 | [in(Class<? extends Annotation>)](#in) | Declares the instance life span. When using this attribute, a new `scoped provider` is created that wraps current provider. |
 | [instance(T)](#instance) | |
 | [named(String)](#with) | Convenient variant for {@link #with(Annotation)} when qualifier annotation is <code>Names.named(name)</code>. |
-| [on(String)](#on) | |
+| [on(String)](#on) | Convenient variant for `on(URI)` using URI string representation. |
 | [on(URI)](#on) | |
 | [provider(Provider<T>)](#provider) | |
 | [provider(ITypedProvider<T>)](#provider) | |

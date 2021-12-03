@@ -24,6 +24,11 @@ Attribute `to` is used to set implementation class.
 bind(IPerson.class).to(Developer.class);
 ```
 
+```java
+@Inject
+private IPerson developer;
+```
+
 ## with
 Attribute `with` is used to declare binding type qualifier. Given annotation qualifier should implement hash code and equal as described by [Annotation#hashCode](https://docs.oracle.com/javase/8/docs/api/java/lang/annotation/Annotation.html#hashCode--), respective [Annotation#equals](https://docs.oracle.com/javase/8/docs/api/java/lang/annotation/Annotation.html#equals-java.lang.Object-).
 

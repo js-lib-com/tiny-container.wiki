@@ -89,7 +89,7 @@ Both example declare the same injection bindings. First is a XML descriptor that
 </module>
 ```
 
-And here the module class that declares exactly the same injector bindings. This option has the clear advantage of type checked by compiler. Package declaration and imports omitted for brevity.
+And here the module class that declares exactly the same injector bindings. This option has the clear advantage of type checked by compiler. Beside that, module class allows for, instance and provider bindings that are not possible with XML descriptor.
 
 ```java
 public class Module extends AbstractModule {
@@ -107,6 +107,7 @@ public class Module extends AbstractModule {
 	}
 }
 ```
+Package declaration and imports was omitted for brevity.
 
 ## Managed Instances
 In order to benefit from container provided services, class instances should be created via injection, usually using annotation. We can see injection as Java `new` operator. Also, the same as with Java, there is the option to create instance `reflectively` using Tiny Container APIs. This may be the only option to invoke a method when we know its name at runtime, e.g. get method name from a configuration file, from user interface or from remote.

@@ -62,6 +62,8 @@ public class AppService {
 }
 ```
 
+## Dependency Injection
+
 ## Managed Instances
 In order to benefit from container provided services, class instances should be created via injection, usually using annotation. We can see injection as Java `new` operator. Also, the same as with Java, there is the option to create instance `reflectively` using Tiny Container APIs. This may be the only option to invoke a method when we know its name at runtime, e.g. get method name from a configuration file, from user interface or from remote.
 

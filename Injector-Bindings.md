@@ -13,8 +13,12 @@ Tiny Container uses the same DSL but with couple minor extensions and there are 
 | annotatedWith(Annotation) | Compatible version for `with(Annotation)`. |
 | annotatedWith(Class<? extends Annotation>) | Compatible version for `with(Class)`. |
 | named(String) | Convenient variant for {@link #with(Annotation)} when qualifier annotation is <code>Names.named(name)</code>. |
+| to(Class<? extends T>) | Set binding implementation class. |
 | with(Annotation) | Add binding qualifier annotation. Qualifier value is used together with binding type to define instance key. This property is optional with default to null. |
 | with(Class<? extends Annotation>) | Variant of `with(Annotation)` when type qualifier value is the annotation type itself. |
+
+## to
+Attribute `to` is used to set implementation class.
 
 ## with
 Attribute `with` is used to declare binding type qualifier. Given annotation qualifier should implement hash code and equal as described by [Annotation#hashCode](https://docs.oracle.com/javase/8/docs/api/java/lang/annotation/Annotation.html#hashCode--), respective [Annotation#equals](https://docs.oracle.com/javase/8/docs/api/java/lang/annotation/Annotation.html#equals-java.lang.Object-).

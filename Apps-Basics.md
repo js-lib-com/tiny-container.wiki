@@ -70,13 +70,13 @@ There two options for injection bindings declaration: declarative XML descriptor
 ```xml
 <module package="js.tiny.container.console">
 	<binding bind="javax.persistence.EntityManager" to="js.transaction.eclipselink.EntityManagerImpl" />
-	<binding bind="js.tiny.container.timer.Timer" in="SINGLETON" />
+	<binding bind="js.tiny.container.timer.Timer" in="javax.inject.Singleton" />
 	
 	<binding bind="GreetingsFactory" />
 	<binding bind="js.hera.dev.HostSystem" on="http://dht-sensor.local" />
 
-	<binding bind="IDeviceDAO" to="DeviceDAO" in="SINGLETON" />
-	<binding bind="IService" to="Service" in="SINGLETON" />
+	<binding bind="IDeviceDAO" to="DeviceDAO" in="javax.inject.Singleton" />
+	<binding bind="IService" to="Service" in="javax.inject.Singleton" />
 </module>
 ```
 

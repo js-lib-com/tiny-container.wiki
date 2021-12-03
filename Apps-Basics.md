@@ -69,14 +69,14 @@ There two options for injection bindings declaration: declarative XML descriptor
 
 ```xml
 <app package="js.tiny.container.console">
-	<bind interface="javax.persistence.EntityManager" class="js.transaction.eclipselink.EntityManagerImpl" />
-	<bind class="js.tiny.container.timer.Timer" scope="SINGLETON" />
+	<binding bind="javax.persistence.EntityManager" to="js.transaction.eclipselink.EntityManagerImpl" />
+	<binding bind="js.tiny.container.timer.Timer" in="SINGLETON" />
 	
-	<bind class="GreetingsFactory" />
-	<bind interface="js.hera.dev.HostSystem" type="REMOTE" url="http://dht-sensor.local" />
+	<binding bind="GreetingsFactory" />
+	<binding bind="js.hera.dev.HostSystem" on="http://dht-sensor.local" />
 
-	<bind interface="IDeviceDAO" class="DeviceDAO" scope="SINGLETON" />
-	<bind interface="IService" class="Service" scope="SINGLETON" />
+	<binding bind="IDeviceDAO" to="DeviceDAO" in="SINGLETON" />
+	<binding bind="IService" to="Service" in="SINGLETON" />
 </app>
 ```
 

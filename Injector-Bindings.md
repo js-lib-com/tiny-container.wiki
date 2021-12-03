@@ -10,17 +10,31 @@ Tiny Container uses the same DSL but with couple minor extensions and there are 
 
 | Attribute | Description |
 |-----------|-------------|
-| annotatedWith(Annotation) | Compatible version for `with(Annotation)`. |
-| annotatedWith(Class<? extends Annotation>) | Compatible version for `with(Class)`. |
-| named(String) | Convenient variant for {@link #with(Annotation)} when qualifier annotation is <code>Names.named(name)</code>. |
-| to(Class<? extends T>) | Set binding implementation class. |
-| instance(T) | |
-| provider(Provider<T>) | |
-| service() | |
-| on(String) | |
+| annotatedWith(Annotation) | Compatible variant for `with(Annotation)`. |
+| annotatedWith(Class<? extends Annotation>) | Compatible variant for `with(Class)`. |
 | in(Class<? extends Annotation>) | |
+| instance(T) | |
+| named(String) | Convenient variant for {@link #with(Annotation)} when qualifier annotation is <code>Names.named(name)</code>. |
+| on(String) | |
+| on(URI) | |
+| provider(Provider<T>) | |
+| provider(ITypedProvider<T>) | |
+| service() | |
+| to(Class<? extends T>) | Set binding implementation class. |
+| toInstance(T) | Compatible variant for {@link #to(Class)}. |
+| toProvider(Provider<T>) | Compatible variant for {@link #provider(Provider)}. |
 | with(Annotation) | Add binding qualifier annotation. Qualifier value is used together with binding type to define instance key. This property is optional with default to null. |
 | with(Class<? extends Annotation>) | Variant of `with(Annotation)` when type qualifier value is the annotation type itself. |
+
+## in
+
+## instance
+
+## on
+
+## provider
+
+## service
 
 ## to
 Attribute `to` is used to set implementation class.

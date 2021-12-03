@@ -21,7 +21,7 @@
 
     - Tiny Server
 
-- Extensions
+- [Extensions](Extensions)
 
 - [Implementation Details](Implementation-Details)
   - [Container Architecture](Container-Architecture)

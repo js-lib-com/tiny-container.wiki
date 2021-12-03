@@ -63,9 +63,17 @@ public class AppService {
 ```
 
 ## Dependency Injection
-Tiny Container uses an external injector that should implement `javax.inject` API.
+Dependency injection is the only mandatory service that Tiny Container provides, plus two injection related built-in services for managed instance life cycle and eager start-up.
 
-There two options for injection bindings declaration: declarative XML descriptor and imperative module.
+Tiny Container does not provide dependency injection by itself; instead it relies on external injector, that must implement `javax.inject` API.
+
+On the other hand Java does specifies how injection should be used, that is, how to create and inject instances but leaves injector bindings declaration to implementation will.
+
+Anyway, there is an excelent solution implemented by Google Guice for bindings declaration, that uses a domain specific language.
+
+Tiny Container uses the same EDSL but with couple minor extensions and there are actualy two options for injection bindings declaration: declarative via XML descriptor and imperative using module classes.
+
+Both example declare the same injection bindings. First is a XML descriptor that is loaded from application resources.
 
 ```xml
 <module package="js.tiny.container.console">
@@ -80,6 +88,8 @@ There two options for injection bindings declaration: declarative XML descriptor
 	<binding bind="IService" to="Service" in="javax.inject.Singleton" />
 </module>
 ```
+
+And here a module class. This option has the clear advantage of type checked by compiler.
 
 ```java
 package js.tiny.container.console;

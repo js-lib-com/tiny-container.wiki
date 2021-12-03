@@ -89,7 +89,7 @@ Both example declare the same injection bindings. First is a XML descriptor that
 </module>
 ```
 
-And here a module class. This option has the clear advantage of type checked by compiler. Package declaration and imports omitted for brevity.
+And here the module class that declares exactly the same injector bindings. This option has the clear advantage of type checked by compiler. Package declaration and imports omitted for brevity.
 
 ```java
 public class Module extends AbstractModule {

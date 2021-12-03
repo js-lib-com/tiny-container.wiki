@@ -1,1 +1,1 @@
-Tiny Server intergration.
+Tiny Server intregration.

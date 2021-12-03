@@ -65,6 +65,48 @@ public class AppService {
 ## Dependency Injection
 Tiny Container uses an external injector that should implement `javax.inject` API.
 
+There two options for injection bindings declaration: declarative XML descriptor and imperative module.
+
+```xml
+<app>
+	<entity-manager interface="javax.persistence.EntityManager" class="js.transaction.eclipselink.EntityManagerImpl" />
+	<timer class="js.tiny.container.timer.Timer" scope="SINGLETON" />
+	
+	<greetings class="js.tiny.container.console.GreetingsFactory" />
+	<humidity-sensor interface="js.hera.dev.HostSystem" type="REMOTE" url="http://dht-sensor.local" />
+
+	<device-dao interface="js.tiny.container.console.IDeviceDAO" class="js.tiny.container.console.DeviceDAO" scope="SINGLETON" />
+	<service interface="js.tiny.container.console.IService" class="js.tiny.container.console.Service" scope="SINGLETON" />
+</app>
+```
+
+```java
+package js.tiny.container.console;
+
+import javax.inject.Singleton;
+import javax.persistence.EntityManager;
+
+import js.injector.AbstractModule;
+
+import js.hera.dev.HostSystem;
+import js.tiny.container.timer.Timer;
+import js.transaction.eclipselink.EntityManagerImpl;
+
+public class Module extends AbstractModule {
+	@Override
+	protected void configure() {
+		bind(EntityManager.class).to(EntityManagerImpl.class);
+		bind(Timer.class).in(Singleton.class);
+		
+		bind(GreetingsFactory.class);
+		bind(HostSystem.class).on("http://dht-sensor.local");
+
+		bind(IDeviceDAO.class).to(DeviceDAO.class).in(Singleton.class);
+		bind(IService.class).to(Service.class).in(Singleton.class);
+	}
+}
+```
+
 ## Managed Instances
 In order to benefit from container provided services, class instances should be created via injection, usually using annotation. We can see injection as Java `new` operator. Also, the same as with Java, there is the option to create instance `reflectively` using Tiny Container APIs. This may be the only option to invoke a method when we know its name at runtime, e.g. get method name from a configuration file, from user interface or from remote.
 

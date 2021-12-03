@@ -23,6 +23,12 @@ Attribute `with` is used to declare binding type qualifier. Given annotation qua
 bind(IPerson.class).with(Names.name("developer").to(Developer.class);
 ```
 
+The same result, in this particular case of `@Named` qualifier.
+
+```java
+bind(IPerson.class).with("developer").to(Developer.class);
+```
+
 ```java
 @Inject
 @Named("developer")

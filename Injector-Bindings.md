@@ -12,7 +12,7 @@ Tiny Container uses the same DSL but with couple minor extensions and there are 
 |-----------|-------------|
 | annotatedWith(Annotation) | Compatible variant for `with(Annotation)`. |
 | annotatedWith(Class<? extends Annotation>) | Compatible variant for `with(Class)`. |
-| in(Class<? extends Annotation>) | |
+| in(Class<? extends Annotation>) | Declares the instance life span. When using this attribute, a new `scoped provider` is created that wraps current provider. |
 | instance(T) | |
 | named(String) | Convenient variant for {@link #with(Annotation)} when qualifier annotation is <code>Names.named(name)</code>. |
 | on(String) | |

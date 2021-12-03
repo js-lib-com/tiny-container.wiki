@@ -7,3 +7,11 @@ On the other hand Java does specifies how injection should be used, that is, how
 Anyway, there is an excellent solution implemented by [Google Guice](https://javadoc.io/doc/com.google.inject/guice/latest/com/google/inject/Binder.html) for bindings declaration, that uses a domain specific language - [DSL](https://en.wikipedia.org/wiki/Domain-specific_language).
 
 Tiny Container uses the same DSL but with couple minor extensions and there are actually two options for injector bindings declaration: declarative via XML descriptor and imperative using module classes.
+
+| Attribute | Description |
+|-----------|-------------|
+| annotatedWith(Annotation) | Compatible version for `with(Annotation)`. |
+| annotatedWith(Class<? extends Annotation>) | Compatible version for `with(Class)`. |
+| named(String) | Convenient variant for {@link #with(Annotation)} when qualifier annotation is <code>Names.named(name)</code>. |
+| with(Annotation) | Add binding qualifier annotation. Qualifier value is used together with binding type to define instance key. This property is optional with default to null. |
+| with(Class<? extends Annotation>) | Variant of `with(Annotation)` when type qualifier value is the annotation type itself. |

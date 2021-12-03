@@ -2,6 +2,7 @@
 
 - User's Guide
   - [Overview](Apps-Basics)
+    - [Dependency Injection](Apps-Basics#Dependency-Injection)
     - [Managed Instances](Apps-Basics#Managed-Instances)
   - [Web Applications](Web-App-Guide)
     - [HTTP-RMI](HTTP-RMI-Guide)

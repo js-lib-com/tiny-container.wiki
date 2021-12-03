@@ -7,7 +7,7 @@ Tiny Container architecture is inspired by micro-kernel pattern having a minimal
 ## Built-in Services
 Built-in services are mandatory and includes into every Tiny Container distributions. Current implementation mandates only managed instances life cycle and start-up.
 
-Life cycle deals with instance [post-construct](Post-Construct) and [pre-destroy](Pre-Destroy).
+Life cycle deals with instance [post-construct](PostConstruct-Annotation) and [pre-destroy](PreDestroy-Annotation).
 
 ## Web Services
 

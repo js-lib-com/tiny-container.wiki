@@ -1,4 +1,4 @@
-[Home](Home)
+- [Home](Home)
 
 - User's Guide
   - [Overview](Apps-Basics)

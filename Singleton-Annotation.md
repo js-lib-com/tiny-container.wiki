@@ -17,6 +17,14 @@ public class Module extends AbstractModule {
 
 Tiny Container does not use service annotations discovery and using `@Singleton` on a class definition is silently ignored.
 
+
+```java
+@Singleton
+public interface IService {
+}
+```
+Above `@Singleton` annotation is silently ignored.
+
 ---
 
 - [Annotations](Annotations)

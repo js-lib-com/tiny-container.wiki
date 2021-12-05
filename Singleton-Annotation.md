@@ -19,14 +19,14 @@ The same injector configuration using XML descriptor.
 ```
 
 ## Using on Types
-Tiny Container does not use service annotations discovery and using `@Singleton` on a type definition is silently ignored.
+Tiny Container does not use service annotations discovery and using `javax.inject.Singleton` on a type definition is silently ignored.
 
 ```java
 @Singleton
 public interface IService {
 }
 ```
-Above `@Singleton` annotation is silently ignored. Anyway, one can keep it for code documentation stating clearly that this service has only one instance per application.
+Above `javax.inject.Singleton` annotation is silently ignored. Anyway, one can keep it for code documentation stating clearly that this service has only one instance per application.
 
 ---
 

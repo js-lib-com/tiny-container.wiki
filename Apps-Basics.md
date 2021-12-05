@@ -76,7 +76,7 @@ Tiny Container uses the same DSL but with couple minor extensions and there are 
 Both example declare the same injection bindings. First is a XML descriptor that is loaded from application resources. Root attribute `package` is used whenever a class is declared using its simple name. The other attributes are all part of injector bindings DSL.
 
 ```xml
-<module package="js.tiny.container.console">
+<app package="js.tiny.container.console">
 	<binding bind="javax.persistence.EntityManager" to="js.transaction.eclipselink.EntityManagerImpl" />
 	<binding bind="js.tiny.container.timer.Timer" in="javax.inject.Singleton" />
 	
@@ -86,7 +86,7 @@ Both example declare the same injection bindings. First is a XML descriptor that
 
 	<binding bind="IDeviceDAO" to="DeviceDAO" in="javax.inject.Singleton" />
 	<binding bind="IService" to="Service" in="javax.inject.Singleton" />
-</module>
+</app>
 ```
 
 And here the module class that declares exactly the same injector bindings. This option has the clear advantage of type checked by compiler. Beside that, module class allows for lambda and instance bindings that are not possible with XML descriptor.

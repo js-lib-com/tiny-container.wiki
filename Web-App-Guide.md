@@ -43,7 +43,7 @@ Of course application should be singleton.
 ```xml
 <app package="com.business.service">
 	<binding bind="Application" in="javax.inject.Singleton" />
-</module>
+</app>
 ```
 
 ```java

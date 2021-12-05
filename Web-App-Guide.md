@@ -26,7 +26,6 @@ If need a place to store global state one can create an `Application` class and 
 @Singleton
 @Priority(0)
 public class Application {
-
 	@PostConstruct
 	private void postConstruct() {
 		// executed before all other application services

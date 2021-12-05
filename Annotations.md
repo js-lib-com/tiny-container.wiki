@@ -9,8 +9,9 @@ Almost all annotations are provided by Java SE or EE. There are couple of extens
 | [@Asynchronous](Asynchronous-Annotation) | Used to mark a session bean method as an asynchronous method or to designate all business methods of a session bean class as asynchronous. |
 | [@ContextParam](ContextParam-Annotation) | Mark fields to be initialized from runtime context parameter. Both static and instance fields can be initialized from context. |
 | [@Inject](Inject-Annotation) | Identifies injectable constructors, methods, and fields. May apply to static as well as instance members. |
-| [@PostConstruct](PostConstruct-Annotation) | The PostConstruct annotation is used on a method that needs to be executed after dependency injection is done to perform any initialization. |
-| [@PreDestroy](PreDestroy-Annotation) | The PreDestroy annotation is used on methods as a callback notification to signal that the instance is in the process of being removed by the container. |
+| [@PostConstruct](PostConstruct-Annotation) | The @PostConstruct annotation is used on a method that needs to be executed after dependency injection is done to perform any initialization. |
+| [@PreDestroy](PreDestroy-Annotation) | The @PreDestroy annotation is used on methods as a callback notification to signal that the instance is in the process of being removed by the container. |
+| [@Priority](Priority-Annotation) | The @Priority annotation can be applied to classes or parameters to indicate in what order they should be used. |
 | [@Remote](Remote-Annotation) | Declares the remote business interface(s) for a session bean. |
 | [@Resource](Resource-Annotation) | The Resource annotation marks a resource that is needed by the application.  |
 | [@RolesAllowed](RolesAllowed-Annotation) | Specifies the list of roles permitted to access method(s) in an application. |

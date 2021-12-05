@@ -23,7 +23,7 @@ Tiny Container does not use service annotations discovery and using `@Singleton`
 public interface IService {
 }
 ```
-Above `@Singleton` annotation is silently ignored.
+Above `@Singleton` annotation is silently ignored. Anyway, one can keep it for code documentation stating clearly that this service has only one instance per application.
 
 ---
 

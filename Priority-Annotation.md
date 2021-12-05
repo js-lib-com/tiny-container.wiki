@@ -8,3 +8,7 @@ It can be used on an application class that store global state to ensure it is c
 public class Application {
 }
 ```
+
+---
+
+- [Annotations](Annotations)

@@ -1,5 +1,21 @@
-`javax.inject.Singleton`
+`javax.inject.Singleton` is used to declare instance using `in` attribute on injector binding defintion.
 
+```xml
+<app package="com.business.service">
+	<binding bind="Application" in="javax.inject.Singleton" />
+</app>
+```
+
+```java
+public class Module extends AbstractModule {
+	@Override
+	protected void configure() {
+		bind(Application.class).in(Singleton.class);
+	}
+}
+```
+
+Tiny Container does not use service annotations discovery and using `@Singleton` on a class definition is silently ignored.
 
 ---
 

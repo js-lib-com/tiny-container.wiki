@@ -23,7 +23,6 @@
 If need a place to store global state one can create an `Application` class and configure to start first using [@Singleton](Singleton-Annotation) and zero [@Priority](Priority-Annotation) annotations. And, since Tiny Container ensure reversed destruction order it will be destroyed last.
 
 ```java
-@Singleton
 @Startup
 @Priority(0)
 public class Application {
@@ -39,3 +38,19 @@ public class Application {
 }
 ```
 
+Of course application should be singleton.
+
+```xml
+<app package="com.business.service">
+	<binding bind="Application" in="javax.inject.Singleton" />
+</module>
+```
+
+```java
+public class Module extends AbstractModule {
+	@Override
+	protected void configure() {
+		bind(Application.class).in(Singleton.class);
+	}
+}
+```

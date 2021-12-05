@@ -1,11 +1,5 @@
 `javax.inject.Singleton` is used to declare instance using `in` attribute on injector binding defintion.
 
-```xml
-<app package="com.business.service">
-	<binding bind="Application" in="javax.inject.Singleton" />
-</app>
-```
-
 ```java
 public class Module extends AbstractModule {
 	@Override
@@ -13,6 +7,13 @@ public class Module extends AbstractModule {
 		bind(Application.class).in(Singleton.class);
 	}
 }
+```
+
+The same injector configuration using XML descriptor.
+```xml
+<app package="com.business.service">
+	<binding bind="Application" in="javax.inject.Singleton" />
+</app>
 ```
 
 ## Using on Types

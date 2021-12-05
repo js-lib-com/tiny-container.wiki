@@ -1,4 +1,6 @@
-`javax.inject.Singleton` is used to declare instance using `in` attribute on injector binding defintion.
+`javax.inject.Singleton` is a scope annotation. It is annotated on its turn with `javax.inject.Scope` annotation and is used to configure the injector to create only one instance for a particular binding.
+
+Like all scope annotations, `javax.inject.Singleton` is used on [in attribute](Injector-Bindings#in) from injector binding definition.
 
 ```java
 public class Module extends AbstractModule {

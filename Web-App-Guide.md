@@ -24,6 +24,7 @@ If need a place to store global state one can create an `Application` class and 
 
 ```java
 @Singleton
+@Startup
 @Priority(0)
 public class Application {
 	@PostConstruct

@@ -4,6 +4,7 @@ It can be used on an application class that store global state to ensure it is c
 
 ```java
 @Singleton
+@Startup
 @Priority(0)
 public class Application {
 }

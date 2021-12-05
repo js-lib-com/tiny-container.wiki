@@ -2,7 +2,7 @@
 
 Also term `resource` refers to simple environment entries, as defined by EJB specification. This module injects both resource adapters and simple environment entries but.
 
-`javax.annotation.Resource` annotation has two means to retrieve objects from JNDI: `lookup` and `name`. For `lookup` this implementation uses global environment `java:global/env` whereas for `name` uses component relative environment, `java:comp/env`. If `@Resource` annotation has no attribute uses class canonical name followed by field name, separated by slash ('/') - `${canonical-class-name}/${field-name}`.
+`javax.annotation.Resource` annotation has two means to retrieve objects from JNDI: `lookup` and `name`. For `lookup` this implementation uses global environment `java:global/env` whereas for `name` uses component relative environment, `java:comp/env`. If `javax.annotation.Resource` annotation has no attribute uses class canonical name followed by field name, separated by slash ('/') - `${canonical-class-name}/${field-name}`.
 
 
 

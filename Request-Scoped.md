@@ -1,6 +1,6 @@
 `js.injector.RequestScoped` is used to mark instances with HTTP request scope.
 
-As will all scoped annotations, If multiple threads can access a `@RequestScoped` instance, its implementation should be thread safe.
+As with all scoped annotations, If multiple threads can access a `@RequestScoped` instance, its implementation should be thread safe.
 
 ---
 

@@ -2,6 +2,12 @@
 
 As with all scoped annotations, if multiple threads can access a `@RequestScoped` instance, its implementation should be thread safe.
 
+```java
+@RequestScoped
+public class ShoppingCart {
+}
+```
+
 ## Warning
 Classes annotated with `@RequestScoped` should be thread safe.
 

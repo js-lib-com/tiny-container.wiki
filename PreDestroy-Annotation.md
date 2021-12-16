@@ -17,8 +17,7 @@ public class Service implements IService {
 There is not order guaranteed on pre-destroy hooks execution. Clean up logic should not rely on a particular order for managed instances destruction. As a rule of thumb every managed instance should only care about its own state and resources.
 
 ## Warning
-`javax.annotation.PreDestroy` annotation is processed only for managed instances with scope. For managed instances without scope, that are destroyed by 
-garbage collector, pre-destroy hook is not executed, even if declared.
+`javax.annotation.PreDestroy` annotation is processed only for managed instances with scope. For managed instances without scope pre-destroy hook is not executed, even if declared.
 
 ---
 

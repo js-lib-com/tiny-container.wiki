@@ -21,5 +21,8 @@ There is not order guaranteed on pre-destroy hooks execution. Clean up logic sho
 
 ---
 
+- [@RequestScoped](Request-Scoped-Annotation)
+- [@SessionScoped](Request-Scoped-Annotation)
+- [@Singleton](Singleton-Annotation)
 
 - [Annotations](Annotations)

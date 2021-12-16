@@ -4,4 +4,5 @@ As with all scoped annotations, if multiple threads can access a `@SessionScoped
 
 ---
 
+- [@PreDestroy](PreDestroy-Annotation)
 - [Annotations](Annotations)

@@ -13,10 +13,10 @@ Almost all annotations are provided by Java SE or EE. There are couple of extens
 | [@PreDestroy](PreDestroy-Annotation) | The @PreDestroy annotation is used on methods as a callback notification to signal that the instance is in the process of being removed by the container. |
 | [@Priority](Priority-Annotation) | The @Priority annotation can be applied to classes or parameters to indicate in what order they should be used. |
 | [@Remote](Remote-Annotation) | Declares the remote business interface(s) for a session bean. |
-| [@RequestScoped](Request-Scoped) | Scope annotation to mark instances with HTTP request scope. |
+| [@RequestScoped](Request-Scoped-Annotation) | Scope annotation to mark instances with HTTP request scope. |
 | [@Resource](Resource-Annotation) | The Resource annotation marks a resource that is needed by the application.  |
 | [@RolesAllowed](RolesAllowed-Annotation) | Specifies the list of roles permitted to access method(s) in an application. |
 | [@Schedule](Schedule-Annotation) | Schedule a timer for automatic creation with a timeout schedule based on a cron-like time expression. |
-| [@SessionScoped](Session-Scoped) | Scope annotation to mark instances with HTTP session scope. |
+| [@SessionScoped](Session-Scoped-Annotation) | Scope annotation to mark instances with HTTP session scope. |
 | [@Singleton](Singleton-Annotation) | Identifies a type that the injector only instantiates once. |
 | [@Startup](Startup-Annotation) | Mark a singleton bean for eager initialization during the application startup sequence. |

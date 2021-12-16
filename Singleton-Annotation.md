@@ -30,4 +30,5 @@ Above `javax.inject.Singleton` annotation is silently ignored. Anyway, one can k
 
 ---
 
+- [@PreDestroy](PreDestroy-Annotation)
 - [Annotations](Annotations)

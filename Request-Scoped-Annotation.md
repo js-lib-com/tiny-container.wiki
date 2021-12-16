@@ -4,7 +4,7 @@ As with all scoped annotations, if multiple threads can access a `@RequestScoped
 
 ```java
 @RequestScoped
-public class ShoppingCart {
+public class ClientProfile {
 }
 ```
 

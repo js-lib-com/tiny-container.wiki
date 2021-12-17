@@ -12,6 +12,22 @@ public class Service {
 ## Warn
 Is not allowed to use request context related services in a method executed asynchronously. For example, is not possible to inject instances with scope [@RequestScoped](Request-Scoped-Annotation) or [@SessionScoped](Session-Scoped-Annotation).
 
+```java
+@SessionScoped
+public class QueueID implements Serializable {
+}
+
+@POST
+@Path("interactions/{startTime}/{endTime}")
+@Asynchronous
+public void loadInteractions(@PathParam("startTime") Timestamp startTime, @PathParam("startTime") Timestamp endTime) {
+
+	QueueID queueID = container.getInstance(QueueID.class);
+
+}
+```
+Above asynchronous method will throw exception because of attempting to access HTTP session outside HTTP request thread.
+
 ---
 
 - [Annotations](Annotations)

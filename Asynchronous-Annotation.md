@@ -18,9 +18,9 @@ public class QueueID implements Serializable {
 }
 
 @POST
-@Path("interactions/{startTime}/{endTime}")
+@Path("interactions/{from}/{to}")
 @Asynchronous
-public void loadInteractions(@PathParam("startTime") Timestamp startTime, @PathParam("startTime") Timestamp endTime) {
+public void loadInteractions(@PathParam("from") Timestamp from, @PathParam("to") Timestamp to) {
 
 	QueueID queueID = container.getInstance(QueueID.class);
 

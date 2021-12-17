@@ -11,7 +11,7 @@ Because of modular nature of Tiny Container, the list of third party dependencie
 | Library | Version | Description |
 |---------|---------|-------------|
 | [j(s) Commons](https://github.com/js-lib-com/commons) | 1.3.1 | Common Java functionality for `j(s)-lib` ecosystem. |
-| [j(s) Java EE API](https://github.com/js-lib-com/api/tree/master/java-ee-api) | 1.0 | Simplified version of the Java EE API. |
+| [j(s) JEE API](https://github.com/js-lib-com/api/tree/master/jee-api) | 1.0 | Reduced version of the JEE API, both Jakarta EE and legacy Java2 EE. |
 | [j(s) Servlet API](https://github.com/js-lib-com/api/tree/master/servlet-api) | 1.0 | Simplified version of the Java Servlet API. |
 | [j(s) DOM API](https://github.com/js-lib-com/api/tree/master/dom-api) | 1.2 | Simplified X(HT)ML DOM Interface. |
 | [j(s) JSON API](https://github.com/js-lib-com/api/tree/master/json-api) | 2.1 | JSON Parser and Serializer. |

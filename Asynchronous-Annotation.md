@@ -9,6 +9,9 @@ public class Service {
 }
 ```
 
+## Warn
+Is not allowed to use request context related services in a method executed asynchronously.
+
 ---
 
 - [Annotations](Annotations)

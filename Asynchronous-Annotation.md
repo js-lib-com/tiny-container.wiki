@@ -26,7 +26,7 @@ public void loadInteractions(@PathParam("from") Timestamp from, @PathParam("to")
 
 }
 ```
-Above asynchronous method will throw exception because of attempting to access HTTP session outside HTTP request thread.
+Above asynchronous method will throw bug error on runtime because of attempting to access HTTP session outside HTTP request thread.
 
 ```
 Caused by: js.lang.BugError: Attempt to use request context outside HTTP request thread.

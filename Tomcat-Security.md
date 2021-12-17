@@ -11,7 +11,9 @@
 />
 ```
 
-```
+```xml
+<web-app>
+
 	<security-constraint>
 		<web-resource-collection>
 			<web-resource-name>all resources</web-resource-name>
@@ -33,4 +35,5 @@
 		<realm-name>Business Service</realm-name>
 	</login-config>
 
+</web-app>
 ```

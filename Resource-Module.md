@@ -1,5 +1,13 @@
-# Resource Module
 JNDI resource injection on managed instance, both both resource adapters (aka connectors) and simple environment entries.
+
+```xml
+<dependency>
+	<groupId>com.js-lib</groupId>
+	<artifactId>tiny-resource</artifactId>
+	<version>1.3.2</version>
+	<scope>provided</scope>
+</dependency>
+```
 
 ---
 

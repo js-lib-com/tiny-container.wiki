@@ -2,7 +2,7 @@ The ultimate goal of code writing is to provide customers with business services
 
 Tiny Container services allow developer to focus strictly on business concerns, whereas additional, cross-cutting concerns are handled by container. Application developer is not required to be an expert at system-level programming; usually does not program transactions, security, remote access, or other services into the business logic but relies on container for these.
 
-![](images/container-overview.png)
+![](images/container-overview.svg)
 
 Tiny Container services are declared on business code using standard Java annotations. This ensure code independence on container implementation and promote code reuse; business code can be moved into any running context supporting Java standard annotations.
 
@@ -76,7 +76,7 @@ Tiny Container uses the same DSL but with couple minor extensions and there are 
 Both example declare the same injection bindings. First is a XML descriptor that is loaded from application resources. Root attribute `package` is used whenever a class is declared using its simple name. The other attributes are all part of injector bindings DSL.
 
 ```xml
-<module package="js.tiny.container.console">
+<app package="js.tiny.container.console">
 	<binding bind="javax.persistence.EntityManager" to="js.transaction.eclipselink.EntityManagerImpl" />
 	<binding bind="js.tiny.container.timer.Timer" in="javax.inject.Singleton" />
 	
@@ -86,7 +86,7 @@ Both example declare the same injection bindings. First is a XML descriptor that
 
 	<binding bind="IDeviceDAO" to="DeviceDAO" in="javax.inject.Singleton" />
 	<binding bind="IService" to="Service" in="javax.inject.Singleton" />
-</module>
+</app>
 ```
 
 And here the module class that declares exactly the same injector bindings. This option has the clear advantage of type checked by compiler. Beside that, module class allows for lambda and instance bindings that are not possible with XML descriptor.

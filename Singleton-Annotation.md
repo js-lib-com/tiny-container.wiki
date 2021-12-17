@@ -1,0 +1,37 @@
+`javax.inject.Singleton` is a scope annotation. It is annotated on its turn with `javax.inject.Scope` annotation and is used to configure the injector to create only one instance for a particular binding.
+
+Like all scope annotations, `javax.inject.Singleton` is used on [in attribute](Injector-Bindings#in) from injector binding definition.
+
+```java
+public class Module extends AbstractModule {
+	@Override
+	protected void configure() {
+		bind(Application.class).in(Singleton.class);
+	}
+}
+```
+
+The same injector configuration using XML descriptor.
+```xml
+<app package="com.business.service">
+	<binding bind="Application" in="javax.inject.Singleton" />
+</app>
+```
+
+## Using on Types
+Tiny Container does not use service annotations discovery and using `javax.inject.Singleton` on a type definition is silently ignored.
+
+```java
+@Singleton
+public interface IService {
+}
+```
+Above `javax.inject.Singleton` annotation is silently ignored. Anyway, one can keep it for code documentation stating clearly that this service has only one instance per application.
+
+## Warning
+Classes annotated with `@Singleton` should be thread safe.
+
+---
+
+- [@PreDestroy](PreDestroy-Annotation)
+- [Annotations](Annotations)

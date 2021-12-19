@@ -8,6 +8,9 @@ Application code that deals with business services. It is named `business code` 
 A package supplying services for managed classes.
 
 ### Implementation Class
+A concrete class that can be instantiated. On [injector](#Injector), implementation class is used by provisioning provider
+
+### Injector
 
 ### Interface Class
 
@@ -25,3 +28,14 @@ Managed method annotated as @Remote or belonging to a net class.
 
 ### Managed Instance
 Instance of a managed class, created by container as opposite by new operator.
+
+### Provider
+
+### Provisioning Provider
+A [provider](#Provider) without [scope](#Scope). Provisioning provider always create new instances.
+
+### Scope
+Into [injector](#Injector) context a scope is an instance life span. A scoped instance is created once and reused provided the instance is retrieved while program flow is in defined scope.
+
+### Scoped Provider
+A [provider](#Provider) with [scope](#Scope).

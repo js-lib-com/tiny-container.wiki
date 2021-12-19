@@ -13,6 +13,7 @@ A concrete class that can be instantiated. On [injector](#Injector), implementat
 ### Injector
 
 ### Interface Class
+Interface class is a class used to identify both [managed classes](#Managed-Class) and [injector bindings](#Binding). It usually is indeed Java interface. Anyway, it can be as well an abstract or even a concrete base class; the point is [implementation class](#Implementation-Class) must be assignable to its interface class.
 
 ### Managed Class
 Class managed by container.

@@ -1,0 +1,1 @@
+Indicates that the annotated method responds to HTTP POST requests.

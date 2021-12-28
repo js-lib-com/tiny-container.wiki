@@ -1,0 +1,1 @@
+Identifies the URI path that a resource class or class method will serve requests for.

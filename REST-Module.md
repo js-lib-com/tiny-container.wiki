@@ -1,4 +1,4 @@
-REST access to business services based on JAX-RS annotations.
+REST access to business services based on JAX-RS annotations. This module implementations a subset of the [JSR 370](https://jcp.org/en/jsr/detail?id=370) specification, but still useable in production. 
 
 ```xml
 <dependency>

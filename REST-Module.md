@@ -11,5 +11,6 @@ REST access to business services based on JAX-RS annotations.
 
 ---
 
+- [Modules](Modules)
 - [Container Architecture](Container-Architecture)
 - [Home](Home)

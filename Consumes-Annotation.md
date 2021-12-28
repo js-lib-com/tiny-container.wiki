@@ -1,0 +1,1 @@
+Defines the media types that the methods of a resource class an accept. If not specified, a container will assume that any media type is acceptable.

@@ -9,6 +9,8 @@ Declarative asynchronous execution mode for long running logic, executed in sepa
 </dependency>
 ```
 
+- [Asynchronous Annotation](Asynchronous-Annotation)
+
 ---
 
 - [Container Architecture](Container-Architecture)

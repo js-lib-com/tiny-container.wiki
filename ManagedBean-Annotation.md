@@ -1,0 +1,1 @@
+Current implementation uses @ManagedBean annotation only to enable managed proxy.

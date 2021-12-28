@@ -13,7 +13,7 @@ Almost all annotations are provided by Java SE or EE. There are couple of extens
 | [@GET](GET-Annotation) | Indicates that the annotated method responds to HTTP GET requests. |
 | [@HttpMethod](HttpMethod-Annotation) | Associates the name of a HTTP method with an annotation. A Java method annotated with a runtime annotation that is itself annotated with this annotation will be used to handle HTTP requests of the indicated HTTP method. |
 | [@Inject](Inject-Annotation) | Identifies injectable constructors, methods, and fields. May apply to static as well as instance members. |
-| [@ManagedBean](ManagedBean-Annotation) | Current implementation uses @ManagedBean only to enable [managed proxy](Managed-Proxy). |
+| [@ManagedBean](ManagedBean-Annotation) | Current implementation uses @ManagedBean annotation only to enable [managed proxy](Managed-Proxy). |
 | [@Path](Path-Annotation) | Identifies the URI path that a resource class or class method will serve requests for. |
 | [@PathParam](PathParam-Annotation) | Binds the value of a URI template parameter or a path segment containing the template parameter to a resource method parameter, resource class field, or resource class bean property. |
 | [@POST](POST-Annotation) | Indicates that the annotated method responds to HTTP POST requests. |
@@ -30,5 +30,5 @@ Almost all annotations are provided by Java SE or EE. There are couple of extens
 | [@SessionScoped](Session-Scoped-Annotation) | Scope annotation to mark instances with HTTP session scope. |
 | [@Singleton](Singleton-Annotation) | Identifies a type that the injector only instantiates once. |
 | [@Startup](Startup-Annotation) | Mark a singleton bean for eager initialization during the application startup sequence. |
-| [@Stateful](Stateful-Annotation) | Current implementation uses @Stateful only to enable [managed proxy](Managed-Proxy). |
-| [@Stateless](Stateless-Annotation) | Current implementation uses @Stateless only to enable [managed proxy](Managed-Proxy). |
+| [@Stateful](Stateful-Annotation) | Current implementation uses @Stateful annotation only to enable [managed proxy](Managed-Proxy). |
+| [@Stateless](Stateless-Annotation) | Current implementation uses @Stateless annotation only to enable [managed proxy](Managed-Proxy). |

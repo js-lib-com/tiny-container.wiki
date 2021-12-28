@@ -10,6 +10,7 @@
     - [MVC](MVC-Guide)
   - [Console Applications](Console-App-Guide)
   - [Injector Bindings](Injector-Bindings)
+  - [Modules](Modules)
   - [Annotations](Annotations)
   - [Reflection](Managed-Class-Reflection)
 
@@ -28,7 +29,6 @@
   - [Managed Class](Managed-Class)
   - [Managed Method](Managed-Method)
   - [Container Lifecycle](Container-Lifecycle)
-  - [Modules](Modules)
   - [Third Party Libraries](Third-Party-Libraries)
 
 - [Guidelines](Guidelines)

@@ -1,0 +1,1 @@
+Managed proxy is a Java proxy that delegates all method invocations to a given managed class. This proxy allows invoking managed methods via `member operator`, i.e. dot notation, while applying container method invocation services.

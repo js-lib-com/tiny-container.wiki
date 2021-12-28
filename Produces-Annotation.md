@@ -1,0 +1,1 @@
+Defines the media type(s) that the methods of a resource class can produce. If not specified then a container will assume that any type can be produced.

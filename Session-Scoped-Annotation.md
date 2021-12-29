@@ -6,7 +6,7 @@ public class ShoppingCart {
 }
 ```
 
-Session instances can have asynchronous methods but cannot be instantiated from methods executed asynchronously. In fact managed session scoped classes should be instantiated only from request thread. In below sample code, `ShoppingCart` is instantiated inside business method that is executed by container in HTTP request thread.
+Session instances can have asynchronous methods but cannot be instantiated from methods executed asynchronously. In fact managed session scoped classes should be instantiated only from HTTP request thread. In below sample code, `ShoppingCart` is instantiated inside business method that is executed by container in HTTP request thread.
 
 ```java
 @SessionScoped

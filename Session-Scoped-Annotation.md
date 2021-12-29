@@ -18,12 +18,14 @@ public class ShoppingCart {
 @POST
 @Path("shopping/book/{isbn}")
 public void addBook(@PathParam("isbn") String ISBN) {
-	ShoppingCart shoppingCart = container.getInstance(ShoppingCart.class);
+	ShoppingCart shoppingCart = injector.getInstance(ShoppingCart.class);
 	shoppingCart.addBook(ISBN);
 }
 ```
 
 ## Warning
+Do not inject session instances into class fields using any means: 
+
 Classes annotated with `@SessionScoped` should not be instantiated from [@Asynchronous](Asynchronous-Annotation) methods. Declaring business method asynchronously - either on method or its declaring class, is accepted by compiler but will generate exception on runtime.
 
 ```java
@@ -31,7 +33,7 @@ Classes annotated with `@SessionScoped` should not be instantiated from [@Asynch
 @Path("shopping/book/{isbn}")
 @Asynchronous
 public void addBook(@PathParam("isbn") String ISBN) {
-	ShoppingCart shoppingCart = container.getInstance(ShoppingCart.class);
+	ShoppingCart shoppingCart = injector.getInstance(ShoppingCart.class);
 }
 ```
 

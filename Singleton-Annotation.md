@@ -19,6 +19,7 @@ The same injector configuration using XML descriptor.
 ```
 
 ## Using on Types
+// WRONG:
 Tiny Container does not use service annotations discovery and using `javax.inject.Singleton` on a type definition is silently ignored.
 
 ```java

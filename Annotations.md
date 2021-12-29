@@ -1,6 +1,6 @@
 Annotations are the only means for business code to declare container services. Depending on their type, annotations apply to classes and / or members: constructors, methods or fields. Also some annotations may have attributes and some may not, in which case they are nicknamed mark annotations.
 
-There are annotations that can be applied to both classes and member; if applied to class all members are considered annotated.
+There are annotations that can be applied to both classes and member; usually, if applied to class all members are considered annotated.
 
 Almost all annotations are provided by Java SE or EE. There are couple of extension annotations specific to Tiny Container but are optional. In fact for code portability is recommended to use only Java standard annotations. This way business code can migrate without changes to alternative containers.
 

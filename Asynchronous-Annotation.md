@@ -1,4 +1,4 @@
-Used to mark a session bean method as an asynchronous method or to designate all business methods of a session bean class as asynchronous.
+Used to mark a session bean method as an asynchronous method or to designate all business methods of a session bean class as asynchronous. Both `jakarta.ejb.Asynchronous` and `javax.ejb.Asynchronous` are supported,
 
 ```java
 import javax.ejb.Asynchronous;

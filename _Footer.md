@@ -1,1 +1,1 @@
-Tiny Container is a free project covered by Apache 2 license.
+Tiny Container is a free project covered by Apache License 2.0.

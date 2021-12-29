@@ -9,7 +9,7 @@ public class ShoppingCart {
 ```
 
 ## Warning
-Classes annotated with `@RequestScoped` should be thread safe and should not have [@Asynchronous](Asynchronous-Annotation).
+Classes annotated with `@RequestScoped` should be thread safe and should not have [@Asynchronous](Asynchronous-Annotation) methods.
 
 ---
 

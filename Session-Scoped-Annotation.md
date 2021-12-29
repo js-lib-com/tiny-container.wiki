@@ -24,7 +24,7 @@ public void addBook(@PathParam("isbn") String ISBN) {
 ```
 
 ## Warning
-Classes annotated with `@RequestScoped` should be thread safe and should not be instantiated from [@Asynchronous](Asynchronous-Annotation) methods. Declaring shopping method asynchronously - either on method or its declaring class, is accepted by compiler but will generate exception on runtime.
+Classes annotated with `@RequestScoped` should not be instantiated from [@Asynchronous](Asynchronous-Annotation) methods. Declaring shopping method asynchronously - either on method or its declaring class, is accepted by compiler but will generate exception on runtime.
 
 ```java
 @POST

@@ -22,7 +22,7 @@ public class Service {
 }
 ```
 
-## Warn
+## Warning
 Is not allowed to use request context related services in a method executed asynchronously. For example, is not possible to inject instances with scope [@RequestScoped](Request-Scoped-Annotation) or [@SessionScoped](Session-Scoped-Annotation).
 
 ```java

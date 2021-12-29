@@ -30,7 +30,7 @@ Classes annotated with `@RequestScoped` should not be instantiated from [@Asynch
 @POST
 @Path("shopping/book/{isbn}")
 @Asynchronous
-public void addBook(@PathParam("isbn") String isbn) {
+public void addBook(@PathParam("isbn") String ISBN) {
 	ShoppingCart shoppingCart = container.getInstance(ShoppingCart.class);
 }
 ```

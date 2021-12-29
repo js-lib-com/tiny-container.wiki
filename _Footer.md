@@ -1,1 +1,1 @@
-Tiny Container is a free project covered by Apache License 2.0.
+Tiny Container is a free project covered by [Apache License 2.0](https://github.com/js-lib-com/tiny-container/blob/master/LICENSE).

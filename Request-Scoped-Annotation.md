@@ -9,7 +9,7 @@ public class ClientProfile {
 ```
 
 ## Warning
-Classes annotated with `@RequestScoped` should be thread safe.
+Classes annotated with `@RequestScoped` should be thread safe and should not have [asynchronous methods](Asynchronous-Annotation).
 
 ---
 

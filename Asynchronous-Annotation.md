@@ -1,10 +1,23 @@
-Used to mark a session bean method as an asynchronous method or to designate all business methods of a session bean class as asynchronous. Both `jakarta.ejb.Asynchronous` and `javax.ejb.Asynchronous` are supported,
+Marker annotation to declare a business method as asynchronous. An asynchronous method is executed in a separated thread and returns to caller immediately, after thread start. Both `jakarta.ejb.Asynchronous` and deprecated `javax.ejb.Asynchronous` are supported.
+
+Asynchronous methods can have any access modifier and can be final but cannot be static nor cand have parameters, and should be void. Also should not throw checked exceptions. Anyway, if runtime exception is thrown Tiny Container dump the stack trace to logger.
 
 ```java
-import javax.ejb.Asynchronous;
+import jakarta.ejb.Asynchronous;
 
 public class Service {
 	@Asynchronous
+	public void process() { }
+}
+```
+
+If applied to type, all instance methods are executed asynchronously. In below service class only `process` method is executed asynchronously but static `utility` is not.
+
+```java
+@Asynchronous
+public class Service {
+	public static void utility() {}
+
 	public void process() { }
 }
 ```

@@ -3,14 +3,18 @@ Mark annotation `js.injector.SessionScoped` is used to create instances with HTT
 ```java
 @SessionScoped
 public class ShoppingCart {
-	@Asynchronous
-	public void addBook(String ISBN) { }
 }
 ```
 
 Session instances can have asynchronous methods but cannot be instantiated from methods executed asynchronously. In fact managed session scoped classes should be instantiated only from request thread. In sample code, `ShoppingCart` is instantiated inside request method that is executed by container in request thread.
 
 ```java
+@SessionScoped
+public class ShoppingCart {
+	@Asynchronous
+	public void addBook(String ISBN) { }
+}
+
 @POST
 @Path("shopping/book/{isbn}")
 public void addBook(@PathParam("isbn") String ISBN) {

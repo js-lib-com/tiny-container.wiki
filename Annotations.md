@@ -1,4 +1,4 @@
-Annotations are the only means for business code to declare container services. Depending on their type, annotations apply to classes and / or members: constructors, methods or fields. Also some annotations may have attributes and some may not, in which case they are named mark annotations.
+Annotations are the only means for business code to declare container services. Depending on their type, annotations apply to classes and / or members: constructors, methods or fields. Also some annotations may have attributes and some may not, in which case they are nicknamed mark annotations.
 
 There are annotations that can be applied to both classes and member; if applied to class all members are considered annotated.
 

@@ -24,14 +24,8 @@ public void addBook(@PathParam("isbn") String isbn) {
 }
 ```
 
-Above asynchronous method will throw bug error on runtime because of attempting to access HTTP session outside HTTP request thread.
-
-```
-Caused by: js.lang.BugError: Attempt to use request context outside HTTP request thread.
-```
-
 ## Warning
-Classes annotated with `@RequestScoped` should be thread safe and should not be instantiated from [@Asynchronous](Asynchronous-Annotation) methods. 
+Classes annotated with `@RequestScoped` should be thread safe and should not be instantiated from [@Asynchronous](Asynchronous-Annotation) methods. Declaring shopping method asynchronously - either on method or its declaring class, is accepted by compiler but will generate exception on runtime.
 
 ```java
 @POST
@@ -44,7 +38,7 @@ public void addBook(@PathParam("isbn") String isbn) {
 }
 ```
 
-Declaring shopping method asynchronously - either on method or its declaring class, is accepted by compiler but will generate exception on runtime.
+Above asynchronous method will throw bug error on runtime because of attempting to access HTTP session outside HTTP request thread.
 
 ```
 Caused by: js.lang.BugError: Attempt to use request context outside HTTP request thread.

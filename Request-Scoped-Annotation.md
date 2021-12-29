@@ -1,4 +1,4 @@
-Mark annotation `js.injector.RequestScoped` is used to create instances with HTTP request scope. It is declared on types, interface or implementation classes. Once created, request instances are kept on HTTP request and reused till HTTP request processing end.
+Mark annotation `js.injector.RequestScoped` is used to create instances with HTTP request scope. It is declared on types, interface or implementation classes. Once created, request instances are kept on HTTP request and reused till HTTP request processing ends.
 
 ```java
 @RequestScoped

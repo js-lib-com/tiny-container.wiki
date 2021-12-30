@@ -51,6 +51,17 @@ Post construct method is executed when new instance is created, which is the fir
 
 Pre destroy is executed just before HTTP session becoming inactive. After that instance is garbage collected.
 
+## Dependency Injection
+Session scoped classes support all types of dependency injection: field, constructor and setter method. Anyway, dependency scope should not be narrower that session scope, that is, [@RequestScoped](RequestScoped-Annotation) is not supported.
+
+```java
+@SessionScoped
+public class ShoppingCart {
+	@Inject
+	private Service service;
+}
+```
+
 ## Field Injection
 Do not inject session instances into class fields using [@Inject](Inject-Annotation) annotation, by any means: field, constructor or method injection. Below injection will generate exception when service is instantiated.
 

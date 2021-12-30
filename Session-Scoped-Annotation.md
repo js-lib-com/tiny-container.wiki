@@ -33,7 +33,7 @@ public class Service {
 }
 ```
 
-## Warning
+## Field Injection
 Do not inject session instances into class fields using [@Inject](Inject-Annotation) annotation, by any means: field, constructor or method injection. Below injection will generate exception when service is instantiated.
 
 ```java
@@ -44,6 +44,7 @@ public class Service {
 }
 ```
 
+## Asynchronous Methods
 Classes annotated with `@SessionScoped` should not be instantiated from [@Asynchronous](Asynchronous-Annotation) methods. Declaring business method asynchronously - either on method or its declaring class, is accepted by compiler but will generate exception on runtime.
 
 ```java

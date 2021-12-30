@@ -8,7 +8,7 @@ public class ShoppingCart {
 }
 ```
 
-Managed session scoped classes should be instantiated only from HTTP request thread. Therefore session instances injection using [@Inject](Inject-Annotation) annotation is not supported. For the same reason session instances can have asynchronous methods but cannot be instantiated from methods executed asynchronously.
+Managed session scoped classes should be instantiated only from HTTP request thread. Therefore session instances injection using [@Inject](Inject-Annotation) annotation is not supported. For the same reason session instances cannot be instantiated from methods executed asynchronously, but can have asynchronous methods.
 
 In below sample code, `ShoppingCart` is instantiated inside business method `addBook` that is executed by container in the HTTP request thread.
 

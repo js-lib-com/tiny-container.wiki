@@ -45,6 +45,7 @@ public class ShoppingCart {
 	@PreDestroy
 	private void preDestroy() { }
 }
+```
 
 Post construct method is executed when new instance is created, which is the first time the session instance is retrieved in a particular HTTP session. When instance is reused from HTTP session cache, post construct is not executed.
 

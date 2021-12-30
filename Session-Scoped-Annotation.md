@@ -82,5 +82,4 @@ Caused by: js.lang.BugError: Attempt to use request context outside HTTP request
 
 ---
 
-- [@PreDestroy](PreDestroy-Annotation)
 - [Annotations](Annotations)

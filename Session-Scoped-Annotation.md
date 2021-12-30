@@ -19,11 +19,17 @@ public class ShoppingCart {
 	public void addBook(String ISBN) { }
 }
 
-@POST
-@Path("shopping/book/{isbn}")
-public void addBook(@PathParam("isbn") String ISBN) {
-	ShoppingCart shoppingCart = injector.getInstance(ShoppingCart.class);
-	shoppingCart.addBook(ISBN);
+@Singleton
+public class Service {
+	@Inject
+	private IInjector injector;
+
+	@POST
+	@Path("shopping/book/{isbn}")
+	public void addBook(@PathParam("isbn") String ISBN) {
+		ShoppingCart shoppingCart = injector.getInstance(ShoppingCart.class);
+		shoppingCart.addBook(ISBN);
+	}
 }
 ```
 

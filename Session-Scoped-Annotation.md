@@ -34,7 +34,7 @@ public class Service {
 ```
 
 ## Warning
-Do not inject session instances into class fields using [@Inject](Inject-Annotation) annotation, by any means: field, constructor or method injection. Below injection will generate 
+Do not inject session instances into class fields using [@Inject](Inject-Annotation) annotation, by any means: field, constructor or method injection. Below injection will generate exception when service is instantiated.
 
 ```java
 @Singleton

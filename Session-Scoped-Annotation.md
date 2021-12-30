@@ -10,7 +10,7 @@ public class ShoppingCart {
 
 Session scoped classes should be instantiated only from methods executed on HTTP request thread. Therefore session instances injection using [@Inject](Inject-Annotation) annotation is not supported. For the same reason session instances cannot be instantiated from methods executed asynchronously, but session scoped classes can have asynchronous methods.
 
-In below sample code, `ShoppingCart` is instantiated inside business method `addBook` that is executed by container in the HTTP request thread.
+In below sample code, `ShoppingCart` is instantiated inside business method `addBook` that is executed by container in the HTTP request thread. Each client executing this business method has its own instance of shopping cart.
 
 ```java
 @SessionScoped

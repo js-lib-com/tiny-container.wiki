@@ -33,6 +33,23 @@ public class Service {
 }
 ```
 
+## Life Cycle
+Session scoped classes support managed life cycle, both [@PostContruct](PostConstruct-Annotation) and [@PreDestroy](PreDestroy-Annotation) annotations. As will all managed instances, life cycle hooks are used to acquire and release resources.
+
+```java
+@SessionScoped
+public class ShoppingCart {
+	@PostConstruct
+	private void postConstruct() { }
+
+	@PreDestroy
+	private void preDestroy() { }
+}
+
+Post construct method is executed when new instance is created, which is the first time the session instance is retrieved in a particular HTTP session. When instance is reused from HTTP session cache, post construct is not executed.
+
+Pre destroy is executed just before HTTP session becoming inactive. After that instance is garbage collected.
+
 ## Field Injection
 Do not inject session instances into class fields using [@Inject](Inject-Annotation) annotation, by any means: field, constructor or method injection. Below injection will generate exception when service is instantiated.
 

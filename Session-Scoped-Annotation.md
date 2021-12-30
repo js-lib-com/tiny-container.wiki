@@ -1,4 +1,6 @@
-Mark annotation `js.injector.SessionScoped` is used to create instances with HTTP session scope. It is declared on types, interface or implementation classes. Once created, session instances are kept on HTTP request session and reused as long as HTTP session is active.
+Mark annotation `jakarta.enterprise.context.SessionScoped` is used to create instances with HTTP session scope. It is declared on types, interface or implementation classes. Once created, session instances are kept on HTTP request session and reused as long as HTTP session is active.
+
+Deprecated Javax annotation `jakarta.enterprise.context.SessionScoped` is also supported.
 
 ```java
 @SessionScoped

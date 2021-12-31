@@ -8,7 +8,8 @@ public class ShoppingCart {
 }
 ```
 
-When declare injection binding for a session scoped class there is no need explicitly to declare the scope. Injector uses scope annotations from declared type to infer the scope. For example, in below binding configuration there is no need to declare `in` attribute but it does not harm.
+When declare injection binding for a session scoped class there is no need explicitly to declare the scope. Injector uses scope annotations from declared type to infer the scope. For example, in below binding configuration there is no need to declare `in` attribute but it does not harm - See [Injector Bindings](Injector-Bindings) for details.
+
 
 ```xml
 <binding bind="com.business.ShoppingCart" in="jakarta.enterprise.context.SessionScoped" />

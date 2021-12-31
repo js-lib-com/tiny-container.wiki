@@ -8,6 +8,12 @@ public class ShoppingCart {
 }
 ```
 
+When declare injection binding for a session scoped class there is no need explicitly to declare the scope. Injector uses scope annotations from declared type to infer the scope. For example, in below binding configuration there is no need to declare `in` attribute but it does not harm.
+
+```xml
+<binding bind="com.business.ShoppingCart" in="jakarta.enterprise.context.SessionScoped" />
+```
+
 ## Instantiation
 Session scoped classes should be instantiated only from methods executed on HTTP request thread. Therefore session instances injection using [@Inject](Inject-Annotation) annotation is not supported. For the same reason session instances cannot be instantiated from methods executed asynchronously, but session scoped classes can have asynchronous methods.
 

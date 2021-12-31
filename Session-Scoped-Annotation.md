@@ -16,7 +16,6 @@ In below sample code, `ShoppingCart` is instantiated inside business method `add
 ```java
 @SessionScoped
 public class ShoppingCart {
-	@Asynchronous
 	public void addBook(String ISBN) { }
 }
 

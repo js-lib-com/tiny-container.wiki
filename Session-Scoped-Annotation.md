@@ -63,7 +63,7 @@ public class ShoppingCart {
 ```
 
 ## Field Injection
-Do not inject session instances into class fields using [@Inject](Inject-Annotation) annotation, by any means: field, constructor or method injection. Below injection will generate exception when service is instantiated.
+Do not inject session instances into class fields using [@Inject](Inject-Annotation) annotation, by any means: field, constructor or method injection. Below injection will generate exception when service is instantiated because injection occurs outside a HTTP request thread.
 
 ```java
 @Singleton

@@ -53,7 +53,7 @@ public class Service {
 ```
 
 ## Asynchronous Methods
-Since [@Asynchronous](Asynchronous-Annotation) methods are executed anyway in separated threads, it makes no sense to instantiate classes annotated with `@ThreadScoped` from asynchronous methods.
+Since [@Asynchronous](Asynchronous-Annotation) methods are executed anyway in separated threads, it makes no sense to instantiate thread scoped classes from asynchronous methods.
 
 Asynchronous methods are executed in anonymous threads therefore thread scoped instances are visible only inside asynchronous method body. More, since asynchronous method threads are reused from a threads pool, thread scoped instances may be mixed with not predictable results.
 

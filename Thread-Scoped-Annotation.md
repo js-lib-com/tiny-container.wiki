@@ -83,3 +83,6 @@ public void createBook(@PathParam("isbn") String ISBN) {
 ---
 
 - [Annotations](Annotations)
+- [@Singleton](Singleton-Annotation)
+- [@SessionScoped](SessionScoped-Annotation)
+- [@RequestScoped](RequestScoped-Annotation)

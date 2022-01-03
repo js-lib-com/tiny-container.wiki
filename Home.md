@@ -16,15 +16,15 @@ Business code reuse is promoted by reducing business services dependencies; in f
 This code snippet is functional and has no dependency on Tiny Container. It can be moved without changes into another applications server.
 
 ```java
-import javax.annotation.PostConstruct;
-import javax.annotation.PreDestroy;
-import javax.annotation.Resource;
-import javax.annotation.security.RolesAllowed;
-import javax.ejb.Asynchronous;
-import javax.ejb.Remote;
-import javax.ejb.Schedule;
-import javax.ejb.Startup;
-import javax.inject.Inject;
+import jakarta.annotation.PostConstruct;
+import jakarta.annotation.PreDestroy;
+import jakarta.annotation.Resource;
+import jakarta.annotation.security.RolesAllowed;
+import jakarta.ejb.Asynchronous;
+import jakarta.ejb.Remote;
+import jakarta.ejb.Schedule;
+import jakarta.ejb.Startup;
+import jakarta.inject.Inject;
 
 @Remote
 @RolesAllowed("admin")
@@ -57,7 +57,7 @@ Because it is so small it can be distributed in application archive. Business lo
 
 ```java
 import js.app.container.AppContainer;
-import javax.inject.Inject;
+import jakarta.inject.Inject;
 
 public class Main {
 	public static void main(String... arguments) {
@@ -98,7 +98,7 @@ public class Main {
 Separated main service without any non standard depedency.
 
 ```java
-import javax.inject.Inject;
+import jakarta.inject.Inject;
 
 public class MainService {
 	private final AppService service;

@@ -71,7 +71,7 @@ public class Profile {
 ```
 
 ## Field Injection
-Do not inject request instances into class fields using [@Inject](Inject-Annotation) annotation, by any means: field, constructor or method injection. Below injection will generate exception when service is instantiated because injection occurs outside a HTTP request thread and request scoped provider is not able to access HTTP request.
+Do not inject request instances into class fields using [@Inject](Inject-Annotation) annotation, by any means: field, constructor or method injection. Below injection will generate exception when service is instantiated because injection occurs outside a HTTP request thread and request scoped provider is not able to access HTTP request attributes, where request scoped instances are cached.
 
 ```java
 @Singleton

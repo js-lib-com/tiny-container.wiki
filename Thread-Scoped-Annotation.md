@@ -1,6 +1,6 @@
-Mark annotation for instances bound to `current thread` context. It is declared on types, interface or implementation classes. Once created, thread instances are kept on current thread local storage and reused as long the parent thread is alive. 
+Mark annotation for instances bound to `current thread` context. It is declared on types, interface or implementation classes. Once created, thread instances are kept on current thread local storage and reused as long the parent thread is alive. Also note that thread scoped instances are bound to current thread only but not inherited by child threads. 
 
-Thread scoped annotation `js.injector.ThreadScoped` defines a custom, non-standard scope - see [Injector API](https://github.com/js-lib-com/api/tree/master/injector-api). Also note that thread scoped instances are bound to current thread only but not inherited by child threads.
+Thread scoped annotation `js.injector.ThreadScoped` defines a custom, non-standard scope - see [Injector API](https://github.com/js-lib-com/api/tree/master/injector-api).
 
 ```java
 @ThreadScoped

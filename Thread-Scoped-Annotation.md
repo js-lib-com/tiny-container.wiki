@@ -4,7 +4,7 @@ Thread scoped annotation `js.injector.ThreadScoped` defines a custom, non-standa
 
 ```java
 @ThreadScoped
-public class RequestContext {
+public class ProcessingState {
 }
 ```
 
@@ -12,7 +12,7 @@ When declare injection binding for a thread scoped class there is no need to exp
 
 
 ```xml
-<binding bind="js.tiny.container.servlet.RequestContext" in="js.injector.ThreadScoped" />
+<binding bind="com.business.ProcessingState" in="js.injector.ThreadScoped" />
 ```
 
 ## Instantiation
@@ -23,20 +23,19 @@ Thread scoped classes does not support full managed life cycle; it does support 
 
 ```java
 @SessionScoped
-public class ShoppingCart {
+public class ProcessingState {
 	@PostConstruct
 	private void postConstruct() { }
 }
 ```
-
 Post construct method is executed when new instance is created, which is the first time the thread scoped instance is retrieved in current executing thread. When instance is reused from thread local storage, post construct is not executed.
 
 ## Dependency Injection
-Session scoped classes support all types of dependency injection: field, constructor and setter method. Anyway, dependency scope should not be narrower than the session scope, that is, [@RequestScoped](Request-Scoped-Annotation) is not supported.
+Thread scoped classes support all types of dependency injection: field, constructor and setter method. Anyway, dependency scope should not be narrower than the session scope, that is, [@RequestScoped](Request-Scoped-Annotation) is not supported.
 
 ```java
-@SessionScoped
-public class ShoppingCart {
+@ThreadScoped
+public class ProcessingState {
 	@Inject
 	private Service service;
 }
@@ -49,6 +48,28 @@ Do not inject session instances into class fields using [@Inject](Inject-Annotat
 @Singleton
 public class Service {
 	@Inject
-	private ShoppingCart shoppingCart;
+	private ProcessingState processingState;
 }
 ```
+
+## Asynchronous Methods
+Since [@Asynchronous](Asynchronous-Annotation) methods are executed anyway in separated threads, it makes no sense to instantiate classes annotated with `@ThreadScoped` from asynchronous methods.
+
+Asynchronous methods are executed in anonymous threads therefore thread scoped instances are visible only inside asynchronous method body. More, since asynchronous method threads are reused from a threads pool, thread scoped instances may be mixed with not predictable results.
+
+## Warning
+
+- Do not use thread scope instances from asynchronous methods. In sample code below, thread scoped instance is accessed from asynchronous method with not predictable results.
+
+```java
+@POST
+@Path("shopping/book/{isbn}")
+@Asynchronous
+public void createBook(@PathParam("isbn") String ISBN) {
+	ProcessingState processingState = injector.getInstance(ProcessingState.class);
+}
+```
+
+---
+
+- [Annotations](Annotations)

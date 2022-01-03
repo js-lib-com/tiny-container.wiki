@@ -28,7 +28,7 @@ public class ProcessingState {
 Post construct method is executed when new instance is created, which is the first time the thread scoped instance is retrieved in current executing thread. When instance is reused from thread local storage, post construct is not executed.
 
 ## Dependency Injection
-Thread scoped classes support all types of dependency injection: field, constructor and setter method. Anyway, dependency scope should not be narrower than the session scope, that is, [@RequestScoped](Request-Scoped-Annotation) is not supported.
+Thread scoped classes support all types of dependency injection: field, constructor and setter method, if dependency scope is [@Singleton](Singleton-Annotation). Dependencies with scopes [@RequestScoped](Request-Scoped-Annotation) and [@SessionScoped](Session-Scoped-Annotation) can be injected only if thread scoped instance belongs to a HTTP request thread.
 
 ```java
 @ThreadScoped

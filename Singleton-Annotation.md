@@ -36,3 +36,6 @@ Classes annotated with `@Singleton` should be thread safe.
 
 - [@PreDestroy](PreDestroy-Annotation)
 - [Annotations](Annotations)
+- [@ThreadScoped](Thread-Scoped-Annotation)
+- [@SessionScoped](Session-Scoped-Annotation)
+- [@RequestScoped](Request-Scoped-Annotation)

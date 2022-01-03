@@ -1,0 +1,1 @@
+Mark annotation for instances bound to current thread context. A thread scoped instance is created on the fly and reused from cache as long parent thread is alive.

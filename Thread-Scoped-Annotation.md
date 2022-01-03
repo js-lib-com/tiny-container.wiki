@@ -15,9 +15,6 @@ When declare injection binding for a thread scoped class there is no need to exp
 <binding bind="com.business.ProcessingState" in="js.injector.ThreadScoped" />
 ```
 
-## Instantiation
-
-
 ## Life Cycle
 Thread scoped classes does not support full managed life cycle; it does support [@PostContruct](PostConstruct-Annotation) but does not support [@PreDestroy](PreDestroy-Annotation); this is a [Known Limitation](Known-Limitations). Since it does not have the chance to release them, a thread scoped instance cannot use resource.
 

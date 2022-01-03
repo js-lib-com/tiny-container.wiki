@@ -42,7 +42,7 @@ public class Service {
 ```
 
 ## Life Cycle
-Request scoped classes support managed life cycle, both [@PostContruct](PostConstruct-Annotation) and [@PreDestroy](PreDestroy-Annotation) annotations. As will all managed instances, life cycle hooks are used to acquire and release resources.
+Request scoped classes support managed life cycle, both [@PostContruct](PostConstruct-Annotation) and [@PreDestroy](PreDestroy-Annotation) annotations. As will all managed instances, life cycle hooks are used to acquire and release resources. For example, profile instance can load its state from database on post construct and save state to database on pre destroy.
 
 ```java
 @RequestScoped
@@ -64,9 +64,9 @@ Request scoped classes support all types of dependency injection: field, constru
 
 ```java
 @RequestScoped
-public class profile {
+public class Profile {
 	@Inject
-	private Service service;
+	private DAO dao;
 }
 ```
 

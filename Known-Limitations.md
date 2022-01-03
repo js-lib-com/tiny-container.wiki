@@ -1,0 +1,1 @@
+- [@ThreadScoped](Thread-Scoped-Annotation) does not support full life cycle management.

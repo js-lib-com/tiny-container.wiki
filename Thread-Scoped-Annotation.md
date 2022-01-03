@@ -22,7 +22,7 @@ When declare injection binding for a thread scoped class there is no need to exp
 Thread scoped classes does not support full managed life cycle; it does support [@PostContruct](PostConstruct-Annotation) but does not support [@PreDestroy](PreDestroy-Annotation); this is a [Known Limitation](Known-Limitations). Since it does not have the chance to release them, a thread scoped instance cannot use resource.
 
 ```java
-@SessionScoped
+@ThreadScoped
 public class ProcessingState {
 	@PostConstruct
 	private void postConstruct() { }
@@ -61,7 +61,7 @@ Asynchronous methods are executed in anonymous threads therefore thread scoped i
 1. Do not declare [@PreDestroy](PreDestroy-Annotation) hook on thread scoped classes. There is no compilation error and pre destroy hook is silently ignored.
 
 ```java
-@SessionScoped
+@ThreadScoped
 public class ProcessingState {
 	@PreDestroy
 	private void preDestroy() { }

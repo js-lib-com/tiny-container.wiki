@@ -18,7 +18,7 @@ When declare injection binding for a request scoped class there is no need to ex
 ## Instantiation
 Request scoped classes should be instantiated only from methods executed on HTTP request thread. Therefore request instances injection using [@Inject](Inject-Annotation) annotation is not supported. For the same reason request instances cannot be instantiated from methods executed asynchronously, but request scoped classes can have asynchronous methods.
 
-In below sample code, `Profile` is instantiated inside business method `createBook` that is executed by container in the HTTP request thread. Each client executing `createBook` method has its own instance of profile class.
+In below sample code, `Profile` is instantiated inside business method `createBook` that is executed by container in the HTTP request thread. Each client executing `createBook` method has its own profile instance.
 
 ```java
 @RequestScoped

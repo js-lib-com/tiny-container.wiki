@@ -101,3 +101,6 @@ Caused by: js.lang.BugError: Attempt to use request context outside HTTP request
 ---
 
 - [Annotations](Annotations)
+- [@Singleton](Singleton-Annotation)
+- [@ThreadScoped](Thread-Scoped-Annotation)
+- [@RequestScoped](Request-Scoped-Annotation)

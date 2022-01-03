@@ -58,7 +58,7 @@ Since [@Asynchronous](Asynchronous-Annotation) methods are executed anyway in se
 Asynchronous methods are executed in anonymous threads therefore thread scoped instances are visible only inside asynchronous method body. More, since asynchronous method threads are reused from a threads pool, thread scoped instances may be mixed with not predictable results.
 
 ## Warning
-1. Do not declare [@PreDestroy](PreDestroy-Annotation) hook on thread scoped classes. There is no compilation error and pre destroy hook is silently ignored.
+1. Do not declare [@PreDestroy](PreDestroy-Annotation) hook on thread scoped classes; this is a [Known Limitation](Known-Limitations). There is no compilation error and pre destroy hook is silently ignored.
 
 ```java
 @ThreadScoped

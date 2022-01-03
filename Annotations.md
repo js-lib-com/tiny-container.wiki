@@ -36,3 +36,4 @@ Almost all annotations are provided by Java SE or EE. There are couple of extens
 | [@Startup](Startup-Annotation) | Mark a singleton bean for eager initialization during the application startup sequence. |
 | [@Stateful](Stateful-Annotation) | Current implementation uses @Stateful annotation only to enable [managed proxy](Managed-Proxy). |
 | [@Stateless](Stateless-Annotation) | Current implementation uses @Stateless annotation only to enable [managed proxy](Managed-Proxy). |
+| [@ThreadScoped](Thread-Scoped-Annotation] | Mark annotation for instances bound to current thread context. A thread scoped instance is created on the fly and reused from cache as long parent thread is alive. |

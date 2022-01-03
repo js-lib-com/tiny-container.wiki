@@ -1,1 +1,1 @@
-Mark annotation for instances bound to current thread context. A thread scoped instance is created on the fly and reused from cache as long parent thread is alive.
+Mark annotation for instances bound to current thread context. A thread scoped instance is created on the fly and reused from cache as long parent thread is alive. `js.injector.ThreadScoped` is a custom, non-standard scope defined by [Injector API](https://github.com/js-lib-com/api/tree/master/injector-api).

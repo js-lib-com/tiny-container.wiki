@@ -43,6 +43,16 @@ public class Service {
 
 Portable solution.
 
+
+```java
+import jakarta.enterprise.context.RequestScoped;
+
+@RequestScoped
+public class Profile {
+	public BookFormat getDefaultBookFormat() { }
+}
+```
+
 ```java
 import jakarta.inject.Provider;
 import jakarta.inject.Singleton;

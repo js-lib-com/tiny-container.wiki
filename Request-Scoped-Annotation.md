@@ -124,11 +124,8 @@ public void createBook(@PathParam("isbn") String ISBN) {
 }
 ```
 
-Above asynchronous method will throw bug error on runtime because of attempting to access HTTP context outside HTTP request thread.
+Above asynchronous method will throw `jakarta.enterprise.context.ContextNotActiveException` on runtime because of attempting to access HTTP context outside HTTP request thread.
 
-```
-Caused by: jakarta.enterprise.context.ContextNotActiveException: Attempt to use request context outside HTTP request thread.
-```
 
 ---
 

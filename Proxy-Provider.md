@@ -10,7 +10,7 @@ Therefore scoped instances life span are different depending on their scope. Her
 When inject a scoped instance into a client instance we need to consider both instances life span. There are two cases: if client life span is smaller to or equal with injected scoped instance we can use direct injection, otherwise we need to use a proxy provider. The reason is obvious: need to avoid injected instance being destroyed while client instance is still active.
 
 ## Direct Injection
-Use direct injection when injected instance scope is wider than or equal to client instance. In sample code, `ShoppingCart` has session scope and is injected in a request scoped instance.
+Use direct injection when injected instance scope is wider than or equal to client instance. In sample code, `ShoppingCart` has session scope and is injected in a request scoped instance, so, a wider life span is injected in a narrow life span.
 
 ```java
 import jakarta.enterprise.context.SessionScoped;

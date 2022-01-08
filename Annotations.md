@@ -4,7 +4,7 @@ There are annotations that can be applied to both classes and member; usually, i
 
 Where applicable, annotations support both Jakarta and Javax packages. Remember that Java EE is deprecated and is no longer provided from Java 9 on. Anyway, a project including Tiny Container dependency will benefit from [j(s) JEE API](https://github.com/js-lib-com/api/tree/master/jee-api) that declares both packages.
 
-Almost all annotations are provided by JEE. There are couple of extension annotations specific to Tiny Container but are optional. In fact, if code portability is desired, a project should to use only JEE annotations. This way business code can migrate without changes to alternative containers.
+Almost all annotations are provided by JEE. There are couple of extension annotations specific to Tiny Container but are optional. In fact, if code portability is desired, a project should use only JEE annotations. This way business code can migrate without changes to alternative containers.
 
 | Annotation | Description |
 |------------|-------------|

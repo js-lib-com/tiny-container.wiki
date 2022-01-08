@@ -54,11 +54,11 @@ public class Service {
 ```
 
 ## Life Cycle
-Request scoped classes support managed life cycle, both [@PostContruct](PostConstruct-Annotation) and [@PreDestroy](PreDestroy-Annotation) annotations. As will all managed instances, life cycle callbacks are used to acquire and release resources. For example, profile instance can load its state from database on post construct and save back state to database on pre destroy.
+Since request scoped instances are short living and with reasonable little state it is expected to not need managed life cycle. Anyway, they do support managed life cycle, both [@PostContruct](PostConstruct-Annotation) and [@PreDestroy](PreDestroy-Annotation) annotations. 
 
 ```java
 @RequestScoped
-public class Profile {
+public class RequestInfo {
 	@PostConstruct
 	private void postConstruct() { }
 
@@ -67,7 +67,7 @@ public class Profile {
 }
 ```
 
-Post construct method is executed when new instance is created, which is the first time the requets instance is retrieved in a particular HTTP request. When instance is reused from HTTP request attributes, post construct is not executed.
+Post construct method is executed when new instance is created, which is the first time the requests instance is retrieved in a particular HTTP request. When instance is reused from HTTP request attributes, post construct is not executed.
 
 Pre destroy is executed just before HTTP request processing end. After that instance is garbage collected.
 

@@ -16,25 +16,34 @@ When declare injection binding for a session scoped class there is no need to ex
 ```
 
 ## Instantiation
-Session scoped classes should be instantiated only from methods executed on HTTP request thread. Therefore session instances injection using [@Inject](Inject-Annotation) annotation is not supported. For the same reason session instances cannot be instantiated from methods executed asynchronously, but session scoped classes can have asynchronous methods.
-
-In below sample code, `ShoppingCart` is instantiated inside business method `addBook` that is executed by container in the HTTP request thread. Each client executing `addBook` method has its own instance of shopping cart but if the same client will use the method repeatedly will get the same instance - provided HTTP session is still active.
+Since session scoped instances are bound to HTTP session context, they should be used only from methods executed on HTTP request thread. Therefore we cannot use them from managed life cycle callbacks, timers or asynchronous methods; otherwise container will throw jakarta.enterprise.context.ContextNotActiveException.
 
 ```java
 @SessionScoped
 public class ShoppingCart {
 	public void addBook(String ISBN) { }
 }
+```
 
-@Singleton
+When injecting session scoped instance we need to consider its life span compared with target instance life span. If target class is [@RequestScoped](Request-Scoped-Annotation) or [@SessionScoped](Session-Scoped-Annotation) we can inject instance directly; otherwise need to use [Proxy Provider](Proxy-Provider), as in example below.
+
+`ShoppingCart` is used inside business method `buyBook` that is executed by container in the HTTP request thread. Each client using for `buyBook` method has its own shopping cart instance.
+
+Instead of injecting shopping cart instance directly, we declare a generic provider and container's injector knows to inject the proxied provider able to create shopping cart instances. Proxy provider creates and reuses the proper shopping cart instance for every user. Shopping cart instance obtained in business method should be local, that is, confined to business method block.
+
+```java
+import jakarta.inject.Provider;
+import jakarta.enterprise.context.ApplicationScoped;
+
+@ApplicationScoped
 public class Service {
 	@Inject
-	private IInjector injector;
+	private Provider<ShoppingCart> shoppingCartProvider;
 
 	@POST
 	@Path("shopping/book/{isbn}")
-	public void addBook(@PathParam("isbn") String ISBN) {
-		ShoppingCart shoppingCart = injector.getInstance(ShoppingCart.class);
+	public void buyBook(@PathParam("isbn") String ISBN) {
+		ShoppingCart shoppingCart = shoppingCartProvider.get();
 		shoppingCart.addBook(ISBN);
 	}
 }

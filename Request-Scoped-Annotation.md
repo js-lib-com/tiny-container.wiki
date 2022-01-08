@@ -16,9 +16,7 @@ When declare injection binding for a request scoped class there is no need to ex
 ```
 
 ## Instantiation
-Since they are bound to HTTP request context, request scoped classes should be used only from methods executed on HTTP request thread. 
-
-Therefore we cannot use request scoped instances from managed life cycle callbacks, timers or asynchronous methods; otherwise container will throw `jakarta.enterprise.context.ContextNotActiveException` on runtime because of attempting to access HTTP context outside HTTP request thread.
+Since they are bound to HTTP request context, request scoped classes should be used only from methods executed on HTTP request thread. Therefore we cannot use request scoped instances from managed life cycle callbacks, timers or asynchronous methods; otherwise container will throw `jakarta.enterprise.context.ContextNotActiveException`.
 
 When injecting request scoped instance we need to consider its life span compared with client class life span. Since request scoped life span is the narrowest scope, we always need to use [Proxy Provider](Proxy-Provider), as in example below.
 

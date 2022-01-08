@@ -31,8 +31,6 @@ When injecting session scoped instance we need to consider its life span compare
 
 `ShoppingCart` is used inside business method `buyBook` that is executed by container in the HTTP request thread. Each client using for `buyBook` method has its own shopping cart instance.
 
-Instead of injecting shopping cart instance directly, we declare a generic provider and container's injector knows to inject the proxied provider able to create shopping cart instances. Proxy provider creates and reuses the proper shopping cart instance for every user. Shopping cart instance obtained in business method should be local, that is, confined to business method block.
-
 ```java
 import jakarta.inject.Provider;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -50,6 +48,8 @@ public class Service {
 	}
 }
 ```
+
+Instead of injecting shopping cart instance directly, we declare a generic provider and container's injector knows to inject the proxied provider able to create shopping cart instances. Proxy provider creates and reuses the proper shopping cart instance for every user. Shopping cart instance obtained in business method should be local, that is, confined to business method block.
 
 ## Life Cycle
 Session scoped classes support managed life cycle, both [@PostContruct](PostConstruct-Annotation) and [@PreDestroy](PreDestroy-Annotation) annotations. As will all managed instances, life cycle hooks are used to acquire and release resources.

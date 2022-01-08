@@ -7,7 +7,7 @@ Therefore scoped instances life span are different depending on their scope. Her
 
 `@Singleton` and `@ApplicationScoped` have the same life span.
 
-When inject a scoped instance into a client instance we need to consider both instances life span. There are two cases: if client life span is smaller or equal with injected scoped instance we can use direct injection, otherwise we need to use a proxy provider.
+When inject a scoped instance into a client instance we need to consider both instances life span. There are two cases: if client life span is smaller to or equal with injected scoped instance we can use direct injection, otherwise we need to use a proxy provider.
 
 ## Direct Injection
 Use direct injection when injected instance scope is wider than or equal to client instance.

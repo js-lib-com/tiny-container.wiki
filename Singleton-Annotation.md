@@ -32,7 +32,7 @@ public interface IService {
 Above `javax.inject.Singleton` annotation is silently ignored. Anyway, one can keep it for code documentation stating clearly that this service has only one instance per application.
 
 ## Warning
-Classes annotated with `@Singleton` should be thread safe.
+Classes annotated with `@Singleton` should be thread safe. Therefore they should not hold mutable state or use synchronization. Business implementation should be aware that singleton instances are shared and that business methods are executed in a multi-threaded environment.
 
 ---
 

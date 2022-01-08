@@ -29,7 +29,7 @@ public class ShoppingCart {
 
 When injecting session scoped instance we need to consider its life span compared with target instance life span. If target class is [@RequestScoped](Request-Scoped-Annotation) or [@SessionScoped](Session-Scoped-Annotation) we can inject instance directly; otherwise need to use [Proxy Provider](Proxy-Provider), as in example below.
 
-`ShoppingCart` is used inside business method `buyBook` that is executed by container in the HTTP request thread. Each client using for `buyBook` method has its own shopping cart instance.
+`ShoppingCart` is used inside business method `buyBook` that is executed by container in the HTTP request thread. Each client using `buyBook` method has its own shopping cart instance.
 
 ```java
 import jakarta.inject.Provider;

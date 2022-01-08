@@ -19,6 +19,8 @@ When declare injection binding for a session scoped class there is no need to ex
 Since session scoped instances are bound to HTTP session context, they should be used only from methods executed on HTTP request thread. Therefore we cannot use them from managed life cycle callbacks, timers or asynchronous methods; otherwise container will throw jakarta.enterprise.context.ContextNotActiveException.
 
 ```java
+import jakarta.enterprise.context.SessionScoped;
+
 @SessionScoped
 public class ShoppingCart {
 	public void addBook(String ISBN) { }

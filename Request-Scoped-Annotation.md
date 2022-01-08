@@ -16,33 +16,9 @@ When declare injection binding for a request scoped class there is no need to ex
 ```
 
 ## Instantiation
-Request scoped classes should be instantiated only from methods executed on HTTP request thread. Therefore request instances injection using [@Inject](Inject-Annotation) annotation is not supported. For the same reason request instances cannot be instantiated from methods executed asynchronously, but request scoped classes can have asynchronous methods.
+Since they are bound to HTTP request context, request scoped classes should be used only from methods executed on HTTP request thread. Therefore we cannot use request scoped instances from managed life cycle callbacks, timers or asynchronous methods.
 
-In below sample code, `Profile` is instantiated inside business method `createBook` that is executed by container in the HTTP request thread. Each client executing `createBook` method has its own profile instance.
-
-```java
-@RequestScoped
-public class Profile {
-	public BookFormat getDefaultBookFormat() { }
-}
-
-@Singleton
-public class Service {
-	@Inject
-	private IInjector injector;
-
-	@POST
-	@Path("shopping/book/{isbn}")
-	public void createBook(@PathParam("isbn") String ISBN) {
-		Profile profile = injector.getInstance(Profile.class);
-		switch(profile.getDefaultBookFormat()) {
-		...
-	}
-}
-```
-
-Portable solution.
-
+When injecting request scoped instance we need to consider its life span compared with client class life span. Since request scoped life span is the narrowest scope, we always need to use [Proxy Provider](Proxy-Provider), as in example below.
 
 ```java
 import jakarta.enterprise.context.RequestScoped;
@@ -53,11 +29,13 @@ public class Profile {
 }
 ```
 
+In below sample code, `Profile` is used inside business method `createBook` that is executed by container in the HTTP request thread. Each client executing `createBook` method has its own profile instance.
+
 ```java
 import jakarta.inject.Provider;
-import jakarta.inject.Singleton;
+import jakarta.enterprise.context.ApplicationScoped;
 
-@Singleton
+@ApplicationScoped
 public class Service {
 	@Inject
 	private Provider<Profile> profileProvider;

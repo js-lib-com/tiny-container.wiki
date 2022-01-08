@@ -4,7 +4,7 @@ Deprecated Javax annotation `javax.enterprise.context.RequestScoped` is also sup
 
 ```java
 @RequestScoped
-public class Profile {
+public class RequestInfo {
 }
 ```
 
@@ -12,7 +12,7 @@ When declare injection binding for a request scoped class there is no need to ex
 
 
 ```xml
-<binding bind="com.business.Profile" in="jakarta.enterprise.context.RequestScoped" />
+<binding bind="com.business.RequestInfo" in="jakarta.enterprise.context.RequestScoped" />
 ```
 
 ## Instantiation
@@ -24,12 +24,15 @@ When injecting request scoped instance we need to consider its life span compare
 import jakarta.enterprise.context.RequestScoped;
 
 @RequestScoped
-public class Profile {
-	public BookFormat getDefaultBookFormat() { }
+public class RequestInfo {
+	public String getGeoLocation() { }
 }
 ```
 
-In below sample code, `Profile` is used inside business method `createBook` that is executed by container in the HTTP request thread. Each client executing `createBook` method has its own profile instance.
+`RequestInfo` is used inside business method `createBook` that is executed by container in the HTTP request thread. Each client request for `createBook` method has its own request info instance.
+
+Instead of injecting request info instance directly, we declare a generic provider and container's injector knows to inject the proxied provider. Proxy provider creates and reuses the proper request info instance for every service request. Request info instance obtained in business method should be local, that is, confined to business method block.
+
 
 ```java
 import jakarta.inject.Provider;
@@ -38,13 +41,13 @@ import jakarta.enterprise.context.ApplicationScoped;
 @ApplicationScoped
 public class Service {
 	@Inject
-	private Provider<Profile> profileProvider;
+	private Provider<RequestInfo> requestInfoProvider;
 
 	@POST
 	@Path("shopping/book/{isbn}")
 	public void createBook(@PathParam("isbn") String ISBN) {
-		Profile profile = profileProvider.get();
-		switch(profile.getDefaultBookFormat()) {
+		RequestInfo requestInfo = requestInfoProvider.get();
+		if(requestInfo.getGeoLocation() ...) {
 		...
 	}
 }

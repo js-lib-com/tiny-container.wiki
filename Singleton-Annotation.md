@@ -1,5 +1,7 @@
 `javax.inject.Singleton` is a scope annotation. It is annotated on its turn with `javax.inject.Scope` annotation and is used to configure the injector to create only one instance for a particular binding.
 
+`@Singleton` scope is the widest one and can be instantiated everywhere: business methods and managed life cycle callbacks, timers or asynchronous methods.
+
 Like all scope annotations, `javax.inject.Singleton` is used on [in attribute](Injector-Bindings#in) from injector binding definition.
 
 ```java

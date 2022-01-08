@@ -31,7 +31,7 @@ public class RequestInfo {
 
 `RequestInfo` is used inside business method `createBook` that is executed by container in the HTTP request thread. Each client request for `createBook` method has its own request info instance.
 
-Instead of injecting request info instance directly, we declare a generic provider and container's injector knows to inject the proxied provider. Proxy provider creates and reuses the proper request info instance for every service request. Request info instance obtained in business method should be local, that is, confined to business method block.
+Instead of injecting request info instance directly, we declare a generic provider and container's injector knows to inject the proxied provider able to create request info instances. Proxy provider creates and reuses the proper request info instance for every service request. Request info instance obtained in business method should be local, that is, confined to business method block.
 
 
 ```java

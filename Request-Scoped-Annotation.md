@@ -74,7 +74,7 @@ Post construct method is executed when new instance is created, which is the fir
 Pre destroy is executed just before HTTP request processing end. After that instance is garbage collected.
 
 ## Dependency Injection
-Request scoped classes support all types of dependency injection: field, constructor and setter method. Since request scope is the narrowest of all scopes, it is safe to inject instances with any scope, including [@SessionScoped](Session-Scoped-Annotation).
+Request scoped classes support all types of dependency injection: field, constructor and setter method. Since request scope is the narrowest of all scopes, it is safe to inject instances with any scope, including `@SessionScoped]`.
 
 ```java
 @RequestScoped
@@ -103,6 +103,6 @@ Above asynchronous method will throw `jakarta.enterprise.context.ContextNotActiv
 - [Annotations](Annotations)
 - [@Singleton](Singleton-Annotation)
 - [@ApplicationScoped](Application-Scoped-Annotation)
-- [@RequestScoped](Request-Scoped-Annotation)
+- [@SessionScoped](Session-Scoped-Annotation)
 
 Q.E.D.

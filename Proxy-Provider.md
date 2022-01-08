@@ -5,10 +5,42 @@ Therefore scoped instances life span are different depending on their scope. Her
 2. [@SessionScoped](Session-Scoped-Annotation),
 3. [@RequestScoped](Request-Scoped-Annotation).
 
-When inject a scoped instance into a client we need to consider both life spans. If client life span is smaller or equal with injected scoped instance life span we can use direct injection, like in example below.
+When inject a scoped instance into a client instance we need to consider both life spans. There are two cases: if client life span is smaller or equal with injected scoped instance we can use direct injection, otherwise we need to use a proxy provider.
 
-## Direct Injecting
-When injecting request scoped instance we need to consider its life span compared with client class life span. Since request scoped life span is the narrowest scope, we always need to use [Proxy Provider](Proxy-Provider), as in example below.
+## Direct Injection
+Use direct injection when injected instance scope is wider than or equal to client instance.
+
+```java
+import jakarta.enterprise.context.SessionScoped;
+
+@SessionScoped
+public class ShoppingCart {
+	public void addBook(String ISBN) { }
+}
+```
+
+In below sample code, `Profile` is used inside business method `createBook` that is executed by container in the HTTP request thread. Each client executing `createBook` method has its own profile instance.
+
+```java
+import jakarta.enterprise.context.RequestScoped;
+
+@RequestScoped
+public class Service {
+	@Inject
+	private ShoppingCart shoppingCart;
+
+	@POST
+	@Path("shopping/book/{isbn}")
+	public void buyBook(@PathParam("isbn") String ISBN) {
+		shoppingCart.addBook(ISBN);
+		...
+	}
+}
+```
+
+## Proxied Injection
+If client life span is narrow than injected instance life span we need to use a proxy provider.
+
 
 ```java
 import jakarta.enterprise.context.RequestScoped;
@@ -38,11 +70,4 @@ public class Service {
 		...
 	}
 }
-```
-
-## Proxied Injection
-If client life span is narrow than injected instance life span we need to use a proxy provider.
-
-```java
-
 ```

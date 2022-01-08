@@ -32,6 +32,5 @@
   - [Container Lifecycle](Container-Lifecycle)
   - [Third Party Libraries](Third-Party-Libraries)
 
-- [Known Limitations](Known-Limitations)
 - [Guidelines](Guidelines)
 - [Glossary](Glossary)

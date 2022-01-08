@@ -16,7 +16,7 @@ When declare injection binding for a request scoped class there is no need to ex
 ```
 
 ## Instantiation
-Since they are bound to HTTP request context, request scoped classes should be used only from methods executed on HTTP request thread. Therefore we cannot use request scoped instances from managed life cycle callbacks, timers or asynchronous methods.
+Since they are bound to HTTP request context, request scoped classes should be used only from methods executed on HTTP request thread. Therefore we cannot use request scoped instances from managed life cycle callbacks, timers or asynchronous methods; otherwise container will throw `jakarta.enterprise.context.ContextNotActiveException` on runtime because of attempting to access HTTP context outside HTTP request thread.
 
 When injecting request scoped instance we need to consider its life span compared with client class life span. Since request scoped life span is the narrowest scope, we always need to use [Proxy Provider](Proxy-Provider), as in example below.
 
@@ -53,6 +53,8 @@ public class Service {
 }
 ```
 
+About considerations about request scoped instances injection applies to injection types: field, constructor or method injection.
+
 ## Life Cycle
 Since request scoped instances are short living and with reasonable little state it is expected to not need managed life cycle. Anyway, they do support managed life cycle, both [@PostContruct](PostConstruct-Annotation) and [@PreDestroy](PreDestroy-Annotation) annotations. 
 
@@ -76,37 +78,25 @@ Request scoped classes support all types of dependency injection: field, constru
 
 ```java
 @RequestScoped
-public class Profile {
+public class RequestInfo {
 	@Inject
 	private DAO dao;
 }
 ```
 
-## Field Injection
-Do not inject request instances into class fields using [@Inject](Inject-Annotation) annotation, by any means: field, constructor or method injection. Below injection will generate exception when service is instantiated because injection occurs outside a HTTP request thread and request scoped provider is not able to access HTTP request attributes, where request scoped instances are cached.
-
-```java
-@Singleton
-public class Service {
-	@Inject
-	private Profile profile;
-}
-```
-
 ## Asynchronous Methods
-Classes annotated with `@RequestScoped` should not be instantiated from [@Asynchronous](Asynchronous-Annotation) methods. In sample code, declaring `createBook` service method asynchronously - either on method or its declaring class, is accepted by compiler but will generate exception on runtime.
+Request scoped instances should not be used in [@Asynchronous](Asynchronous-Annotation) methods. In sample code, declaring `buyBook` service method asynchronously - either on method or its declaring class, is accepted by compiler but will generate exception on runtime.
 
 ```java
 @POST
 @Path("shopping/book/{isbn}")
 @Asynchronous
-public void createBook(@PathParam("isbn") String ISBN) {
-	Profile profile = injector.getInstance(Profile.class);
+public void buyBook(@PathParam("isbn") String ISBN) {
+	RequestInfo requestInfo = requestInfoProvider.get();
 }
 ```
 
 Above asynchronous method will throw `jakarta.enterprise.context.ContextNotActiveException` on runtime because of attempting to access HTTP context outside HTTP request thread.
-
 
 ---
 
@@ -114,3 +104,5 @@ Above asynchronous method will throw `jakarta.enterprise.context.ContextNotActiv
 - [@Singleton](Singleton-Annotation)
 - [@ThreadScoped](Thread-Scoped-Annotation)
 - [@RequestScoped](Request-Scoped-Annotation)
+
+Q.E.D.

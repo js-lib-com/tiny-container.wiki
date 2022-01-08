@@ -82,7 +82,7 @@ public class ShoppingCart {
 }
 ```
 
-`RequestInfo` is marked with `@RequestScoped` annotation. Since request scoped life span is narrower need to use proxied provider.
+`RequestInfo` is marked with `@RequestScoped` annotation. Since request scoped life span is narrower, we need to use proxied provider.
 
 ```java
 @SessionScoped

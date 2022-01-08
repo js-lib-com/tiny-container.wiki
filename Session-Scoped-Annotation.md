@@ -98,5 +98,5 @@ Above asynchronous method will throw `jakarta.enterprise.context.ContextNotActiv
 
 - [Annotations](Annotations)
 - [@Singleton](Singleton-Annotation)
-- [@ThreadScoped](Thread-Scoped-Annotation)
+- [@ApplicationScoped](Application-Scoped-Annotation)
 - [@RequestScoped](Request-Scoped-Annotation)

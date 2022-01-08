@@ -5,6 +5,8 @@ Therefore scoped instances life span are different depending on their scope. Her
 2. [@SessionScoped](Session-Scoped-Annotation),
 3. [@RequestScoped](Request-Scoped-Annotation).
 
+`@Singleton` and `@ApplicationScoped` have the same life span.
+
 When inject a scoped instance into a client instance we need to consider both life spans. There are two cases: if client life span is smaller or equal with injected scoped instance we can use direct injection, otherwise we need to use a proxy provider.
 
 ## Direct Injection

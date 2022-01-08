@@ -41,7 +41,7 @@ public class Service {
 ```
 
 ## Proxied Injection
-If client life span is narrow than injected instance life span we need to use a proxy provider.
+If client life span is narrower than injected instance life span we need to use a proxy provider. In sample code we need to inject a shopping cart into business service with application scope. Shopping cart is stored on session so that every user has its own instance.
 
 ```java
 import jakarta.enterprise.context.SessionScoped;
@@ -52,7 +52,7 @@ public class ShoppingCart {
 }
 ```
 
-In below sample code, `Profile` is used inside business method `createBook` that is executed by container in the HTTP request thread. Each client executing `createBook` method has its own profile instance.
+Instead of injecting shopping cart instance directly we declare a generic provider and container injector knows to inject the proxy provider. Proxy provider creates and reuse the proper shopping cart instance for every service user. Shopping cart instance obtained in business method should be local, that is, confined into business method block.
 
 ```java
 import jakarta.enterprise.context.ApplicationScoped;

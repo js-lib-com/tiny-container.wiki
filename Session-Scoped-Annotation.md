@@ -70,7 +70,9 @@ Post construct method is executed when new instance is created, which is the fir
 Pre destroy is executed just before HTTP session becoming inactive, usually on user log out. After that instance is garbage collected.
 
 ## Dependency Injection
-Session scoped classes support all types of dependency injection: field, constructor and setter method. Anyway, dependency scope should not be narrower than the session scope, that is, [@RequestScoped](Request-Scoped-Annotation) is not supported.
+Session scoped classes support all types of dependency injection: field, constructor and setter method.  
+
+If instance to inject is `@Singleton` or `@ApplicationScoped` we can inject it directly.
 
 ```java
 @SessionScoped
@@ -80,26 +82,25 @@ public class ShoppingCart {
 }
 ```
 
-## Field Injection
-Do not inject session instances into class fields using [@Inject](Inject-Annotation) annotation, by any means: field, constructor or method injection. Below injection will generate exception when service is instantiated because injection occurs outside a HTTP request thread and session scoped provider is not able to access HTTP session.
+`RequestInfo` is marked with `@RequestScoped` annotation. Since request scoped life span is narrower need to use proxied provider.
 
 ```java
-@Singleton
-public class Service {
+@SessionScoped
+public class ShoppingCart {
 	@Inject
-	private ShoppingCart shoppingCart;
+	private Provider<RequestInfo> requestInfoProvider;
 }
 ```
 
 ## Asynchronous Methods
-Classes annotated with `@SessionScoped` should not be instantiated from [@Asynchronous](Asynchronous-Annotation) methods. In sample code, declaring `addBook` method asynchronously - either on method or its declaring class, is accepted by compiler but will generate exception on runtime.
+Classes annotated with `@SessionScoped` should not be instantiated from [@Asynchronous](Asynchronous-Annotation) methods. In sample code, declaring `buyBook` method asynchronously - either on method or its declaring class, is accepted by compiler but will generate exception on runtime.
 
 ```java
 @POST
 @Path("shopping/book/{isbn}")
 @Asynchronous
-public void addBook(@PathParam("isbn") String ISBN) {
-	ShoppingCart shoppingCart = injector.getInstance(ShoppingCart.class);
+public void buyBook(@PathParam("isbn") String ISBN) {
+	ShoppingCart shoppingCart = shoppingCartProvider.get();
 }
 ```
 
@@ -111,3 +112,5 @@ Above asynchronous method will throw `jakarta.enterprise.context.ContextNotActiv
 - [@Singleton](Singleton-Annotation)
 - [@ApplicationScoped](Application-Scoped-Annotation)
 - [@RequestScoped](Request-Scoped-Annotation)
+
+Q.E.D.

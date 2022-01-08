@@ -4,4 +4,11 @@ Deprecated Javax annotation `javax.enterprise.context.ApplicationScoped` is also
 
 This annotation is a JEE compliant alternative for [injector singleton](Singleton-Annotation), useable on web application context. All said on [@Singleton](Singleton-Annotation) description, including life span and life cycle management, applies also to `@ApplicationScoped` annotation.
 
+---
+
+- [Annotations](Annotations)
+- [@Singleton](Singleton-Annotation)
+- [@SessionScoped](Session-Scoped-Annotation)
+- [@RequestScoped](Request-Scoped-Annotation)
+
 Q.E.D

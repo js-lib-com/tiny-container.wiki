@@ -72,7 +72,7 @@ Pre destroy is executed just before HTTP session becoming inactive, usually on u
 ## Dependency Injection
 Session scoped classes support all types of dependency injection: field, constructor and setter method.  
 
-If instance to inject is `@Singleton` or `@ApplicationScoped` we can inject it directly.
+If instance to inject is `@Singleton` or `@ApplicationScoped` we can inject it directly because it has a wider life span.
 
 ```java
 @SessionScoped

@@ -1,1 +1,0 @@
-- [@ThreadScoped](Thread-Scoped-Annotation) does not support full managed life cycle; it does support [@PostContruct](PostConstruct-Annotation) but does not support [@PreDestroy](PreDestroy-Annotation). Since it does not have the chance to release them, a thread scoped instance cannot use resource.

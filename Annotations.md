@@ -8,6 +8,7 @@ Almost all annotations are provided by Java SE or EE. There are couple of extens
 
 | Annotation | Description |
 |------------|-------------|
+| [@ApplicationScoped](Application-Scoped-Annotation) | Scope annotation to mark instances with application scope. |
 | [@Asynchronous](Asynchronous-Annotation) | Used to mark a session bean method as an asynchronous method or to designate all business methods of a session bean class as asynchronous. |
 | [@Consumes](Consumes-Annotation) | Defines the media types that the methods of a resource class an accept. If not specified, a container will assume that any media type is acceptable. |
 | [@ContextParam](ContextParam-Annotation) | Mark fields to be initialized from runtime context parameter. Both static and instance fields can be initialized from context. |
@@ -36,4 +37,3 @@ Almost all annotations are provided by Java SE or EE. There are couple of extens
 | [@Startup](Startup-Annotation) | Mark a singleton bean for eager initialization during the application startup sequence. |
 | [@Stateful](Stateful-Annotation) | Current implementation uses @Stateful annotation only to enable [managed proxy](Managed-Proxy). |
 | [@Stateless](Stateless-Annotation) | Current implementation uses @Stateless annotation only to enable [managed proxy](Managed-Proxy). |
-| [@ThreadScoped](Thread-Scoped-Annotation) | Mark annotation for instances bound to current thread context. A thread scoped instance is created on the fly and reused from cache as long parent thread is alive. |

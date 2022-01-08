@@ -41,32 +41,31 @@ public class Service {
 ## Proxied Injection
 If client life span is narrow than injected instance life span we need to use a proxy provider.
 
-
 ```java
-import jakarta.enterprise.context.RequestScoped;
+import jakarta.enterprise.context.SessionScoped;
 
-@RequestScoped
-public class Profile {
-	public BookFormat getDefaultBookFormat() { }
+@SessionScoped
+public class ShoppingCart {
+	public void addBook(String ISBN) { }
 }
 ```
 
 In below sample code, `Profile` is used inside business method `createBook` that is executed by container in the HTTP request thread. Each client executing `createBook` method has its own profile instance.
 
 ```java
-import jakarta.inject.Provider;
 import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Provider;
 
 @ApplicationScoped
 public class Service {
 	@Inject
-	private Provider<Profile> profileProvider;
+	private Provider<ShoppingCart> shoppingCartProvider;
 
 	@POST
 	@Path("shopping/book/{isbn}")
-	public void createBook(@PathParam("isbn") String ISBN) {
-		Profile profile = profileProvider.get();
-		switch(profile.getDefaultBookFormat()) {
+	public void buyBook(@PathParam("isbn") String ISBN) {
+		ShoppingCart shoppingCart = shoppingCartProvider.get();
+		shoppingCart.addBook(ISBN);
 		...
 	}
 }

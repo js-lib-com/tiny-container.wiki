@@ -52,7 +52,7 @@ public class ShoppingCart {
 }
 ```
 
-Instead of injecting shopping cart instance directly we declare a generic provider and container injector knows to inject the proxy provider. Proxy provider creates and reuse the proper shopping cart instance for every service user. Shopping cart instance obtained in business method should be local, that is, confined into business method block.
+Instead of injecting shopping cart instance directly we declare a generic provider and container's injector knows to inject the proxied provider. Proxy provider creates and reuses the proper shopping cart instance for every service user. Shopping cart instance obtained in business method should be local, that is, confined to business method block.
 
 ```java
 import jakarta.enterprise.context.ApplicationScoped;
@@ -72,3 +72,5 @@ public class Service {
 	}
 }
 ```
+
+Q.E.D.

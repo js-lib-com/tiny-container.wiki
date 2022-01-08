@@ -1,4 +1,4 @@
-Mark annotation `jakarta.enterprise.context.RequestScoped` is used to create instances with HTTP request scope. It is declared on types, interface or implementation classes. Once created, request instances are kept on Servlet HTTP request and reused until HTTP request processing end.
+Mark annotation `jakarta.enterprise.context.RequestScoped` is used to create instances with HTTP request scope. It is declared on types, interface or implementation classes. Once created, request instances are kept on Servlet HTTP request and reused until HTTP request processing ends.
 
 Deprecated Javax annotation `javax.enterprise.context.RequestScoped` is also supported.
 

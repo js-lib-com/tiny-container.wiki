@@ -51,7 +51,7 @@ public class Service {
 Post construct method is executed only when new instance is created; when instance is reused from cache, post construct is not executed. Pre destroy is executed just before application end.
 
 ## Dependency Injection
-Application scoped classes support all types of dependency injection: field, constructor and setter method. Since application scope is the widest of all scopes, we always need to use[Proxy Provider](Proxy-Provider), less if injected instance is application scoped too.
+Application scoped classes support all types of dependency injection: field, constructor and setter method. Since application scoped is the widest of all scopes, we always need to use [Proxy Provider](Proxy-Provider), less if injected instance is application scoped too.
 
 ```java
 @ApplicationScoped

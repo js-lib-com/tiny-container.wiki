@@ -80,6 +80,6 @@ In above sample code `DAO` class is application scoped and can be injected direc
 ## Application Scope
 
 ## Not Scoped Instances
-An instance created by provisioning provider is not tracked by container injector. Once created, injector forget about it. The instance become tied to Java variable scope and is garbage collected when out of scope.
+An instance created by provisioning provider is not tracked by container's injector. Once the instance created, the injector forgets about it. The instance become tied to Java variable scope and it is garbage collected when become out of scope.
 
 Because not scoped instances destruction is controlled by JVM, container has no chance to invoke `@PreDestructor` callback. Anyway, not scoped instances are still created by injector and `@PostConstruct` callback can be used.

@@ -21,7 +21,7 @@ public class Service {
 }
 ```
 
-Resource adapter declaration depends on runtime implementation. As an example here is Tomcat context.
+Resource adapter should be configured with connection properties, specific to runtime implementation. As an example here is Tomcat context.
 
 ```xml
 <Context reloadable="true">
@@ -61,23 +61,24 @@ Simple environment entries declaration depends on runtime implementation. As an 
 </Context>
 ```
 
-## Field Injection
-When a managed class uses environment field injection, its constructor cannot complete instance state initialization. This is because field injection occurs `after` instance construction.
+## Instance Initialization
+When a managed class uses resource field injection, its constructor cannot complete instance state initialization. This is because resource field injection occurs `after` instance construction.
 
+The workaround is to finalize instance initialization on [@PostConstruct](PostConstruct-Annotation) life cycle callback.
+ 
 ```java
 @ApplicationScoped
 public class Service {
-	@Resource(name = "http.url")
-	private String URL;
-
-	private Client client;
+	@Resource(name = "jdbc/database")
+	private DataSource dataSource;
 
 	public Service() {
+		// dataSource is null
 	}
 
 	@PostConstruct
 	private void postConstruct() {
-		client = new Client(URL);		
+		// dataSource is initialized and can be used
 	}
 }
 ```

@@ -11,7 +11,7 @@ Tiny Container is highly modular, its architecture resembling mico-kernel patter
 ## Business Code Reuse
 Business code reuse is promoted by reducing business services dependencies; in fact one can create a functional service using only Java SE and Tiny Container services exposed by standard JEE annotations. Of course for complex applications third party dependencies are required.
 
-![](images/app-dependencies.png)
+![](images/app-dependencies.svg)
 
 This code snippet is functional and has no dependency on Tiny Container. It can be moved without changes into another applications server.
 

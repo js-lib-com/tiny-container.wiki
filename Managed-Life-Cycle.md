@@ -8,6 +8,33 @@ In order for a managed class to be handled by a scoped provider it should be ann
 3. [@SessionScoped](Session-Scoped-Annotation),
 4. [@RequestScoped](Request-Scoped-Annotation).
 
+In sample code, `Service` class has application scope. When register class binding, container injector uses scoped annotation from class to infer the scope.
+
+```java
+@ApplicationScoped
+public class Service {
+}
+```
+
+It is also possible to explicitly define or override the scope when defining class binding, note `in` attribute from binding expression.
+
+```java
+public class Module extends AbstractModule {
+	@Override
+	protected void configure() {
+		bind(Service.class).in(ApplicationScoped.class);
+	}
+}
+```
+
+The same goes true for injector configuration using XML descriptor.
+
+```xml
+<app package="com.business">
+	<binding bind="Service" in="ApplicationScoped" />
+</app>
+```
+
 A scoped provider creates a new instance on the fly - delegating the provisioning provider, caches and reuses the instance while associated context is active and removes it from cache when context is terminated. Once instance removed from cache is candidate for garbage collector.
 
 Because container injector is responsible for both instance creation and destruction it is said that scoped instances have managed life cycle. Now is obvious that an instance with managed life cycle has a life span, controlled by container injector. To give business logic the chance to integrate custom logic there are two life cycle callbacks, defined with annotations:

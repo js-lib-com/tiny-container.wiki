@@ -42,3 +42,4 @@ public class Application {
 - [@Singleton](Singleton-Annotation)
 - [@Startup](Startup-Annotation)
 
+Q.E.D.

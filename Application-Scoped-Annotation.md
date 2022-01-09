@@ -30,7 +30,7 @@ The same goes for injector configuration using XML descriptor - see [Injector Bi
 
 ```xml
 <app package="com.business">
-	<binding bind="RequestInfo" in="ApplicationScoped" />
+	<binding bind="Service" in="ApplicationScoped" />
 </app>
 ```
 

@@ -66,17 +66,6 @@ public class Service {
 
 In above sample code `DAO` class is application scoped and can be injected directly whereas `ShoppingCart` is session scoped and need to use proxy provider.
 
-## Using on Types
-// WRONG:
-Tiny Container does not use service annotations discovery and using `javax.inject.Singleton` on a type definition is silently ignored.
-
-```java
-@Singleton
-public interface IService {
-}
-```
-Above `javax.inject.Singleton` annotation is silently ignored. Anyway, one can keep it for code documentation stating clearly that this service has only one instance per application.
-
 ## Warning
 Classes annotated with `@ApplicationScoped` should be thread safe. Therefore they should not hold mutable state or use synchronization. Business implementation should be aware that application scoped instances are shared and that business methods are executed in a multi-threaded environment.
 

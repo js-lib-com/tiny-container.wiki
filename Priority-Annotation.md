@@ -9,7 +9,7 @@ When used in conjunction with [@ApplicationScoped](Application-Scoped-Annotation
 
 In order for priority to affect initialization order, application scoped class should be also marked for eager initialization using [@Startup](Startup-Annotation) annotation. Otherwise `@Priority` annotation is silently ignored.
 
-Initialization is performed in natural ascending order whereas destruction is in reverse order. If there is a mix of application scoped instances with priority value and without, container initialize first instances with priorities then process instances without priorities with no order guaranteed.
+Initialization is performed in natural ascending order whereas destruction is in reverse order. If there is a mix of application scoped instances with priority value and without, container initialize first instances with priority in ascending order then process instances without priority, with no order guaranteed; destruction is in reverse order: first instances without priority, in no particular order, then instances with priority in descending order.
 
 It can be used on an application class that store global state to ensure it is created first. 
 

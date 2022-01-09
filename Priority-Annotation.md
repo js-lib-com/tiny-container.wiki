@@ -7,7 +7,7 @@ Deprecated Javax annotation `javax.annotation.Priority` is also supported.
 ## @ApplicationScoped
 When used in conjunction with [@ApplicationScoped](Application-Scoped-Annotation), `@Priority` affects initialization and destruction order. Note that by default container does not guarantee any particular order.
 
-In order for priority to affect initialization order, application scoped class should be also marked for eager initialization using [@Startup](Startup-Annotation) annotation. Otherwise `@Priority` annotation is silently ignored.
+In order for priority to affect initialization order, application scoped class should be also marked for eager initialization using [@Startup](Startup-Annotation) annotation. Otherwise `@Priority` annotation is silently ignored when create application scoped instance.
 
 ```java
 @ApplicationScoped

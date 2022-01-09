@@ -12,6 +12,8 @@ A simple environment entry is a runtime context parameter used to customize busi
 Resource name is relative to component environment. For example, if resource name is `service.name` a JNDI lookup is performed on `java:comp/env/service.name`.
 
 ```java
+import jakarta.annotation.Resource;
+
 public Service {
 	@Resource(name = "service.name")
 	private String name;

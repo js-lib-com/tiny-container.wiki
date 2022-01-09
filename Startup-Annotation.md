@@ -19,6 +19,7 @@ Container does not guarantee any initialization order, if there are more applica
 
 - [Annotations](Annotations)
 - [@ApplicationScoped](Application-Scoped-Annotation)
+- [@Singleton](Singleton-Annotation)
 - [@Priority](Priority-Annotation)
 
 Q.E.D.

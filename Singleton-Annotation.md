@@ -2,13 +2,15 @@ Mark annotation `jakarta.inject.Singleton` is a scope annotation; it indicates t
 
 Deprecated Javax annotation `javax.inject.Singleton` is also supported.
 
-`@Singleton` scope is the widest of all scopes and can be instantiated everywhere: business methods and managed life cycle callbacks, timers or asynchronous methods.
+`@Singleton` annotation is declared on types, interface or implementation classes.
 
 ```java
 @Singleton
 public class Service {
 }
 ```
+
+`@Singleton` scope is the widest of all scopes and can be instantiated everywhere: business methods and managed life cycle callbacks, timers or asynchronous methods.
 
 ## Bindings
 When declare injection binding for a request scoped class there is no need to explicitly declare the scope. Container injector uses scoped annotations from declared type to infer the scope. For example, in below binding configuration there is no need to declare `in` attribute but it does not harm. The same goes for injection modules - see [Injector Bindings](Injector-Bindings) for details.

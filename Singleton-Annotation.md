@@ -2,7 +2,7 @@ Mark annotation `jakarta.inject.Singleton` is a scope annotation; it indicates t
 
 Deprecated Javax annotation `javax.inject.Singleton` is also supported.
 
-`@Singleton` annotation is declared on types, interface or implementation classes. Optionally can be accompanied by [Priority](Priority-Annotation).
+`@Singleton` annotation is declared on types, interface or implementation classes. Optionally can be accompanied by [@Priority](Priority-Annotation) annotation.
 
 ```java
 @Singleton

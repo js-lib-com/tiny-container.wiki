@@ -7,6 +7,9 @@ Remember that a resource is a service external to container for which there is a
 Attribute `name` identifies objects from component relative environment, `java:comp/env`. If `@Resource` annotation has no attribute infer the name from class canonical name followed by field name, separated by slash ('/') - `${canonical-class-name}/${field-name}`.
 
 ## Resource Adapter
+Resources are external services, like databases and messages queues, for which container is able to provide adapters that can be used by business logic to communicate with resource. 
+
+A resource has a relative name, into component relative environment space, `java:comp/env`. In sample code, database connector name is `jdbc/database` and JNDI lookup is performed on `java:comp/env/jdbc/database`.
 
 ```java
 import jakarta.annotation.Resource;
@@ -17,6 +20,8 @@ public class Service {
 	private DataSource dataSource;
 }
 ```
+
+Resource adapter declaration depends on runtime implementation. As an example here is Tomcat context.
 
 ```xml
 <Context reloadable="true">

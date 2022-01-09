@@ -31,7 +31,7 @@ Resource adapter should be configured with connection properties, specific to ru
 		factory="org.apache.naming.factory.BeanFactory"
 
 		driverClass="net.sourceforge.jtds.jdbc.Driver"
-		jdbcUrl="jdbc:jtds:sqlserver://database.host.name:1439/schema"
+		jdbcUrl="jdbc:jtds:sqlserver://database.host:1439/schema"
 
 		auth="Container" 
 		user="user" 
@@ -83,6 +83,9 @@ public class Service {
 }
 ```
 The same holds true also for simple environment entries injection.
+
+## Non Standard Alternative
+Tiny Container observes EJB specification and does not inject resources into static fields. Also supported Java types are limited to primitive classes. If code portability can be sacrificed there is a non standard alternative on [@ContextParam](ContextParam-Annotation).
 
 ---
 

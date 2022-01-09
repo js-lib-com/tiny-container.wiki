@@ -124,3 +124,5 @@ Tiny Container can also integrate external services using service adapters. For 
 ![](images/container-services.svg)
 
 For modules description see [container modules](Modules)
+
+Last updated 1/9/2022.

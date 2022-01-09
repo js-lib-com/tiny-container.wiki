@@ -8,12 +8,26 @@ public class RequestInfo {
 }
 ```
 
-When declare injection binding for a request scoped class there is no need to explicitly declare the scope. Container injector uses scoped annotations from declared type to infer the scope. For example, in below binding configuration there is no need to declare `in` attribute but it does not harm. The same goes for injection modules - see [Injector Bindings](Injector-Bindings) for details.
+## Bindings
+When declare injection binding, if the bound class is annotated with `@RequestScoped`, there is no need to explicitly declare the scope. Container injector uses scoped annotations from declared type to infer the scope. For example, in below binding configuration there is no need to declare `in` attribute but it does not harm.
 
+Anyway, if bound type has no scope defined - perhaps a class from a third party library, scope `in` attribute is mandatory.
 
 ```xml
 <binding bind="com.business.RequestInfo" in="jakarta.enterprise.context.RequestScoped" />
 ```
+
+The same goes for injection modules: scope `in` attribute is mandatory only if `@RequestScoped` is not declared on the class.
+
+```java
+public class Module extends AbstractModule {
+	@Override
+	protected void configure() {
+		bind(RequestInfo.class).in(RequestScoped.class);
+	}
+}
+```
+See [Injector Bindings](Injector-Bindings) for details.
 
 ## Instantiation
 Since they are bound to HTTP request context, request scoped classes should be used only from methods executed on HTTP request thread. Therefore we cannot use request scoped instances from managed life cycle callbacks, timers or asynchronous methods; otherwise container will throw `jakarta.enterprise.context.ContextNotActiveException`.

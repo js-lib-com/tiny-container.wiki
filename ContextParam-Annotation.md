@@ -43,6 +43,12 @@ Newly created converter class should be registered.
 ConverterRegistry.getInstance().registerConverter(LocalDate.class, LocalDateConverter.class);
 ```
 
+```java
+public class Service {
+	@ContextParam(name = "creation.date", converter = LocalDateConverter.class)
+	private static LocalDate creationDate;
+}
+```
 ---
 
 - [Annotations](Annotations)

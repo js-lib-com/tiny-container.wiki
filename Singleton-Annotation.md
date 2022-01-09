@@ -2,4 +2,13 @@ Mark annotation `jakarta.inject.Singleton` is a scope annotation; it indicates t
 
 Deprecated Javax annotation `javax.inject.Singleton` is also supported.
 
-This annotation is a lightweight alternative for JEE [@ApplicationScoped](Application-Scoped-Annotation), useable on console or small web projects without dependencies on container services. All said on [@ApplicationScoped](Application-Scoped-Annotation) description, including life span and life cycle management, applies also to `@Singleton` annotation.
+This annotation is a lightweight alternative for JEE [@ApplicationScoped](Application-Scoped-Annotation), useable on console or small web projects without dependencies on container services. All said on `@ApplicationScoped` description, including life span and life cycle management, applies also to `@Singleton` annotation.
+
+---
+
+- [Annotations](Annotations)
+- [@ApplicationScoped](Application-Scoped-Annotation)
+- [@SessionScoped](Session-Scoped-Annotation)
+- [@RequestScoped](Request-Scoped-Annotation)
+
+Q.E.D.

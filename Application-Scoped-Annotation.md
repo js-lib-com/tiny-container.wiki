@@ -64,7 +64,7 @@ public class Service {
 }
 ```
 
-In above sample code `DAO` class is application scoped and can be injected directly whereas 'ShoppingCart` is session scoped and need to use proxy provider.
+In above sample code `DAO` class is application scoped and can be injected directly whereas `ShoppingCart` is session scoped and need to use proxy provider.
 
 ## Using on Types
 // WRONG:

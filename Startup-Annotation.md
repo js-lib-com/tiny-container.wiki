@@ -9,7 +9,7 @@ public class Service {
 }
 ```
 
-Note that without `@Startup` annotation, application scoped classes obey the general rule and are instantiated lazily. If application scoped class has timer services need to use `@Startup` annotation to ensure timers are started at application start.
+Note that without `@Startup` annotation, application scoped classes obey the general rule and are instantiated lazily. If application scoped class has, for example timer services, need to use `@Startup` annotation to ensure they are started at application start.
 
 ---
 

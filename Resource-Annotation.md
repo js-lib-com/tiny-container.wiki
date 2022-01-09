@@ -85,7 +85,7 @@ public class Service {
 The same holds true also for simple environment entries injection.
 
 ## Non Standard Alternative
-Tiny Container observes EJB specification and does not inject resources into static fields. Also supported Java types are limited to primitive classes. If code portability can be sacrificed there is a non standard alternative on [@ContextParam](ContextParam-Annotation).
+Tiny Container observes EJB specification and does not inject simple environment entries into static fields. Also supported Java types are limited to primitive classes. If code portability can be sacrificed there is a non standard alternative on [@ContextParam](ContextParam-Annotation).
 
 ---
 

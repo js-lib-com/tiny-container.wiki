@@ -15,7 +15,7 @@ public class Service {
 ## Bindings
 When declare injection binding, if bound class has `@ApplicationScoped`, there is no need to explicitly declare the scope. Container injector uses scoped annotations from declared type to infer the scope. For example, in below binding there is no need to declare `in` attribute but it does not harm. 
 
-Anyway, if bound class has no scope annotation - perhaps a class for a third party library, `in` attribute is mandatory.
+Anyway, if bound class has no scope annotation - perhaps a class from a third party library, `in` attribute is mandatory.
  
 ```java
 public class Module extends AbstractModule {

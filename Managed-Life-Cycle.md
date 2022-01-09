@@ -1,4 +1,4 @@
-Container injector uses `jakarta.inject.Provider` to create instances. There are two kind of providers:
+Container injector uses `jakarta.inject.Provider` interface to create instances. There are two kind of providers:
 - provisioning provider that create a new instance every time is invoked,
 - scoped provider that has a cache associated with a context and create only one instance per context.
 

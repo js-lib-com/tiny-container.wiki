@@ -1,4 +1,4 @@
-Annotation `js.tiny.container.contextparam.ContextParam` is used to inject context parameters into static and instance fields. Context parameters are configured on runtime environment and loaded at container start. Parameter value is converted from string to field type; any Java type is supported as long there is [converter](#Type-Conversion) registered.
+Annotation `js.tiny.container.contextparam.ContextParam` is used to inject context parameters into static and instance fields. Context parameters are configured on runtime environment and loaded at container start. Parameter value is converted from string to field type; any Java type is supported as long there is a [converter](#Type-Conversion) registered.
 
 `@ContextParam` annotation has two attributes: mandatory `name` and optional `mandatory` with default to false.
 
@@ -27,6 +27,7 @@ Tiny Container takes care to convert context parameter string value into injecte
 This annotation is not standard and should be avoided if business code portability is desired.
 
 ## Type Conversion
+Context parameter value is always string that is converted to field type using converter provided by [j(s) Commons](https://github.com/js-lib-com/commons) library.
 
 ---
 

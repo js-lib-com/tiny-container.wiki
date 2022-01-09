@@ -10,7 +10,7 @@ public class Service {
 }
 ```
 
-`@ApplicationScoped` is the widest of all scopes and can be instantiated everywhere: business methods and managed life cycle callbacks, timers or asynchronous methods.
+`@ApplicationScoped` is the widest of all scopes and can be instantiated everywhere: business methods and managed life cycle callbacks, timers or asynchronous methods. When inject application scoped instances we never use [Proxy Provider](Proxy-Provider).
 
 ## Bindings
 When declare injection binding, if bound class has `@ApplicationScoped`, there is no need to explicitly declare the scope. Container injector uses scoped annotations from declared type to infer the scope. For example, in below binding there is no need to declare `in` attribute but it does not harm. 

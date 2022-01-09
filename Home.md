@@ -1,4 +1,4 @@
-`Tiny Container` is a lightweight JEE compliant, modular container for solutions where size and code reuse matters. It is designed for backend business services consumed by smart clients like mobile and [PWA](https://en.wikipedia.org/wiki/Progressive_web_application) applications. Tiny Container intercepts calls for business services and add cross-cutting services; one can see it as an alternative to [AOP](https://en.wikipedia.org/wiki/Aspect-oriented_programming).
+Tiny Container is a lightweight JEE compliant, modular container for solutions where size and code reuse matters. It is designed for backend business services consumed by smart clients like mobile and [PWA](https://en.wikipedia.org/wiki/Progressive_web_application) applications. Tiny Container intercepts calls for business services and add cross-cutting services; one can see it as an alternative to [AOP](https://en.wikipedia.org/wiki/Aspect-oriented_programming).
 
 ![](images/container-concept.png)
 
@@ -11,7 +11,7 @@ Tiny Container is highly modular, its architecture resembling mico-kernel patter
 ## Business Code Reuse
 Business code reuse is promoted by reducing business services dependencies; in fact one can create a functional service using only Java SE and Tiny Container services exposed by standard JEE annotations. Of course for complex applications third party dependencies are required.
 
-![](images/app-dependencies.png)
+![](images/app-dependencies.svg)
 
 This code snippet is functional and has no dependency on Tiny Container. It can be moved without changes into another applications server.
 

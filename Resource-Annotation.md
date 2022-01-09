@@ -7,12 +7,15 @@ Remember that a resource is a service external to container for which there is a
 Attribute `name` identifies objects from component relative environment, `java:comp/env`. If `@Resource` annotation has no attribute infer the name from class canonical name followed by field name, separated by slash ('/') - `${canonical-class-name}/${field-name}`.
 
 ## Simple Environment Entry
+A simple environment entry is a runtime context parameter used to customize business logic. The environment entry values may be one of the following Java types: String, Character, Integer, Boolean, Double, Byte, Short, Long, and Float.
 
-JNDI lookup name is `java:comp/env/service.name`.
+Resource name is relative to component environment. For example, if resource name is `service.name` a JNDI lookup is performed on `java:comp/env/service.name`.
 
 ```java
-@Resource(name = "service.name")
-private String name;
+public Service {
+	@Resource(name = "service.name")
+	private String name;
+}
 ```
 
 Simple environment entries declaration depends on runtime implementation. As an example here is Tomcat context.

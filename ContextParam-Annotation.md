@@ -46,7 +46,7 @@ ConverterRegistry.getInstance().registerConverter(LocalDate.class, LocalDateConv
 ```java
 public class Service {
 	@ContextParam(name = "creation.date", converter = LocalDateConverter.class)
-	private static LocalDate creationDate;
+	private LocalDate creationDate;
 }
 ```
 ---

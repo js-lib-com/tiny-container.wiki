@@ -2,41 +2,35 @@
 
 Deprecated Javax annotation `javax.enterprise.context.ApplicationScoped` is also supported.
 
-
-
-`@Singleton` annotation is declared on types, interface or implementation classes. Optionally can be accompanied by [@Startup](Startup-Annotation) and [@Priority](Priority-Annotation) annotations.
+`@ApplicationScoped` annotation is declared on types, interface or implementation classes. Optionally can be accompanied by [@Startup](Startup-Annotation) and [@Priority](Priority-Annotation) annotations.
 
 ```java
-@Singleton
+@ApplicationScoped
 public class Service {
 }
 ```
 
-`@Singleton` scope is the widest of all scopes and can be instantiated everywhere: business methods and managed life cycle callbacks, timers or asynchronous methods.
+`@ApplicationScoped` is the widest of all scopes and can be instantiated everywhere: business methods and managed life cycle callbacks, timers or asynchronous methods.
 
 ## Bindings
-When declare injection binding for a request scoped class there is no need to explicitly declare the scope. Container injector uses scoped annotations from declared type to infer the scope. For example, in below binding configuration there is no need to declare `in` attribute but it does not harm. The same goes for injection modules - see [Injector Bindings](Injector-Bindings) for details.
+When declare injection binding, if bound class has `@ApplicationScoped`, there is no need to explicitly declare the scope. Container injector uses scoped annotations from declared type to infer the scope. For example, in below binding there is no need to declare `in` attribute but it does not harm. 
 
-
-```xml
-<binding bind="com.business.RequestInfo" in="jakarta.enterprise.context.RequestScoped" />
-```
-
-Like all scope annotations, `javax.inject.Singleton` is used on [in attribute](Injector-Bindings#in) from injector binding definition.
-
+Anyway, if bound class has no scope annotation - perhaps a class for a third party library, `in` attribute is mandatory.
+ 
 ```java
 public class Module extends AbstractModule {
 	@Override
 	protected void configure() {
-		bind(Application.class).in(Singleton.class);
+		bind(Service.class).in(ApplicationScoped.class);
 	}
 }
 ```
 
-The same injector configuration using XML descriptor.
+The same goes for injector configuration using XML descriptor - see [Injector Bindings](Injector-Bindings) for details.
+
 ```xml
-<app package="com.business.service">
-	<binding bind="Application" in="javax.inject.Singleton" />
+<app package="com.business">
+	<binding bind="RequestInfo" in="ApplicationScoped" />
 </app>
 ```
 

@@ -2,14 +2,14 @@ Container injector uses `jakarta.inject.Provider` interface to create instances.
 - provisioning provider that create a new instance every time is invoked,
 - scoped provider that has a cache associated with a context and create only one instance per context.
 
-In order for a managed class to be handled by a scoped provider it should be annotated with a scoped annotation. Current container implementation uses next scopes:
+In order for a managed class to be handled by a scoped provider, class scope should be declared. Scopes are identified by related annotations and current container implementation uses next scopes:
 1. [@ApplicationScoped](Application-Scoped-Annotation),
 2. [@Singleton](Singleton-Annotation)
 3. [@SessionScoped](Session-Scoped-Annotation),
 4. [@RequestScoped](Request-Scoped-Annotation).
 
 ## Scope Definition
-In sample code, `Service` class has application scope. When register class binding, container injector uses scoped annotation from class to infer the scope.
+In order to define a class scope we need to annotated the class with scope annotation. In sample code, `Service` class has application scope. When register class binding, container injector uses scoped annotation from class to infer the scope.
 
 ```java
 @ApplicationScoped

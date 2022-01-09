@@ -35,7 +35,7 @@ public class Application {
 }
 ```
 
-All stated for `@ApplicationScoped` annotation applies to [@Singleton](Singleton-Annotation) annotation too.
+All stated in this section for `@ApplicationScoped` annotation applies to [@Singleton](Singleton-Annotation) annotation too.
 
 ---
 

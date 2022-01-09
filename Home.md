@@ -24,11 +24,13 @@ import jakarta.ejb.Asynchronous;
 import jakarta.ejb.Remote;
 import jakarta.ejb.Schedule;
 import jakarta.ejb.Startup;
+import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 
+@ApplicationScoped
+@Startup
 @Remote
 @RolesAllowed("admin")
-@Startup
 public class AppService {
 	@Resource(name = "service.name")
 	private String name;

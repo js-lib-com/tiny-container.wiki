@@ -6,7 +6,7 @@ Usually business services are consumed by remote clients. For this, business ser
 
 Being so small Tiny Container is well suited for embedded systems with limited resources like [Raspberry Pi](https://www.raspberrypi.org/), micro-services or as wrapper to isolate business code from deployment runtimes: applications servers, servlet servers, cloud services or even embed into standalone applications.
 
-Tiny Container is highly modular, its architecture resembling mico-kernel pattern. It has a core from couple classes and container service modules loaded at runtime with standard Java service loader.
+Tiny Container is highly modular, its architecture resembling micro-kernel pattern. It has a core from couple classes and container service modules loaded at runtime with standard Java service loader.
 
 ## Business Code Reuse
 Business code reuse is promoted by reducing business services dependencies; in fact one can create a functional service using only Java SE and Tiny Container services exposed by standard JEE annotations. Of course for complex applications third party dependencies are required.
@@ -58,12 +58,12 @@ Tiny Container is designed to be embedded into standalone applications that run 
 Because it is so small it can be distributed in application archive. Business logic from backend can migrate to standalone application with no changes and vice versa. `AppService` from above code sample is copied as it is into a console application.
 
 ```java
-import js.app.container.AppContainer;
+import js.embedded.container.EmbeddedContainer;
 import jakarta.inject.Inject;
 
 public class Main {
 	public static void main(String... arguments) {
-		try (AppContainer container = AppContainer.create(new Module())) {
+		try (EmbeddedContainer container = EmbeddedContainer.create(new Module())) {
 			container.getInstance(Main.class).execute();
 		}
 	}
@@ -81,23 +81,23 @@ public class Main {
 }	
 ```
 
-Unfortunately console applications have a dependency on non Java standard API: `import js.app.container.AppContainer;`, that cannot be avoided. But is the only one and, anyway, is not a dependency on Tiny Container; specific container implementation is loaded as a Java service. 
+Unfortunately console applications have a dependency on non Java standard API: `import js.embedded.container.EmbeddedContainer;`, that cannot be avoided. But is the only one and, anyway, is not a dependency on Tiny Container; specific container implementation is loaded as a Java service. 
 
-And if this dependency realy bother one can confine it only on application boostrap class, by spliting above main class in two.
+And if this dependency really bother one can confine it only on application bootstrap class, by splitting above main class in two.
 
 ```java
-import js.app.container.AppContainer;
+import js.embedded.container.EmbeddedContainer;
 
 public class Main {
 	public static void main(String... arguments) {
-		try (AppContainer container = AppContainer.create(new Module())) {
+		try (EmbeddedContainer container = EmbeddedContainer.create(new Module())) {
 			container.getInstance(MainService.class).execute();
 		}
 	}
 }	
 ```
 
-Separated main service without any non standard depedency.
+Separated main service without any non standard dependency.
 
 ```java
 import jakarta.inject.Inject;

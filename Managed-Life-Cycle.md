@@ -63,7 +63,7 @@ An instance with managed life cycle has a life span that depends on binding scop
 
 `@Singleton` and `@ApplicationScoped` have the same life span.
 
-When inject a scoped instance into a client instance we need to consider both instances life span. There are two cases: if client life span is smaller to or equal with injected scoped instance we can use direct injection, otherwise we need to use a [Proxy Provider](Proxy-Provider). The reason is obvious: need to avoid injected instance being destroyed while client instance is still active.
+When inject a scoped instance into a client instance we need to consider both instances life span. There are two cases: if client life span is smaller to or equal with injected instance we can use direct injection, otherwise we need to use a [Proxy Provider](Proxy-Provider). The reason is obvious: need to avoid injected instance being destroyed while client instance is still active.
 
 ```java
 @ApplicationScoped

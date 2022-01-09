@@ -1,4 +1,6 @@
-Mark annotation `jakarta.ejb.Startup` accompanies [@ApplicationScoped](Application-Scoped-Annotation) annotation. It marks an application scoped class for eager initialization, during the application startup sequence. Note that without `@Startup` annotation, application scoped classes obey the general rule and are instantiated lazily.
+Mark annotation `jakarta.ejb.Startup` accompanies [@ApplicationScoped](Application-Scoped-Annotation) annotation. It marks an application scoped class for eager initialization, during the application startup sequence. 
+
+Deprecated Javax annotation `javax.ejb.Startup` is also supported.
 
 ```java
 @ApplicationScoped
@@ -6,6 +8,8 @@ Mark annotation `jakarta.ejb.Startup` accompanies [@ApplicationScoped](Applicati
 public class Service {
 }
 ```
+
+Note that without `@Startup` annotation, application scoped classes obey the general rule and are instantiated lazily. If application scoped class has timer services need to use `@Startup` annotation to ensure timers are started at application start.
 
 ---
 

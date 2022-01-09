@@ -34,6 +34,38 @@ The same goes for injector configuration using XML descriptor - see [Injector Bi
 </app>
 ```
 
+## Life Cycle
+Application scoped classes support managed life cycle, both [@PostContruct](PostConstruct-Annotation) and [@PreDestroy](PreDestroy-Annotation) annotations. As will all managed instances, life cycle callbacks are used to acquire and release resources.
+
+```java
+@ApplicationScoped
+public class Service {
+	@PostConstruct
+	private void postConstruct() { }
+
+	@PreDestroy
+	private void preDestroy() { }
+}
+```
+
+Post construct method is executed only when new instance is created; when instance is reused from cache, post construct is not executed. Pre destroy is executed just before application end.
+
+## Dependency Injection
+Application scoped classes support all types of dependency injection: field, constructor and setter method. Since request scope is the widest of all scopes, we always need to use[Proxy Provider](Proxy-Provider), less if injected instance is application scoped too.
+
+```java
+@ApplicationScoped
+public class Service {
+	@Inject
+	private DAO dao;
+
+	@Inject
+	private Provider<ShoppingCart> shoppingCartProvider;
+}
+```
+
+In above sample code `DAO` class is application scoped and can be injected directly whereas 'ShoppingCart` is session scoped and need to use proxy provider.
+
 ## Using on Types
 // WRONG:
 Tiny Container does not use service annotations discovery and using `javax.inject.Singleton` on a type definition is silently ignored.
@@ -46,15 +78,8 @@ public interface IService {
 Above `javax.inject.Singleton` annotation is silently ignored. Anyway, one can keep it for code documentation stating clearly that this service has only one instance per application.
 
 ## Warning
-Classes annotated with `@Singleton` should be thread safe. Therefore they should not hold mutable state or use synchronization. Business implementation should be aware that singleton instances are shared and that business methods are executed in a multi-threaded environment.
+Classes annotated with `@ApplicationScoped` should be thread safe. Therefore they should not hold mutable state or use synchronization. Business implementation should be aware that application scoped instances are shared and that business methods are executed in a multi-threaded environment.
 
----
-
-- [@PreDestroy](PreDestroy-Annotation)
-- [Annotations](Annotations)
-- [@ThreadScoped](Thread-Scoped-Annotation)
-- [@SessionScoped](Session-Scoped-Annotation)
-- [@RequestScoped](Request-Scoped-Annotation)
 ---
 
 - [Annotations](Annotations)

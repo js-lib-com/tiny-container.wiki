@@ -4,7 +4,7 @@
 
 Usually business services are consumed by remote clients. For this, business services are exposed for remote access via built-in connectors for [HTTP-RMI](HTTP-RMI) and REST. Adding a new protocol is a matter to write a more or less simple connector.
 
-Being so small Tiny Container is well suited for embedded systems with limited resources like [Raspberry Pi](https://www.raspberrypi.org/), micro-services or as wrapper to isolate business code from deployment runtimes: applications or web servers, cloud services or even embed into standalone applications.
+Being so small Tiny Container is well suited for embedded systems with limited resources like [Raspberry Pi](https://www.raspberrypi.org/), micro-services or as wrapper to isolate business code from deployment runtimes: applications servers, servlet servers, cloud services or even embed into standalone applications.
 
 Tiny Container is highly modular, its architecture resembling mico-kernel pattern. It has a core from couple classes and container service modules loaded at runtime with standard Java service loader.
 

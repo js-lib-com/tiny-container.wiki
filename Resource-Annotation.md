@@ -82,8 +82,10 @@ public class Service {
 	}
 }
 ```
+The same holds true also for simple environment entries injection.
 
 ---
 
 - [Annotations](Annotations)
+- [@PostConstruct](PostConstruct-Annotation)
 

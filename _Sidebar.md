@@ -10,7 +10,7 @@
     - [MVC](MVC-Guide)
   - [Console Applications](Console-App-Guide)
   - [Injector Bindings](Injector-Bindings)
-  - [Life Cycle](Managed-Life-Cycle)
+  - [Managed Life Cycle](Managed-Life-Cycle)
   - [Modules](Modules)
   - [Annotations](Annotations)
   - [Reflection](Managed-Class-Reflection)

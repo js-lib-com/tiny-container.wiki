@@ -54,3 +54,27 @@ public class Service {
 }
 ```
 Usually, life cycle callbacks are used to initialize instance state and to acquire and release resources.
+
+## Life Span
+An instance with managed life cycle has a life span that depends on binding scope. Here life spans are listed from widest to narrowest:
+1. [@ApplicationScoped](Application-Scoped-Annotation) and [@Singleton](Singleton-Annotation),
+2. [@SessionScoped](Session-Scoped-Annotation),
+3. [@RequestScoped](Request-Scoped-Annotation).
+
+`@Singleton` and `@ApplicationScoped` have the same life span.
+
+When inject a scoped instance into a client instance we need to consider both instances life span. There are two cases: if client life span is smaller to or equal with injected scoped instance we can use direct injection, otherwise we need to use a [Proxy Provider](Proxy-Provider). The reason is obvious: need to avoid injected instance being destroyed while client instance is still active.
+
+```java
+@ApplicationScoped
+public class Service {
+	@Inject
+	private DAO dao;
+
+	@Inject
+	private Provider<ShoppingCart> shoppingCartProvider;
+}
+```
+In above sample code `DAO` class is application scoped and can be injected directly whereas `ShoppingCart` is session scoped and need to use proxy provider.
+
+## Eager Initialization

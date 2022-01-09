@@ -29,7 +29,7 @@ This annotation is not standard and should be avoided if business code portabili
 ## Type Conversion
 Context parameter value is always string that is converted to field type using converter provided by [j(s) Commons](https://github.com/js-lib-com/commons) library. There are a bunch of built-in converters provided including ISO 8601 date, file, URL, collections, maps, etc., but new converters can be created.
 
-Boolean, Character, Byte, Short, Integer, Long, Float, Double, Enum, Date both java.util and java.sql, Time, Timestamp, Class, File, URL, Locale, TimeZone and Charset.
+Built-in converters: Boolean, Character, Byte, Short, Integer, Long, Float, Double, Enum, Date both java.util and java.sql, Time, Timestamp, Class, File, URL, Locale, TimeZone and Charset. Boxed types apply also to related primitives.
 
 ```java
 public class LocalDateParser implements ContextParam.Parser {

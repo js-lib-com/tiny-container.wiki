@@ -48,6 +48,27 @@ Global resources are declared on `server.xml`.
 </GlobalNamingResources>
 ```
 
+## Field Injection
+When a managed class uses environment field injection, its constructor cannot complete instance state initialization. This is because field injection occurs `after` instance construction.
+
+```java
+@ApplicationScoped
+public class Service {
+	@Resource(name = "http.url")
+	private String URL;
+
+	private Client client;
+
+	public Service() {
+	}
+
+	@PostConstruct
+	private void postConstruct() {
+		client = new Client(URL);		
+	}
+}
+```
+
 ---
 
 - [Annotations](Annotations)

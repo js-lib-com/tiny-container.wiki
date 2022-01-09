@@ -30,25 +30,20 @@ This annotation is not standard and should be avoided if business code portabili
 Context parameter value is always string that is converted to field type using converter provided by [j(s) Commons](https://github.com/js-lib-com/commons) library. There are a bunch of built-in converters provided including ISO 8601 date, file, URL, collections, maps, etc., but new converters can be created.
 
 ```java
-public class LocalDateConverter implements Converter {
-	public <T> T asObject(String string, Class<T> valueType) throws ConverterException {
-		return (T) LocalDate.parse(string);
+public class LocalDateParser implements ContextParam.Parser {
+	public Object parse(String value) {
+		return (T) LocalDate.parse(value);
 	}
 }
 ```
 
-Newly created converter class should be registered.
-
-```java
-ConverterRegistry.getInstance().registerConverter(LocalDate.class, LocalDateConverter.class);
-```
-
 ```java
 public class Service {
-	@ContextParam(name = "creation.date", converter = LocalDateConverter.class)
+	@ContextParam(name = "creation.date", parser = LocalDateParser.class)
 	private LocalDate creationDate;
 }
 ```
+
 ---
 
 - [Annotations](Annotations)

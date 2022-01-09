@@ -1,6 +1,14 @@
-`javax.inject.Singleton` is a scope annotation. It is annotated on its turn with `javax.inject.Scope` annotation and is used to configure the injector to create only one instance for a particular binding.
+Mark annotation `jakarta.inject.Singleton` is a scope annotation; it indicates to container injector to create only one instance for a particular binding. Singleton instance is created on the fly, then cached and reused, and destroyed at application end.
 
-`@Singleton` scope is the widest one and can be instantiated everywhere: business methods and managed life cycle callbacks, timers or asynchronous methods.
+Deprecated Javax annotation `javax.inject.Singleton` is also supported.
+
+`@Singleton` scope is the widest of all scopes and can be instantiated everywhere: business methods and managed life cycle callbacks, timers or asynchronous methods.
+
+```java
+@Singleton
+public class Service {
+}
+```
 
 Like all scope annotations, `javax.inject.Singleton` is used on [in attribute](Injector-Bindings#in) from injector binding definition.
 

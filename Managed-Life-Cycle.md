@@ -77,8 +77,6 @@ public class Service {
 ```
 In above sample code `DAO` class is application scoped and can be injected directly whereas `ShoppingCart` is session scoped and need to use proxy provider.
 
-## Application Scope
-
 ## Not Scoped Instances
 An instance created by provisioning provider is not tracked by container's injector. Once the instance created, the injector forgets about it. The instance become tied to Java variable scope and it is garbage collected when become out of scope.
 
@@ -91,3 +89,5 @@ public class Task {
 }
 ```
 In sample code, `Task` class has no scoped annotation and its binding does not define a scope. Therefore it can have only `@PostConstruct` callback. `@PreDestroy` callback, if declared, is silently ignored.
+
+Q.E.D.

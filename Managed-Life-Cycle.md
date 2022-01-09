@@ -10,7 +10,6 @@ In order for a managed class to be handled by a scoped provider it should be ann
 
 A scoped provider creates a new instance on the fly - delegating the provisioning provider, caches and reuses the instance while associated context is active and removes it from cache when context is terminated. Once instance removed from cache is candidate for garbage collector.
 
-Is obvious that a scoped instance has a life span, lasting from its creation till associated context end. There are two callbacks a scoped class can register using annotations:
+Because container injector is responsible for both instance creation and destruction it is said that scoped instances have managed life cycle. Now is obvious that an instance with managed life cycle has a life span, controlled by container injector. To give business logic the chance to integrate custom logic there are two life cycle callbacks, defined with annotations:
 - [@PostContruct](PostConstruct-Annotation) - invoked when scoped instance is newly created, but not when reused from cache,
 - [@PreDestroy](PreDestroy-Annotation) - invoked just after instance removed from provider cache, becoming candidate for garbage collector.
-

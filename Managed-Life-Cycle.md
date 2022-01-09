@@ -1,1 +1,9 @@
+Container injector uses `jakarta.inject.Provider` to create instances. There are two kind of providers:
+- provisioning provider that create a new instance every time is invoked,
+- scoped provider that has a cache associated with a context and create only one instance per context.
+
+A scoped provider creates a new instance on the fly - delegating the provisioning provider, caches and reuses the instance while associated context is active and removes it from cache when context is terminated. Once instance remove from cache is candidate for garbage collector.
+
+Is obvious that a scoped instance has a life span, lasting from its creation till associated context end. There are two callbacks a scoped class can register using [@PostContruct](PostConstruct-Annotation) and [@PreDestroy](PreDestroy-Annotation) annotations.
+
 All scoped instances created by container injector have managed life cycle if declared by ...

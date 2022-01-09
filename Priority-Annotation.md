@@ -9,15 +9,29 @@ When used in conjunction with [@ApplicationScoped](Application-Scoped-Annotation
 
 In order for priority to affect initialization order, application scoped class should be also marked for eager initialization using [@Startup](Startup-Annotation) annotation. Otherwise `@Priority` annotation is silently ignored.
 
+```java
+@ApplicationScoped
+@Startup
+@Priority(1)
+public class Service {
+	@PostConstruct
+	private void postConstruct() { }
+
+	@PreDestroy
+	private void preDestroy() { }
+}
+```
+
 Initialization is performed in natural ascending order whereas destruction is in reverse order. If there is a mix of application scoped instances with priority value and without, container initialize first instances with priority in ascending order then process instances without priority, with no order guaranteed; destruction is in reverse order: first instances without priority, in no particular order, then instances with priority in descending order.
 
-It can be used on an application class that store global state to ensure it is created first. 
+When using with `@ApplicationScoped`, `@Priority` value is a positive not zero value, that is, first value is 1. Value 0 is reserved for a special used case: declare `Application` class that store global state, to ensure it is created first and destroyed last. 
 
 ```java
 @ApplicationScoped
 @Startup
 @Priority(0)
 public class Application {
+	// global state
 }
 ```
 

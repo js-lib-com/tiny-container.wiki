@@ -35,6 +35,7 @@ The same goes true for injector configuration using XML descriptor.
 </app>
 ```
 
+## Life Cycle Callbacks
 A scoped provider creates a new instance on the fly - delegating the provisioning provider, caches and reuses the instance while associated context is active and removes it from cache when context is terminated. Once instance removed from cache is candidate for garbage collector.
 
 Because container injector is responsible for both instance creation and destruction it is said that scoped instances have managed life cycle. Now is obvious that an instance with managed life cycle has a life span, controlled by container injector. To give business logic the chance to integrate custom logic there are two life cycle callbacks, defined with annotations:

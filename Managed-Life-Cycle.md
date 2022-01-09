@@ -8,6 +8,7 @@ In order for a managed class to be handled by a scoped provider it should be ann
 3. [@SessionScoped](Session-Scoped-Annotation),
 4. [@RequestScoped](Request-Scoped-Annotation).
 
+## Scope Definition
 In sample code, `Service` class has application scope. When register class binding, container injector uses scoped annotation from class to infer the scope.
 
 ```java

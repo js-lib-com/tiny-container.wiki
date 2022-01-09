@@ -43,8 +43,6 @@ Because container injector is responsible for both instance creation and destruc
 - [@PostContruct](PostConstruct-Annotation) - invoked when scoped instance is newly created, but not when reused from cache,
 - [@PreDestroy](PreDestroy-Annotation) - invoked just after instance removed from provider cache, becoming candidate for garbage collector.
 
-Usually, life cycle callbacks are used to initialize instance state and to acquire and release resources.
-
 ```java
 @ApplicationScoped
 public class Service {
@@ -55,3 +53,4 @@ public class Service {
 	private void preDestroy() { }
 }
 ```
+Usually, life cycle callbacks are used to initialize instance state and to acquire and release resources.

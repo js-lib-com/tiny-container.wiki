@@ -10,6 +10,14 @@ public class Service {
 }
 ```
 
+## Bindings
+When declare injection binding for a request scoped class there is no need to explicitly declare the scope. Container injector uses scoped annotations from declared type to infer the scope. For example, in below binding configuration there is no need to declare `in` attribute but it does not harm. The same goes for injection modules - see [Injector Bindings](Injector-Bindings) for details.
+
+
+```xml
+<binding bind="com.business.RequestInfo" in="jakarta.enterprise.context.RequestScoped" />
+```
+
 Like all scope annotations, `javax.inject.Singleton` is used on [in attribute](Injector-Bindings#in) from injector binding definition.
 
 ```java

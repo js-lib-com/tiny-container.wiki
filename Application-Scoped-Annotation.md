@@ -11,4 +11,4 @@ This annotation is a JEE compliant alternative for [injector singleton](Singleto
 - [@SessionScoped](Session-Scoped-Annotation)
 - [@RequestScoped](Request-Scoped-Annotation)
 
-Q.E.D
+

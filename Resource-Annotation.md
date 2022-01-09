@@ -21,7 +21,7 @@ public class Service {
 }
 ```
 
-Resource adapter should be configured with connection properties, specific to runtime implementation. As an example here is Tomcat context.
+Resource adapter should be configured with connection properties, specific to runtime implementation. As an example, here is a database connector configuration in Tomcat context.
 
 ```xml
 <Context reloadable="true">

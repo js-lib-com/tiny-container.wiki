@@ -90,4 +90,4 @@ public class Task {
 ```
 In sample code, `Task` class has no scoped annotation and its binding does not define a scope. Therefore it can have only `@PostConstruct` callback. `@PreDestroy` callback, if declared, is silently ignored.
 
-Q.E.D.
+Last updated 1/9/2022.

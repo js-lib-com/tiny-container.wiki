@@ -44,4 +44,4 @@ All stated in this section for `@ApplicationScoped` annotation applies to [@Sing
 - [@Singleton](Singleton-Annotation)
 - [@Startup](Startup-Annotation)
 
-Q.E.D.
+Last updated 1/9/2022.

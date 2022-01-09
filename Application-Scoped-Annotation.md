@@ -78,4 +78,4 @@ Classes annotated with `@ApplicationScoped` should be thread safe. Therefore the
 - [@SessionScoped](Session-Scoped-Annotation)
 - [@RequestScoped](Request-Scoped-Annotation)
 
-Q.E.D.
+Last updated 1/9/2022.

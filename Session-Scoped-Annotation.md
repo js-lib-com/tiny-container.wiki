@@ -113,4 +113,4 @@ Above asynchronous method will throw `jakarta.enterprise.context.ContextNotActiv
 - [@ApplicationScoped](Application-Scoped-Annotation)
 - [@RequestScoped](Request-Scoped-Annotation)
 
-Q.E.D.
+Last updated 1/9/2022.

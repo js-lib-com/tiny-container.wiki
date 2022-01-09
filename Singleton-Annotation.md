@@ -11,4 +11,4 @@ This annotation is a lightweight alternative for JEE [@ApplicationScoped](Applic
 - [@SessionScoped](Session-Scoped-Annotation)
 - [@RequestScoped](Request-Scoped-Annotation)
 
-Q.E.D.
+Last updated 1/9/2022.

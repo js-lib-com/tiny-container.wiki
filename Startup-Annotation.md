@@ -22,4 +22,4 @@ Container does not guarantee any initialization order, if there are more applica
 - [@Singleton](Singleton-Annotation)
 - [@Priority](Priority-Annotation)
 
-Q.E.D.
+Last updated 1/9/2022.

@@ -38,4 +38,4 @@ Almost all annotations are provided by JEE. There are couple of extension annota
 | [@Stateful](Stateful-Annotation) | Current implementation uses @Stateful annotation only to enable [managed proxy](Managed-Proxy). |
 | [@Stateless](Stateless-Annotation) | Current implementation uses @Stateless annotation only to enable [managed proxy](Managed-Proxy). |
 
-Q.E.D.
+Last updated 1/9/2022.

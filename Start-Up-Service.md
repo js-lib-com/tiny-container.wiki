@@ -22,7 +22,7 @@ public class Application {
 	// global state
 }
 ```
-## Related annotations:
+## Related Annotations:
 | Annotation | Description |
 |------------|-------------|
 | [@ApplicationScoped](Application-Scoped-Annotation) | Scope annotation to mark instances with application scope. |

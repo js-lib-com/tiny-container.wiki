@@ -10,7 +10,6 @@
     - [MVC](MVC-Guide)
   - [Standalone Applications](Standalone-Apps-Guide)
   - [Injector Bindings](Injector-Bindings)
-  - [Managed Life Cycle](Managed-Life-Cycle)
   - [Annotations](Annotations)
   - [Services](Container-Services)
   - [Reflection](Managed-Class-Reflection)

@@ -2,7 +2,6 @@ Except for few [built-in services](Built-In-Services) all Tiny Container service
 
 | Module | Description |
 |--------|-------------|
-| [SPI](SPI-Module) | SPI - Service Provider Interface module for internal interfaces implemented by all container core, built-in and extension services and external service adapters. |
 | [Core](Container-Core) | Tiny Container micro kernel with dependency injection. |
 | [Web](Web-Module) | Java Servlet and HTTP-RMI remote access to business services. |
 | [REST](REST-Module) | REST access to business services based on JAX-RS annotations. |

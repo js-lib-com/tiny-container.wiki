@@ -8,8 +8,3 @@ Java Servlet and HTTP-RMI remote access to business services.
 	<scope>provided</scope>
 </dependency>
 ```
-
----
-
-- [Container Architecture](Container-Architecture)
-- [Home](Home)

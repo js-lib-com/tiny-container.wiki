@@ -27,7 +27,7 @@ The best way to learn how to use reflection is an working example. Here is a rea
 
 On HTTP request we have information about business method to invoke: service class name, method name and invocation arguments serialized by order.
 
-First we get service and method names from HTTP request and load service Java class. With Java class we obtains managed class from container and from managed class we get by name the managed method.
+First we get the service and method names from HTTP request and load service Java class. With Java class we obtains managed class from container and from managed class we get by name the managed method.
 
 From managed method we get the formal parameter types, as defined by method signature, and use them to deserialize method invocation arguments from HTTP request. Once arguments loaded, obtain service instance from container and invoke the managed method.
 

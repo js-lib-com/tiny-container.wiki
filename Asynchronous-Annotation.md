@@ -11,18 +11,7 @@ public class Service {
 }
 ```
 
-If applied to type, all instance methods are executed asynchronously. In below service class only `process` method is executed asynchronously but static `utility` is not.
-
-```java
-@Asynchronous
-public class Service {
-	public static void utility() {}
-
-	public void process() { }
-}
-```
-
-
+If `@Asynchronous` annotation is applied to type, both class or interface supported, all instance methods are executed asynchronously. Static and final methods are still excluded. 
 
 ---
 

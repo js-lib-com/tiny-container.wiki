@@ -12,8 +12,8 @@
   - [Injector Bindings](Injector-Bindings)
   - [Managed Life Cycle](Managed-Life-Cycle)
   - [Annotations](Annotations)
+  - [Services](Container-Services)
   - [Built-in Services](Built-In-Services)
-  - [Service Modules](Service-Modules)
   - [Reflection](Managed-Class-Reflection)
 
 - [Runtimes](Runtimes)

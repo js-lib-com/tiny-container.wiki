@@ -7,7 +7,7 @@ Tiny Container is highly modular, its architecture resembling micro-kernel patte
 | [Eager Start Up](Start-Up-Service) | Create application scoped instances at container start up. |
 | [Interceptor](Interceptor-Service) | Execute custom made interceptor logic before, after or around the business methods. |
 | [Life Cycle](Life-Cycle-Service) | Managed instance scope and life cycle callbacks. |
-| [MVC](MVC-Module) | Model View Controller framework for legacy applications. |
+| [MVC](MVC-Service) | Model View Controller framework for legacy applications. |
 | [Performance Monitor](Performance-Monitor-Module) | Managed method meters that updates internal counters about execution time, invocation and exceptions count. |
 | [Resource](Resource-Module) | JNDI resource injection on managed instance, both both resource adapters (aka connectors) and simple environment entries. |
 | [REST](REST-Module) | REST access to business services based on JAX-RS annotations. |

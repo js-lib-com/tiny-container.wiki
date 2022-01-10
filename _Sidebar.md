@@ -13,7 +13,8 @@
   - [Managed Life Cycle](Managed-Life-Cycle)
   - [Annotations](Annotations)
   - [Reflection](Managed-Class-Reflection)
-  - [Modules](Modules)
+  - [Built-in Services][Built-In-Services]
+  - [Service Modules](Service-Modules)
 
 - [Runtimes](Runtimes)
     - [Apache Tomcat](Tomcat-Integration)

@@ -22,3 +22,11 @@ public class Application {
 	// global state
 }
 ```
+
+## Annotations
+
+| Annotation | Description |
+|------------|-------------|
+| [@ApplicationScoped](Application-Scoped-Annotation) | Scope annotation to mark instances with application scope. |
+| [@Priority](Priority-Annotation) | The @Priority annotation can be applied to classes or parameters to indicate in what order they should be used. |
+| [@Startup](Startup-Annotation) | Mark a singleton bean for eager initialization during the application startup sequence. |

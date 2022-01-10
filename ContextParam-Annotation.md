@@ -41,6 +41,8 @@ public class LocalDateConverter implements Converter {
 }
 ```
 
+Canonical pattern to register converters is global application class. Because `Application` class has priority 0, its [@PostConstruct](PostConstruct-Annotation) life cycle callback is executed before all other managed instances creation.
+
 ```java
 @ApplicationScoped
 @Startup

@@ -1,7 +1,7 @@
-Except for few [built-in services](Built-In-Services) all Tiny Container services are provided by service modules.
+Tiny Container is highly modular, its architecture resembling micro-kernel pattern. It has a minimal core from couple classes and container service modules loaded at runtime with standard Java service loader.
 
-| Module | Description |
-|--------|-------------|
+| Container Service | Description |
+|-------------------|-------------|
 | [Asychronous](Asynchronous-Module) | Declarative asynchronous mode for long running logic, executed in separated thread. |
 | [Context Parameter](Context-Parameter-Module) | Class and instance fields initialization from runtime context parameters. |
 | Eager Start Up | |

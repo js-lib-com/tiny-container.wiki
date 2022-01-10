@@ -13,7 +13,6 @@
   - [Managed Life Cycle](Managed-Life-Cycle)
   - [Annotations](Annotations)
   - [Services](Container-Services)
-  - [Built-in Services](Built-In-Services)
   - [Reflection](Managed-Class-Reflection)
 
 - [Runtimes](Runtimes)

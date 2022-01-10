@@ -9,6 +9,33 @@ public class Service {
 }
 ```
 
+## HTTP Request
+Is not allowed to use HTTP request related services in a method executed asynchronously. For example, is not possible to inject instances with scope [@RequestScoped](Request-Scoped-Annotation) or [@SessionScoped](Session-Scoped-Annotation).
+
+```java
+@SessionScoped
+public class ShoppingCart {
+}
+```
+
+```java
+@ApplicationScoped
+public class Service {
+	@Inject
+	private Provider<ShoppingCart> shoppingCartProvider;
+
+	@Asynchronous
+	public void buyBook(@PathParam("ISBN") String ISBN) {
+		Shoppingcart shoppingCart = shoppingCartProvider.get();
+	}
+}
+```
+Above asynchronous method will throw `jakarta.enterprise.context.ContextNotActiveException` on runtime because of attempting to access HTTP session outside HTTP request thread.
+
+```
+Caused by: js.lang.BugError: Attempt to use request context outside HTTP request thread.
+```
+
 ## Project Integration
 
 ```xml

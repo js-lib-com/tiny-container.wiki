@@ -1,4 +1,4 @@
-Except for couple [built-in services](Built-In-Services) all Tiny Container services are provided by service modules.
+Except for few [built-in services](Built-In-Services) all Tiny Container services are provided by service modules.
 
 | Module | Description |
 |--------|-------------|

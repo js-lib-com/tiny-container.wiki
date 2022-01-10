@@ -9,19 +9,21 @@ Tiny Container services are declared on business code using standard JEE annotat
 This code snippet is functional and has no dependency on Tiny Container. It can be moved without changes into another applications server.
 
 ```java
-import javax.annotation.PostConstruct;
-import javax.annotation.PreDestroy;
-import javax.annotation.Resource;
-import javax.annotation.security.RolesAllowed;
-import javax.ejb.Asynchronous;
-import javax.ejb.Remote;
-import javax.ejb.Schedule;
-import javax.ejb.Startup;
-import javax.inject.Inject;
+import jakarta.annotation.PostConstruct;
+import jakarta.annotation.PreDestroy;
+import jakarta.annotation.Resource;
+import jakarta.annotation.security.RolesAllowed;
+import jakarta.ejb.Asynchronous;
+import jakarta.ejb.Remote;
+import jakarta.ejb.Schedule;
+import jakarta.ejb.Startup;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
 
+@ApplicationScoped
+@Startup
 @Remote
 @RolesAllowed("admin")
-@Startup
 public class AppService {
 	@Resource(name = "service.name")
 	private String name;
@@ -30,10 +32,10 @@ public class AppService {
 	private AppWorker worker;
 	
 	@PostConstruct
-	public void postConstruct() { }
+	private void postConstruct() { }
 
 	@PreDestroy
-	public void preDestroy() { }
+	private void preDestroy() { }
 
 	@Asynchronous
 	public void process() { }

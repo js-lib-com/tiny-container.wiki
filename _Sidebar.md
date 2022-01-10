@@ -8,7 +8,7 @@
     - [HTTP-RMI](HTTP-RMI-Guide)
     - [REST](REST-Guide)
     - [MVC](MVC-Guide)
-  - [Console Applications](Console-App-Guide)
+  - [Standalone Applications](Standalone-Apps-Guide)
   - [Injector Bindings](Injector-Bindings)
   - [Managed Life Cycle](Managed-Life-Cycle)
   - [Modules](Modules)

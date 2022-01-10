@@ -27,9 +27,31 @@ Tiny Container takes care to convert context parameter string value into injecte
 This annotation is not standard and should be avoided if business code portability is desired.
 
 ## Type Conversion
-Context parameter value is always string and is converted to target field type using converter provided by [j(s) Commons](https://github.com/js-lib-com/commons) library.
+Context parameter value is always string and is converted to target field type using converter provided by [j(s) Commons](https://github.com/js-lib-com/commons) library. Here are built-in converters: Boolean, Character, Byte, Short, Integer, Long, Float, Double, Enum, Date both java.util and java.sql, Time, Timestamp, Class, File, URL, Locale, TimeZone and Charset. Boxed types apply also to related primitives.
 
-Here are built-in converters: Boolean, Character, Byte, Short, Integer, Long, Float, Double, Enum, Date both java.util and java.sql, Time, Timestamp, Class, File, URL, Locale, TimeZone and Charset. Boxed types apply also to related primitives.
+If new type is needed, custom converters can be created and registered.
+
+```java
+public class LocalDateConverter implements Converter {
+	public <T> T asObject(String string, Class<T> valueType) throws ConverterException {
+		return (T) LocalDate.parse(string);
+	}
+}
+```
+
+```java
+@ApplicationScoped
+@Startup
+@Priority(0)
+public class Application {
+	@Inject
+	private ConverterRegistry converterRegistry;
+
+	@PostConstruct
+	private void postConstruct() {
+		converterRegistry.registerConverter(LocalDate.class, LocalDateConverter.class);
+	}
+```
 
 ```java
 public class LocalDateParser implements ContextParam.Parser {

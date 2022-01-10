@@ -14,7 +14,6 @@
   - [Modules](Modules)
   - [Annotations](Annotations)
   - [Reflection](Managed-Class-Reflection)
-  - [Managed Proxy](Managed-Proxy)
 
 - [Runtimes](Runtimes)
     - [Apache Tomcat](Tomcat-Integration)

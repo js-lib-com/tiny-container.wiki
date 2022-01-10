@@ -1,4 +1,4 @@
-## Current Implementation Modules
+Except for couple [built-in services](Built-In-Services) all Tiny Container services are provided by service modules.
 
 | Module | Description |
 |--------|-------------|

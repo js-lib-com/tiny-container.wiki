@@ -1,6 +1,6 @@
 Create application scoped instances at container start up.
 
-By default, all managed instances are created lazily, on the fly.
+By default, all managed instances are created lazily, on the fly. If application scoped class has eager services, e.g. timers, need to use `@Startup` annotation to ensure they are started at application start up.
 
 ```java
 @ApplicationScoped
@@ -10,6 +10,8 @@ public class Application {
 	private void timer() {}
 }
 ```
+
+Container does not guarantee any initialization order, if there are more application scoped classes marked with `@Startup`. Use [@Priority](Priority-Annotation) to ensure a particular order.
 
 ## Application
 Application global state

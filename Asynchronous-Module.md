@@ -1,4 +1,4 @@
-Declarative asynchronous execution mode for long running logic, executed in separated thread. Method is annotated with [Asynchronous Annotation](Asynchronous-Annotation).
+Declarative asynchronous execution mode for long running logic, executed in separated thread. Method is marked with [@Asynchronous](Asynchronous-Annotation) annotation.
 
 ```java
 import jakarta.ejb.Asynchronous;

@@ -42,8 +42,3 @@ Above asynchronous method will throw `jakarta.enterprise.context.ContextNotActiv
 	<scope>provided</scope>
 </dependency>
 ```
-
----
-
-- [Container Architecture](Container-Architecture)
-- [Home](Home)

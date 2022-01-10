@@ -1,5 +1,14 @@
 Declarative asynchronous execution mode for long running logic, executed in separated thread.
 
+```java
+import jakarta.ejb.Asynchronous;
+
+public class Service {
+	@Asynchronous
+	public void process() { }
+}
+```
+
 ```xml
 <dependency>
 	<groupId>com.js-lib</groupId>

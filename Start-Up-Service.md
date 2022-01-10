@@ -22,7 +22,7 @@ public class Application {
 	// global state
 }
 ```
-Annotations useable with Start Up Service:
+Related annotations:
 | Annotation | Description |
 |------------|-------------|
 | [@ApplicationScoped](Application-Scoped-Annotation) | Scope annotation to mark instances with application scope. |

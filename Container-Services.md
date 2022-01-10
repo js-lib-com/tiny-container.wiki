@@ -4,7 +4,9 @@ Except for few [built-in services](Built-In-Services) all Tiny Container service
 |--------|-------------|
 | [Asychronous](Asynchronous-Module) | Declarative asynchronous mode for long running logic, executed in separated thread. |
 | [Context Parameter](Context-Parameter-Module) | Class and instance fields initialization from runtime context parameters. |
+| Eager Start Up | |
 | [Interceptor](Interceptor-Module) | Execute custom made interceptor logic before, after or around the business methods. |
+| Managed Life Cycle | |
 | [MVC](MVC-Module) | Model View Controller framework for legacy applications. |
 | [Performance Monitor](Performance-Monitor-Module) | Managed method meters that updates internal counters about execution time, invocation and exceptions count. |
 | [Resource](Resource-Module) | JNDI resource injection on managed instance, both both resource adapters (aka connectors) and simple environment entries. |

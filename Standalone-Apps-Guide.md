@@ -1,4 +1,4 @@
-Console application.
+Standalone application with embedded container.
 
 ```java
 import js.embedded.container.EmbeddedContainer;

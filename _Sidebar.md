@@ -11,9 +11,9 @@
   - [Standalone Applications](Standalone-Apps-Guide)
   - [Injector Bindings](Injector-Bindings)
   - [Managed Life Cycle](Managed-Life-Cycle)
-  - [Modules](Modules)
   - [Annotations](Annotations)
   - [Reflection](Managed-Class-Reflection)
+  - [Modules](Modules)
 
 - [Runtimes](Runtimes)
     - [Apache Tomcat](Tomcat-Integration)

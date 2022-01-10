@@ -32,10 +32,6 @@ public class Service {
 ```
 Above asynchronous method will throw `jakarta.enterprise.context.ContextNotActiveException` on runtime because of attempting to access HTTP session outside HTTP request thread.
 
-```
-Caused by: js.lang.BugError: Attempt to use request context outside HTTP request thread.
-```
-
 ## Project Integration
 
 ```xml

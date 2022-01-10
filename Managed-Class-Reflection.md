@@ -65,3 +65,6 @@ public class HttpRmiServlet {
 ```
 
 Now, is probably clear that this kind of processing is not possible without reflection.
+
+Last updated 1/10/2022.
+ 

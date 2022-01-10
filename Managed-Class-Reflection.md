@@ -25,7 +25,7 @@ Managed classes does not allow for method overloaded because Tiny Container shou
 ## Working Example
 The best way to learn how to use reflection is an working example. Here is a real world, but simplified example of how reflection is used, in this particular case on HTTP-RMI servlet. 
 
-On HTTP request we have information about business method to invoke: service class name, method name and invocation arguments, serialized by order.
+On HTTP request we have information about business method to invoke: service class name, method name and invocation arguments serialized by order.
 
 First we get service and method names from HTTP request and load service Java class. With Java class we obtains managed class from container and from managed class we get by name the managed method.
 

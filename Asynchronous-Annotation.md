@@ -11,7 +11,7 @@ public class Service {
 }
 ```
 
-If `@Asynchronous` annotation is applied to type, both class or interface supported, all instance methods are executed asynchronously. Static and final methods are still excluded. 
+If `@Asynchronous` annotation is applied to type, both class or interface supported, all instance methods are executed asynchronously. Static methods are still excluded. 
 
 ---
 

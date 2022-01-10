@@ -1,5 +1,3 @@
-# Container Services
-
 In container services context, a join point is a location in the program where the control flow can arrive via multiple paths, more precisely, the container services and the application logic. When program flow control reach a join point, container should executes a specific service. Client access to application is mediated by the container that applies the service logic before, after or around application logic.
 
 ![](images/join-point.png)

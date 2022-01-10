@@ -1,5 +1,7 @@
 Declarative asynchronous execution mode for long running logic, executed in separated thread. Method is marked with [@Asynchronous](Asynchronous-Annotation) annotation.
 
+An asynchronous method is executed in a separated thread and returns to caller immediately, after thread start. 
+
 ```java
 import jakarta.ejb.Asynchronous;
 

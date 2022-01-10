@@ -10,8 +10,8 @@
     - [MVC](MVC-Guide)
   - [Standalone Applications](Standalone-Apps-Guide)
   - [Injector Bindings](Injector-Bindings)
-  - [Annotations](Annotations)
   - [Services](Container-Services)
+  - [Annotations](Annotations)
   - [Reflection](Managed-Class-Reflection)
 
 - [Runtimes](Runtimes)

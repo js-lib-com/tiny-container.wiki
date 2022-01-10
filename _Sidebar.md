@@ -25,6 +25,7 @@
     - [Tiny Server](Tiny-Server)
 
 - [Extensions](Extensions)
+  - [SPI](SPI-Module)
 
 - [Implementation Details](Implementation-Details)
   - [Container Architecture](Container-Architecture)

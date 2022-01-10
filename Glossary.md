@@ -4,6 +4,9 @@ An injector binding is a relation between an [interface class](#Interface-Class)
 ### Business Code
 Application code that deals with business services. It is named `business code` to emphasize that application should focus only on concrete business, but not on support logic, which should be provided by containers.
 
+### Cat Principle
+Given a certain job provides a single, obvious way to accomplish it. The name is inspired Aesop fable [The Cat and the Fox](http://fables.kids-cademy.com/play.htm?fable=the-cat-and-the-fox). It can be also found on [The Zen of Python](https://www.python.org/dev/peps/pep-0020/) phrased as: `There should be one-- and preferably only one --obvious way to do it`.
+
 ### Container
 A package supplying services for managed classes.
 
@@ -40,3 +43,6 @@ Into [injector](#Injector) context a scope is an instance life span. A scoped in
 
 ### Scoped Provider
 A [provider](#Provider) with [scope](#Scope).
+
+### Smart Clients
+Devices used to run the client part from client-server architecture. Client devices are not dumb anymore, for a decade or more now. There is no need to load presentation from server; load content and create presentation customized for device, on client.

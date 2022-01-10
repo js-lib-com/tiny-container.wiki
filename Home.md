@@ -39,10 +39,10 @@ public class AppService {
 	private AppWorker worker;
 	
 	@PostConstruct
-	public void postConstruct() { }
+	private void postConstruct() { }
 
 	@PreDestroy
-	public void preDestroy() { }
+	private void preDestroy() { }
 
 	@Asynchronous
 	public void process() { }

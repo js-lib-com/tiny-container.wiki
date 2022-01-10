@@ -30,7 +30,7 @@ This annotation is not standard and should be avoided if business code portabili
 Context parameter value is always string and is converted to target field type using converter provided by [j(s) Commons](https://github.com/js-lib-com/commons) library. Here are built-in converters: Boolean, Character, Byte, Short, Integer, Long, Float, Double, Enum, Date both java.util and java.sql, Time, Timestamp, Class, File, URL, Locale, TimeZone and Charset. Boxed types apply also to related primitives.
 
 If new type is needed, custom converters can be created and registered. But we need to consider two aspects:
-- Registered custom converter is global per application,
+- Registered custom converter is global per application with impact on all component using deserialization, e.g. JSON,
 - Type to convert should be a value type, that is, a class that wrap a single value susceptible to be represented as a single string - a sort of data atom.
 
 ```java

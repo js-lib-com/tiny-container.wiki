@@ -2,8 +2,8 @@ Except for few [built-in services](Built-In-Services) all Tiny Container service
 
 | Module | Description |
 |--------|-------------|
-| [Asychronous](Asynchronous-Module) | Declarative asynchronous execution mode for long running logic, executed in separated thread. |
-| [Context Parameter](Context-Parameter-Module) | Managed class and instance fields initialization from runtime environment. |
+| [Asychronous](Asynchronous-Module) | Declarative asynchronous mode for long running logic, executed in separated thread. |
+| [Context Parameter](Context-Parameter-Module) | Class and instance fields initialization from runtime context parameters. |
 | [Interceptor](Interceptor-Module) | Execute custom made interceptor logic before, after or around the business methods. |
 | [MVC](MVC-Module) | Model View Controller framework for legacy applications. |
 | [Performance Monitor](Performance-Monitor-Module) | Managed method meters that updates internal counters about execution time, invocation and exceptions count. |

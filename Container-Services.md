@@ -16,4 +16,4 @@ Except for few [built-in services](Built-In-Services) all Tiny Container service
 | [Transaction](Transaction-Module) | Declarative transactions, both mutable and immutable. |
 | [Web](Web-Module) | Java Servlet and HTTP-RMI remote access to business services. |
 
-Last updated 1/10/2022.
+

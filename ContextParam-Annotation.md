@@ -57,6 +57,7 @@ public class Application {
 	}
 ```
 
+## Type Parser
 There is also the option to create custom context parameter parser, used specifically for parameter injection with no global impact.
 
 ```java
@@ -79,3 +80,5 @@ public class Service {
 ---
 
 - [Annotations](Annotations)
+
+Last updated 1/10/2022.

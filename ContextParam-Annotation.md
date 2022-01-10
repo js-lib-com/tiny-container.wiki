@@ -63,12 +63,12 @@ There is also the option to create custom context parameter parser, used specifi
 ```java
 public class LocalDateParser implements ContextParam.Parser {
 	public Object parse(String value) {
-		return (T) LocalDate.parse(value);
+		return LocalDate.parse(value);
 	}
 }
 ```
 
-Once parser defined we can configure it using `parser` attribute.
+Once parser defined we can configure it using `parser` attribute when declare context parameter injection.
 
 ```java
 public class Service {

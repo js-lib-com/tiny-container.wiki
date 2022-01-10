@@ -1,1 +1,1 @@
-Start an application scoped instance at container start.
+Create application scoped instances at container start up.

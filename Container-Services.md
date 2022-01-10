@@ -2,7 +2,7 @@ Tiny Container is highly modular, its architecture resembling micro-kernel patte
 
 | Container Service | Description |
 |-------------------|-------------|
-| [Asychronous](Asynchronous-Module) | Declarative asynchronous mode for long running logic, executed in separated thread. |
+| [Asychronous](Asynchronous-Service) | Declarative asynchronous mode for long running logic, executed in separated thread. |
 | [Context Parameter](Context-Parameter-Module) | Class and instance fields initialization from runtime context parameters. |
 | [Eager Start Up](Start-Up-Service) | Create application scoped instances at container start up. |
 | [Interceptor](Interceptor-Module) | Execute custom made interceptor logic before, after or around the business methods. |

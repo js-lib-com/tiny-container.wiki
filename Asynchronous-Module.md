@@ -9,6 +9,8 @@ public class Service {
 }
 ```
 
+Asynchronous methods can have any access modifier and can be final but cannot be static nor cand have parameters, and should be void. Also should not throw checked exceptions since there is no way to notify business logic without blocking caller thread. Anyway, if runtime exception is thrown Tiny Container dumps the stack trace to logger.
+
 ## HTTP Request
 Is not allowed to use HTTP request related services in a method executed asynchronously. For example, is not possible to inject instances with scope [@RequestScoped](Request-Scoped-Annotation) or [@SessionScoped](Session-Scoped-Annotation).
 

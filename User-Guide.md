@@ -67,3 +67,5 @@ This manual is about using Tiny Container.
   - [@Stateless](Stateless-Annotation)
 
 - [Reflection](Managed-Class-Reflection)
+  - [Method Name](Managed-Class-Reflection#Method-Name)
+  - [Working Example](Managed-Class-Reflection#Working-Example)

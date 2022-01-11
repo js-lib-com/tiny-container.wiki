@@ -9,7 +9,7 @@ Almost all annotations are provided by JEE. There are couple of extension annota
 | Annotation | Description |
 |------------|-------------|
 | [@ApplicationScoped](Application-Scoped-Annotation) | Application scoped instances are bound to application life cycle; they are created on the fly then cached and reused as long the application is active. |
-| [@Asynchronous](Asynchronous-Annotation) | Used to mark a session bean method as an asynchronous method or to designate all business methods of a session bean class as asynchronous. |
+| [@Asynchronous](Asynchronous-Annotation) | Marker annotation to declare a business method as asynchronous. An asynchronous method is executed in a separated thread and returns to caller immediately, after thread start. |
 | [@Consumes](Consumes-Annotation) | Defines the media types that the methods of a resource class an accept. If not specified, a container will assume that any media type is acceptable. |
 | [@ContextParam](ContextParam-Annotation) | Mark fields to be initialized from runtime context parameter. Both static and instance fields can be initialized from context. |
 | [@DELETE](DELETE-Annotation) | Indicates that the annotated method responds to HTTP DELETE requests. |

@@ -5,6 +5,8 @@ Deprecated Javax annotation `javax.enterprise.context.ApplicationScoped` is also
 `@ApplicationScoped` annotation is declared on types, interface or implementation classes. Optionally can be accompanied by [@Startup](Startup-Annotation) and [@Priority](Priority-Annotation) annotations.
 
 ```java
+import jakarta.enterprise.context.ApplicationScoped;
+
 @ApplicationScoped
 public class Service {
 }

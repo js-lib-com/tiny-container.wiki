@@ -1,10 +1,10 @@
 - [Home](Home)
 
 - [User's Guide](User-Guide)
-  - [Overview](Apps-Basics)
+  - [Overview](Container-Overview)
     - [Dependency Injection](Apps-Basics#Dependency-Injection)
     - [Managed Instances](Apps-Basics#Managed-Instances)
-  - [Distributed MVC](Distributed-MVC)
+    - [Distributed MVC](Distributed-MVC)
   - [Web Services](Web-Services)
     - [HTTP-RMI](HTTP-RMI-Guide)
     - [REST](REST-Guide)

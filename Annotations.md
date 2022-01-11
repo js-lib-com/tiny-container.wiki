@@ -28,11 +28,11 @@ Almost all annotations are provided by JEE. There are couple of extension annota
 | [@Produces](Produces-Annotation) |  Defines the media type(s) that the methods of a resource class can produce. If not specified then a container will assume that any type can be produced. |
 | [@PUT](PUT-Annotation) | Indicates that the annotated method responds to HTTP PUT requests. |
 | [@Remote](Remote-Annotation) | Declares the remote business interface(s) for a session bean. |
-| [@RequestScoped](Request-Scoped-Annotation) | Scope annotation to mark instances with HTTP request scope. |
+| [@RequestScoped](Request-Scoped-Annotation) | Scope annotation to mark instances with HTTP request scope. Once created, request instances are kept on Servlet HTTP request and reused till HTTP request processing end. |
 | [@Resource](Resource-Annotation) | The Resource annotation marks a resource that is needed by the application.  |
 | [@RolesAllowed](RolesAllowed-Annotation) | Specifies the list of roles permitted to access method(s) in an application. |
 | [@Schedule](Schedule-Annotation) | Schedule a timer for automatic creation with a timeout schedule based on a cron-like time expression. |
-| [@SessionScoped](Session-Scoped-Annotation) | Scope annotation to mark instances with HTTP session scope. |
+| [@SessionScoped](Session-Scoped-Annotation) | Scope annotation to mark instances with HTTP session scope. Session instances are kept on Servlet HTTP session and reused as long as HTTP session is active. |
 | [@Singleton](Singleton-Annotation) | Mark annotation indicating to container injector to create only one instance for a particular binding. |
 | [@Startup](Startup-Annotation) | Mark a singleton bean for eager initialization during the application startup sequence. |
 | [@Stateful](Stateful-Annotation) | Current implementation uses @Stateful annotation only to enable [managed proxy](Managed-Proxy). |

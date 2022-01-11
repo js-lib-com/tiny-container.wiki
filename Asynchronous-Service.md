@@ -58,3 +58,7 @@ Asynchronous service is provided by `tiny-async` module and need to be included 
 	<scope>runtime</scope>
 </dependency>
 ```
+## Related Annotations:
+| Annotation | Description |
+|------------|-------------|
+| [@ApplicationScoped](Application-Scoped-Annotation) | Scope annotation to mark instances with application scope. |

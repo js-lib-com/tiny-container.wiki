@@ -89,8 +89,9 @@ public class Task {
 }
 ```
 In sample code, `Task` class has no scoped annotation and its binding does not define a scope. Therefore it can have only `@PostConstruct` callback. `@PreDestroy` callback, if declared, is silently ignored.
+
 ## Project Integration
-Startup service is built-in and runtime dependencies are resolved by container core. Compile dependencies are resolved by [j(s) JEE API](https://github.com/js-lib-com/api/wiki/JEE-API) library that is also included by container core.
+`Life Cycle` service is built-in and runtime dependencies are resolved by container core. Compile dependencies are resolved by [j(s) JEE API](https://github.com/js-lib-com/api/wiki/JEE-API) library that is also included by container core.
 
 ## Related Annotations:
 | Annotation | Description |

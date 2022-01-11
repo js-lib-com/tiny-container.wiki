@@ -2,9 +2,9 @@
 
 - [User's Guide](User-Guide)
   - [Overview](Container-Overview)
-    - [Dependency Injection](Apps-Basics#Dependency-Injection)
-    - [Managed Instances](Apps-Basics#Managed-Instances)
-    - [Distributed MVC](Distributed-MVC)
+    - [Dependency Injection](Container-Overview#Dependency-Injection)
+    - [Managed Instances](Container-Overview#Managed-Instances)
+    - [Distributed MVC](Container-Overview#Distributed-MVC)
   - [Web Services](Web-Services)
     - [HTTP-RMI](HTTP-RMI-Guide)
     - [REST](REST-Guide)

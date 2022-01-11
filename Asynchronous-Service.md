@@ -61,4 +61,4 @@ Asynchronous service is provided by `tiny-async` module and need to be included 
 ## Related Annotations:
 | Annotation | Description |
 |------------|-------------|
-| [@ApplicationScoped](Application-Scoped-Annotation) | Scope annotation to mark instances with application scope. |
+| [@ApplicationScoped](Application-Scoped-Annotation) | Application scoped instances are bound to application life cycle; they are created on the fly then cached and reused as long the application is active. |

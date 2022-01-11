@@ -123,6 +123,7 @@ Tiny Container can also integrate external services using service adapters. For 
 
 ![](images/container-services.svg)
 
-For modules description see [container modules](Modules)
+For modules description see [container services](Container-Services)
 
-Last updated 1/9/2022.
+## Distributed MVC
+Client devices are not dumb anymore, for a decade or more now. There is no need to load presentation from server; load content and create presentation customized for device, on client.

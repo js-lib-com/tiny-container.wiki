@@ -14,6 +14,11 @@ This manual is about using Tiny Container.
 - [Injector Bindings](Injector-Bindings)
   - [in](Injector-Bindings#in)
   - [instance](Injector-Bindings#instance)
+  - [on](Injector-Bindings#on)
+  - [provider](Injector-Bindings#provider)
+  - [service](Injector-Bindings#service)
+  - [to](Injector-Bindings#to)
+  - [with](Injector-Bindings#with)
 
 - [Container Services](Container-Services)
   - [Asynchronous](Asynchronous-Service)

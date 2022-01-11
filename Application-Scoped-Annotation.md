@@ -1,4 +1,4 @@
-`jakarta.enterprise.context.ApplicationScoped` is a scope annotation used to mark managed classes. Application instances marked with `@ApplicationScoped` annotation are bound to application life cycle; instance are created on the fly then cached and reused as long the application is active.
+`jakarta.enterprise.context.ApplicationScoped` is a scope annotation used to mark managed classes. Instances marked with `@ApplicationScoped` annotation are bound to application life cycle; instance are created on the fly then cached and reused as long the application is active.
 
 Deprecated Javax annotation `javax.enterprise.context.ApplicationScoped` is also supported.
 

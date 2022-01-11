@@ -1,5 +1,3 @@
-This manual is about using Tiny Container.
-
 - [Overview](Container-Overview)
   - [Dependency Injection](Container-Overview#Dependency-Injection)
   - [Managed Instances](Container-Overview#Managed-Instances)

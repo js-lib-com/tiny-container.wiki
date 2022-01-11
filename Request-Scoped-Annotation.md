@@ -3,6 +3,8 @@ Mark annotation `jakarta.enterprise.context.RequestScoped` is used to create ins
 Deprecated Javax annotation `javax.enterprise.context.RequestScoped` is also supported.
 
 ```java
+import jakarta.enterprise.context.RequestScoped;
+
 @RequestScoped
 public class RequestInfo {
 }

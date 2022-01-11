@@ -15,5 +15,5 @@ If `@Asynchronous` annotation is applied to type, both class or interface suppor
 
 ---
 
-- [Asynchronous Module](Asynchronous-Module)
+- [Asynchronous Service](Asynchronous-Service)
 - [Annotations](Annotations)

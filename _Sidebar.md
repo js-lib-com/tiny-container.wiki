@@ -10,7 +10,7 @@
     - [REST](REST-Guide)
   - [Embedded Container](Embedded-Container)
   - [Injector Bindings](Injector-Bindings)
-  - [Services](Container-Services)
+  - [Container Services](Container-Services)
   - [Annotations](Annotations)
   - [Reflection](Managed-Class-Reflection)
 

@@ -3,6 +3,8 @@ Mark annotation `jakarta.enterprise.context.SessionScoped` is used to create ins
 Deprecated Javax annotation `javax.enterprise.context.SessionScoped` is also supported.
 
 ```java
+import jakarta.enterprise.context.SessionScoped;
+
 @SessionScoped
 public class ShoppingCart {
 }

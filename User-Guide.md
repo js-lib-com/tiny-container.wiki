@@ -12,6 +12,8 @@ This manual is about using Tiny Container.
 - [Embedded Container](Embedded-Container)
 
 - [Injector Bindings](Injector-Bindings)
+  - [in](Injector-Bindings#in)
+  - [instance](Injector-Bindings#instance)
 
 - [Container Services](Container-Services)
   - [Asynchronous](Asynchronous-Service)

@@ -8,7 +8,7 @@ Almost all annotations are provided by JEE. There are couple of extension annota
 
 | Annotation | Description |
 |------------|-------------|
-| [@ApplicationScoped](Application-Scoped-Annotation) | Scope annotation to mark instances with application scope. |
+| [@ApplicationScoped](Application-Scoped-Annotation) | Mark annotation applied to managed classes. Application scoped instances are bound to application life cycle. |
 | [@Asynchronous](Asynchronous-Annotation) | Used to mark a session bean method as an asynchronous method or to designate all business methods of a session bean class as asynchronous. |
 | [@Consumes](Consumes-Annotation) | Defines the media types that the methods of a resource class an accept. If not specified, a container will assume that any media type is acceptable. |
 | [@ContextParam](ContextParam-Annotation) | Mark fields to be initialized from runtime context parameter. Both static and instance fields can be initialized from context. |

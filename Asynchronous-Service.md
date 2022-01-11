@@ -48,7 +48,7 @@ public class Service {
 Above asynchronous method will throw `jakarta.enterprise.context.ContextNotActiveException` on runtime because of attempting to access HTTP session outside HTTP request thread.
 
 ## Project Integration
-Asynchronous service is provided by `tiny-async` module and need to be included into project runtime dependencies. Compile dependencies is resolved by [j(s) JEE API](https://github.com/js-lib-com/api/tree/master/jee-api) library that is included by container core.
+Asynchronous service is provided by `tiny-async` module and need to be included into project runtime dependencies. Compile dependencies are resolved by [j(s) JEE API](https://github.com/js-lib-com/api/tree/master/jee-api) library that is included by container core.
 
 ```xml
 <dependency>

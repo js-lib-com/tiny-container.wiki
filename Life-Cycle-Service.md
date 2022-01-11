@@ -89,5 +89,13 @@ public class Task {
 }
 ```
 In sample code, `Task` class has no scoped annotation and its binding does not define a scope. Therefore it can have only `@PostConstruct` callback. `@PreDestroy` callback, if declared, is silently ignored.
+## Project Integration
+Startup service is built-in and runtime dependencies are resolved by container core. Compile dependencies are resolved by [j(s) JEE API](https://github.com/js-lib-com/api/wiki/JEE-API) library that is also included by container core.
+
+## Related Annotations:
+| Annotation | Description |
+|------------|-------------|
+| [@PostConstruct](PostConstruct-Annotation) | The @PostConstruct annotation is used on a method that needs to be executed after dependency injection is done to perform any initialization. |
+| [@PreDestroy](PreDestroy-Annotation) | The @PreDestroy annotation is used on methods as a callback notification to signal that the instance is in the process of being removed by the container. |
 
 Last updated 1/9/2022.

@@ -13,7 +13,7 @@ This manual is about using Tiny Container.
 
 - [Injector Bindings](Injector-Bindings)
 
-- [Services](Container-Services)
+- [Container Services](Container-Services)
   - [Asynchronous](Asynchronous-Service)
   - [Context Parameter](Context-Parameter-Service)
   - [Eager Startup](Startup-Service)

@@ -31,7 +31,7 @@ Startup service is built-in and runtime dependencies are resolved by container c
 ## Related Annotations:
 | Annotation | Description |
 |------------|-------------|
-| [@ApplicationScoped](Application-Scoped-Annotation) | Scope annotation to mark instances with application scope. |
+| [@ApplicationScoped](Application-Scoped-Annotation) | Application scoped instances are bound to application life cycle; they are created on the fly then cached and reused as long the application is active. |
 | [@Priority](Priority-Annotation) | The @Priority annotation can be applied to classes or parameters to indicate in what order they should be used. |
 | [@Schedule](Schedule-Annotation) | Schedule a timer for automatic creation with a timeout schedule based on a cron-like time expression. |
 | [@Startup](Startup-Annotation) | Mark a singleton bean for eager initialization during the application startup sequence. |

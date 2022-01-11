@@ -1,6 +1,6 @@
-Create application scoped instances at container start up.
+By default, managed instances are created by container injector lazily, on the fly. Anyway, [@ApplicationScoped](Application-Scoped-Annotation) instances may have services that need to start from application very beginning, for example timer services. For these cases there is [@Startup](Startup-Annotation) mark annotation.
 
-By default, all managed instances are created lazily, on the fly. If application scoped class has eager services, e.g. timers, need to use `@Startup` annotation to ensure they are started at application start up.
+`@Startup` annotation should be used only on `@ApplicationScoped` instances and is a mark for eager creation.
 
 ```java
 @ApplicationScoped

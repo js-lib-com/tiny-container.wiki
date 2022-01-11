@@ -12,6 +12,8 @@ For a managed class to be handled by a scoped provider, class binding scope shou
 In order to define a class scope we need to annotated the class with scope annotation. In sample code, `Service` class has application scope. When register class binding, container injector uses scoped annotation from class to infer the scope.
 
 ```java
+import jakarta.enterprise.context.ApplicationScoped;
+
 @ApplicationScoped
 public class Service {
 }
@@ -44,6 +46,10 @@ Because container injector is responsible for both instance creation and destruc
 - [@PreDestroy](PreDestroy-Annotation) - invoked just after instance removed from provider cache, becoming candidate for garbage collector.
 
 ```java
+import jakarta.annotation.PostConstruct;
+import jakarta.annotation.PreDestroy;
+import jakarta.enterprise.context.ApplicationScoped;
+
 @ApplicationScoped
 public class Service {
 	@PostConstruct

@@ -4,7 +4,7 @@ Tiny Container is highly modular, its architecture resembling micro-kernel patte
 |-------------------|-------------|
 | [Asychronous](Asynchronous-Service) | Declarative asynchronous mode for long running logic, executed in separated thread. |
 | [Context Parameter](Context-Parameter-Service) | Class and instance fields initialization from runtime context parameters. |
-| [Eager Start Up](Start-Up-Service) | Create application scoped instances at container start up. |
+| [Eager Startup](Startup-Service) | Create application scoped instances at container start up. |
 | [Interceptor](Interceptor-Service) | Execute custom made interceptor logic before, after or around the business methods. |
 | [Life Cycle](Life-Cycle-Service) | Managed instance scope and life cycle callbacks. |
 | [MVC](MVC-Service) | Model View Controller framework for legacy applications. |

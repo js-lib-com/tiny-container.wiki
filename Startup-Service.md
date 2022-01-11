@@ -24,6 +24,10 @@ public class Application {
 	// global state
 }
 ```
+
+## Project Integration
+Startup service is built-in and runtime dependencies are resolved by container core. Compile dependencies are resolved by [j(s) JEE API](https://github.com/js-lib-com/api/wiki/JEE-API) library that is also included by container core.
+
 ## Related Annotations:
 | Annotation | Description |
 |------------|-------------|

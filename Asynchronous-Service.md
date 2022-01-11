@@ -61,4 +61,4 @@ Asynchronous service is provided by `tiny-async` module and need to be included 
 ## Related Annotations:
 | Annotation | Description |
 |------------|-------------|
-| [@Asynchronous](Asynchronous-Annotation) | Used to mark a session bean method as an asynchronous method or to designate all business methods of a session bean class as asynchronous. |
+| [@Asynchronous](Asynchronous-Annotation) | Marker annotation to declare a business method as asynchronous. An asynchronous method is executed in a separated thread and returns to caller immediately, after thread start. |

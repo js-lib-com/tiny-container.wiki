@@ -105,8 +105,8 @@ Life Cycle service is built-in and runtime dependencies are resolved by containe
 | [@ApplicationScoped](Application-Scoped-Annotation) | Application scoped instances are bound to application life cycle; they are created on the fly then cached and reused as long the application is active. |
 | [@PostConstruct](PostConstruct-Annotation) | The @PostConstruct annotation is used on a method that needs to be executed after dependency injection is done to perform any initialization. |
 | [@PreDestroy](PreDestroy-Annotation) | The @PreDestroy annotation is used on methods as a callback notification to signal that the instance is in the process of being removed by the container. |
-| [@RequestScoped](Request-Scoped-Annotation) | Scope annotation to mark instances with HTTP request scope. Once created, request instances are kept on Servlet HTTP request and reused until HTTP request processing end. |
-| [@SessionScoped](Session-Scoped-Annotation) | Scope annotation to mark instances with HTTP session scope. |
+| [@RequestScoped](Request-Scoped-Annotation) | Scope annotation to mark instances with HTTP request scope. Once created, request instances are kept on Servlet HTTP request and reused till HTTP request processing end. |
+| [@SessionScoped](Session-Scoped-Annotation) | Scope annotation to mark instances with HTTP session scope. Session instances are kept on Servlet HTTP session and reused as long as HTTP session is active. |
 | [@Singleton](Singleton-Annotation) | Mark annotation indicating to container injector to create only one instance for a particular binding. |
 
 Last updated 1/9/2022.

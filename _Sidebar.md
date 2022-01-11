@@ -7,6 +7,7 @@
   - [Web Services](Web-Services)
     - [HTTP-RMI](HTTP-RMI-Guide)
     - [REST](REST-Guide)
+  - [Distributed MVC](Distributed-MVC)
   - [Embedded Container](Embedded-Container)
   - [Injector Bindings](Injector-Bindings)
   - [Services](Container-Services)

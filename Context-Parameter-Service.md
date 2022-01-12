@@ -9,6 +9,16 @@ Context Parameter service initializes class and instance, non final fields from 
 
 Annotation `@ContextParam` is used to inject context parameters into static and instance fields. Context parameters are configured on runtime environment and loaded at container start. Parameter value is converted from string to field type; any Java type is supported as long there is a type converter registered.
 
+```java
+public class Service {
+	@ContextParam(name = "service.name", mandatory = true)
+	private static String name;
+
+	@ContextParam(name = "service.port")
+	private int port;
+}
+```
+
 ## Configuration Exception
 Tiny Container throws `js.tiny.container.spi.ServiceConfigurationException` on container start if use `@ContextParam` annotation on a final field.
 

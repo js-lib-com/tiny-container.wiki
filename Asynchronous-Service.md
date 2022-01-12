@@ -35,6 +35,7 @@ public class Service {
 }
 ```
 
+## Configuration Exception
 Tiny Container enforces JEE specification constrains and throws `js.tiny.container.spi.ServiceConfigurationException` on container start, if:
 - a static method is marked asynchronous,
 - void method throws checked exception,

@@ -1,4 +1,4 @@
-Tiny Container is highly modular, its architecture resembling micro-kernel pattern. It has a minimal core from couple classes and container service modules loaded at runtime with standard Java service loader.
+Tiny Container is highly modular, its architecture resembling micro-kernel pattern. It has a minimal core of couple classes and container service modules loaded at runtime with standard Java service loader.
 
 | Container Service | Description |
 |-------------------|-------------|

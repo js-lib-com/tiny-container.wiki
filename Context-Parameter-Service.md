@@ -19,6 +19,10 @@ public class Service {
 }
 ```
 
+`@ContextParam` annotation has a mandatory `name` attribute and two optional attributes: `mandatory` with default to false and `parser` with default to null class.
+
+By default runtime context parameter is not mandatory. If parameter is missing from runtime context, field is left to its compile time value, either default / null value or that explicitly initialized by code. Anyway, if `mandatory` attribute is configured to true, container should throw runtime exception if context parameter is missing.
+
 ## Configuration Exception
 Tiny Container throws `js.tiny.container.spi.ServiceConfigurationException` on container start if use `@ContextParam` annotation on a final field.
 

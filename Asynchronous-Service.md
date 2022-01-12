@@ -1,6 +1,6 @@
 Declarative asynchronous execution mode for business methods with long running logic. Methods to run asynchronously are marked with [@Asynchronous](Asynchronous-Annotation) annotation.
 
-An asynchronous method returns to caller immediately; its logic is wrapped in a task that is is executed in a separated thread. Tiny Container has a pool of threads available for asynchronous tasks. If pool capacity is reached asynchronous tasks is stored in a queue and executed when a thread becomes available.
+An asynchronous method returns to caller immediately; its logic is wrapped in a task that is is executed in a separated thread. Tiny Container has a pool of threads available for asynchronous tasks. If pool capacity is reached asynchronous tasks is stored and executed when a thread becomes available.
 
 ```java
 import jakarta.ejb.Asynchronous;

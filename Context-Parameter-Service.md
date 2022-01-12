@@ -1,4 +1,4 @@
-Context Parameter service initializes class and instance, non final fields from runtime context. Context parameters configuration depends on specific runtime but the point is, they offer to customize application on site. Here is an example of Tomcat context parameters.
+Context Parameter service initializes class and instance, non final fields from runtime context. Context parameters configuration depends on specific runtime but the point is, they allow application customization on the site. Here is an example of Tomcat context parameters.
 
 ```xml
 <Context reloadable="true">

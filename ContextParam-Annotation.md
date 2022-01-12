@@ -14,7 +14,7 @@ public class Service {
 }
 ```
 
-Tiny Container takes care to convert context parameter string value into injected field type.
+Tiny Container takes care to convert context parameter string value into injected field type. See [type converter](Context-Parameter-Service#Type-Conversion) for supported types and custom converters.
 
 ```xml
 <Context reloadable="true">

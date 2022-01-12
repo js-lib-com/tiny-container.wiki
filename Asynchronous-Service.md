@@ -18,6 +18,7 @@ Tiny Container observes JEE specification regarding asynchronous methods and sup
 ```java
 import jakarta.ejb.Asynchronous;
 
+@ApplicationScoped
 public class BookService {
 	@Asynchronous
 	public Future<File> createBookPDF(String ISBN) throws BookNotFoundException { }
@@ -44,6 +45,7 @@ Tiny Container enforces JEE specification constrains and throw `js.tiny.containe
 Assume we want to use above book service to generate a book and download it.
 
 ```java
+@ApplicationScoped
 public class Client {
 	@Inject
 	private BookService service;

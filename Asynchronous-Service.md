@@ -18,7 +18,7 @@ Tiny Container observes JEE specification regarding asynchronous methods and sup
 ```java
 import jakarta.ejb.Asynchronous;
 
-public class Service {
+public class BookService {
 	@Asynchronous
 	public Future<File> createBookPDF(String ISBN) throws BookNotFoundException { }
 }
@@ -41,11 +41,12 @@ Tiny Container enforces JEE specification constrains and throw `js.tiny.containe
 - non void method return other type than `java.util.concurrent.Future<T>`.
 
 ## Future Usage
+Assume we want to use above book service to generate a book and download it.
 
 ```java
 public class Client {
 	@Inject
-	private Service service;
+	private BookService service;
 
 	public File downloadBook(String ISBN) throws BookNotFoundException {
 		Future<File> book = service.createBookPDF(ISBN);

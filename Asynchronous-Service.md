@@ -11,17 +11,20 @@ public class Service {
 }
 ```
 
+Asynchronous methods can have any access modifier and can be final but cannot be static. Usually is void, in which case should not throw any checked exception. Anyway, if runtime exception is thrown Tiny Container dumps the stack trace to logger.
+
+Tiny Container observes JEE specification regarding asynchronous methods and supports Java `Future<T>` as return type. If this is the case, asynchronous method is allowed to throw checked exception that is re-thrown by future instance when try to get the value.
 
 ```java
+import jakarta.ejb.Asynchronous;
+
 public class Service {
 	@Asynchronous
 	public Future<File> createBookPDF(String ISBN) throws BookNotFoundException { }
 }
 ```
 
-Asynchronous methods can have any access modifier and can be final but cannot be static nor cand have parameters, and should be void. Also should not throw checked exceptions since there is no way to notify business logic without blocking caller thread. Anyway, if runtime exception is thrown Tiny Container dumps the stack trace to logger.
-
-If applied to type, all instance methods are executed asynchronously. In below service class only `process` method is executed asynchronously but static `utility` is not.
+If applied to type, both class and interface supported, all instance methods are executed asynchronously. In below service class only `process` method is executed asynchronously but static `utility` is not.
 
 ```java
 @Asynchronous
@@ -31,6 +34,11 @@ public class Service {
 	public void process() { }
 }
 ```
+
+Tiny Container enforces JEE specification constrains and throw `js.tiny.container.spi.ServiceConfigurationException` if:
+- use static method is marked asynchronous,
+- void method throws checked exception,
+- non void method return other type than `java.util.concurrent.Future<T>`.
 
 ## HTTP Request
 Is not allowed to use HTTP request related services in a method executed asynchronously. For example, is not possible to inject instances with scope [@RequestScoped](Request-Scoped-Annotation) or [@SessionScoped](Session-Scoped-Annotation).

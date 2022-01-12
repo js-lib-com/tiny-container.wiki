@@ -43,7 +43,7 @@ Tiny Container enforces JEE specification constrains and throw `js.tiny.containe
 ## Future&lt;T&gt; Usage
 Be it a business method for books generation in PDF format, that is executed asynchronously. PDF generation method loads book content from some repository, throwing `BookNotFoundException` if ISBN not found. Then executes a long running process that creates the PDF file. 
 
-When job completes, asynchronous method returns resulting file via 'AsyncResult' that is a `Future` implementation specifically designed for result return. Do not use `AsyncResult` for other purposes than to return future result from asynchronous methods.
+When job completes, asynchronous method returns resulting file via `AsyncResult` that is a `Future` implementation specifically designed for result return. Do not use `AsyncResult` for other purposes than to return future result from asynchronous methods.
 
 ```java
 import jakarta.ejb.Asynchronous;

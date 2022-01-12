@@ -40,6 +40,24 @@ Tiny Container enforces JEE specification constrains and throw `js.tiny.containe
 - void method throws checked exception,
 - non void method return other type than `java.util.concurrent.Future<T>`.
 
+## Future Usage
+
+```java
+public class Client {
+	@Inject
+	private Service service;
+
+	public File downloadBook(String ISBN) throws BookNotFoundException {
+		Future<File> book = service.createBookPDF(ISBN);
+
+		// execute other tasks while book is generated
+
+		// next statement re-throw exception, if any thrown but service
+		return book.get();
+	} 
+}
+```
+
 ## HTTP Request
 Is not allowed to use HTTP request related services in a method executed asynchronously. For example, is not possible to inject instances with scope [@RequestScoped](Request-Scoped-Annotation) or [@SessionScoped](Session-Scoped-Annotation).
 

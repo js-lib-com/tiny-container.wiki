@@ -1,4 +1,4 @@
-Context Parameter service initializes class and instance fields from runtime context.
+Context Parameter service initializes class and instance, non final fields from runtime context.
 
 Annotation `@ContextParam` is used to inject context parameters into static and instance fields. Context parameters are configured on runtime environment and loaded at container start. Parameter value is converted from string to field type; any Java type is supported as long there is a type converter registered.
 
@@ -72,3 +72,5 @@ Context Parameter service is provided by `tiny-context-param` module and need to
 | Annotation | Description |
 |------------|-------------|
 | [@ContextParam](ContextParam-Annotation) | Mark fields to be initialized from runtime context parameter. Both static and instance fields can be initialized from context. |
+
+Last update 1/12/2022.

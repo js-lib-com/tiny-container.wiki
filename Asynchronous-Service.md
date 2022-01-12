@@ -41,7 +41,7 @@ Tiny Container enforces JEE specification constrains and throw `js.tiny.containe
 - void method throws checked exception,
 - non void method return other type than `java.util.concurrent.Future<T>`.
 
-## Future<T> Usage
+## Future&st;T&gt; Usage
 Assume we want to use above book service to generate a book and download it.
 
 

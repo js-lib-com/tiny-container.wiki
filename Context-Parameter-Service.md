@@ -4,7 +4,7 @@ Managed class and instance fields initialization from runtime environment.
 Tiny Container throws `js.tiny.container.spi.ServiceConfigurationException` on container start if use `@ContextParam` annotation on a final field.
 
 ## Type Conversion
-Context parameter value is always string and is converted to target field type using converter provided by [j(s) Commons](https://github.com/js-lib-com/commons) library. Here are built-in converters: Boolean, Character, Byte, Short, Integer, Long, Float, Double, Enum, Date both java.util and java.sql, Time, Timestamp, Class, File, URL, Locale, TimeZone and Charset. Boxed types apply also to related primitives.
+Context parameter value is always string and is converted to target field type using converter provided by [j(s) Commons](https://github.com/js-lib-com/commons) library. Here are built-in converters: Boolean, Character, Byte, Short, Integer, Long, Float, Double, Enum, Date both java.util and java.sql, Time, Timestamp, Class, File, URL, URI, Locale, TimeZone and Charset. Boxed types apply also to related primitives.
 
 If new type is needed, custom converters can be created and registered. But we need to consider two aspects:
 - Registered custom converter is global per application with impact on all components using deserialization, e.g. JSON,

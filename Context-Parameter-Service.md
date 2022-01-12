@@ -96,4 +96,4 @@ Context Parameter service is provided by `tiny-context-param` module and need to
 |------------|-------------|
 | [@ContextParam](ContextParam-Annotation) | Mark fields to be initialized from runtime context parameter. Both static and instance fields can be initialized from context. |
 
-Last update 1/12/2022.
+Last updated 1/12/2022.

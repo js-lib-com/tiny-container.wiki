@@ -48,6 +48,7 @@ When job completes, asynchronous method returns resulting file via `jakarta.ejb.
 ```java
 import jakarta.ejb.Asynchronous;
 import jakarta.ejb.AsyncResult;
+import jakarta.enterprise.context.ApplicationScoped;
 
 @ApplicationScoped
 public class BookService {
@@ -60,10 +61,13 @@ public class BookService {
 }
 ```
 
-Assume we want to use above book service to generate a book and download it.
+Now, assume there is a client that uses above book service to generate a book then download it. Actual book generation happens on separated thread but future result is obtained immediately in client thread. Client is free to execute what ever processing may need; when ready, it can get file value and return it. If book generation fails with exception, attempting to retrieve the file with re-throw that exception.
 
 
 ```java
+import jakarta.enterprise.context.ApplicationScoped;
+import java.util.concurrent.Future;
+
 @ApplicationScoped
 public class Client {
 	@Inject
@@ -81,6 +85,8 @@ public class Client {
 	} 
 }
 ```
+
+If book generation is not complete when client try to get resulting file, client thread is blocked till PDF generation is finished.
 
 ## HTTP Request
 Is not allowed to use HTTP request related services in a method executed asynchronously. For example, is not possible to inject instances with scope [@RequestScoped](Request-Scoped-Annotation) or [@SessionScoped](Session-Scoped-Annotation).

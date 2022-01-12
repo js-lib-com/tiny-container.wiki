@@ -61,8 +61,9 @@ public class BookService {
 }
 ```
 
-Now, assume there is a client that uses above book service to generate a book then download it. Actual book generation happens on separated thread but future result is obtained immediately in client thread. Client is free to execute what ever processing may need; when ready, it can get file value and return it. If book generation fails with exception, attempting to retrieve the file with re-throw that exception.
+Now, assume there is a client that uses above book service to generate a book then download it. Actual book generation happens on separated thread but future result is obtained immediately in client thread. Client is free to execute what ever processing may need; when ready, it can get file value and return it. 
 
+If book generation fails with exception, attempting to retrieve the file with re-throw that exception.
 
 ```java
 import jakarta.enterprise.context.ApplicationScoped;

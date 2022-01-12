@@ -1,6 +1,6 @@
 Marker annotation to declare a business method as asynchronous. An asynchronous method is executed in a separated thread and returns to caller immediately, after thread start. Both `jakarta.ejb.Asynchronous` and deprecated `javax.ejb.Asynchronous` are supported.
 
-Asynchronous methods can have any access modifier and can be final but cannot be static, and should be void. Usually is void, in which case should not throw any checked exception. 
+Asynchronous methods can have any access modifier and can be final but cannot be static. Usually is void, in which case should not throw any checked exception. 
 
 ```java
 import jakarta.ejb.Asynchronous;
@@ -34,3 +34,5 @@ Tiny Container enforces JEE specification constrains and throws `js.tiny.contain
 
 - [Asynchronous Service](Asynchronous-Service)
 - [Annotations](Annotations)
+
+Last updated 1/12/2022.

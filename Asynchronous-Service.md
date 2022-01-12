@@ -127,3 +127,5 @@ Asynchronous service is provided by `tiny-async` module and need to be included 
 | Annotation | Description |
 |------------|-------------|
 | [@Asynchronous](Asynchronous-Annotation) | Marker annotation to declare a business method as asynchronous. An asynchronous method is executed in a separated thread and returns to caller immediately, after thread start. |
+
+Last updated 1/12/2022.

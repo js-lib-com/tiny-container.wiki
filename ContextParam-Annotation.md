@@ -2,7 +2,7 @@ Annotation `js.tiny.container.contextparam.ContextParam` is used to inject conte
 
 `@ContextParam` annotation has a mandatory `name` attribute and two optional attributes: `mandatory` with default to false and `parser` with default to null class.
 
-By default runtime context parameter is not mandatory. If parameter is missing from runtime context, field is left to its compile time value, either default / null value or that explicitly initialized by code. Anyway, if `mandatory` attribute is configured to true, container should throw runtime exception if context parameter is missing.
+By default runtime context parameter is not mandatory. If parameter is missing from runtime context, field is left to its compile time value, either default / null value or that explicitly initialized by code. Anyway, if `mandatory` attribute is configured to true, container throws `js.tiny.container.contextparam.NoContextParamException` if context parameter is missing.
 
 ```java
 public class Service {

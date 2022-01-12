@@ -26,6 +26,9 @@ Tiny Container takes care to convert context parameter string value into injecte
 
 This annotation is not standard and should be avoided if business code portability is desired.
 
+## Configuration Exception
+Tiny Container throws `js.tiny.container.spi.ServiceConfigurationException` on container start if use `@ContextParam` annotation on a final field.
+
 ---
 
 - [Context Parameter Service](Context-Parameter-Service)

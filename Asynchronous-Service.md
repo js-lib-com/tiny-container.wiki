@@ -50,8 +50,10 @@ public class Client {
 	public File downloadBook(String ISBN) throws BookNotFoundException {
 		Future<File> book = service.createBookPDF(ISBN);
 
-		// execute other tasks while book is generated
-
+		while(!book.isDone()) {
+			// execute other tasks while book is generated
+		}
+		
 		// next statement re-throw exception, if any thrown but service
 		return book.get();
 	} 

@@ -1,6 +1,6 @@
 Declarative asynchronous execution mode for business methods with long running logic. Methods to run asynchronously are marked with [@Asynchronous](Asynchronous-Annotation) annotation.
 
-An asynchronous method is executed in a separated thread and returns to caller immediately, after thread start. 
+An asynchronous method returns to caller immediately; its logic is wrapped in a task that is is executed in a separated thread. 
 
 ```java
 import jakarta.ejb.Asynchronous;

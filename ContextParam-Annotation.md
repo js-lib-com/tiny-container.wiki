@@ -23,7 +23,7 @@ Tiny Container takes care to convert context parameter string value into injecte
 </Context>
 ```
 
-There is also the option to create custom parser and to configure using `parser` attribute. See [type converter](Context-Parameter-Service#Type-Parser).
+There is also the option to create custom parser and to configure using `parser` attribute. See [type parser](Context-Parameter-Service#Type-Parser).
 
 ```java
 public class Service {

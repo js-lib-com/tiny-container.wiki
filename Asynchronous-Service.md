@@ -41,8 +41,24 @@ Tiny Container enforces JEE specification constrains and throw `js.tiny.containe
 - void method throws checked exception,
 - non void method return other type than `java.util.concurrent.Future<T>`.
 
-## Future Usage
+## Future<T> Usage
 Assume we want to use above book service to generate a book and download it.
+
+
+```java
+import jakarta.ejb.Asynchronous;
+
+@ApplicationScoped
+public class BookService {
+	@Asynchronous
+	public Future<File> createBookPDF(String ISBN) throws BookNotFoundException {
+		File file = ...
+
+		return new AsyncResult<File>(file);
+	}
+}
+```
+
 
 ```java
 @ApplicationScoped

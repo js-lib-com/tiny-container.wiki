@@ -36,7 +36,7 @@ public class Service {
 ```
 
 Tiny Container enforces JEE specification constrains and throw `js.tiny.container.spi.ServiceConfigurationException` if:
-- use static method is marked asynchronous,
+- a static method is marked asynchronous,
 - void method throws checked exception,
 - non void method return other type than `java.util.concurrent.Future<T>`.
 

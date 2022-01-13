@@ -18,6 +18,7 @@ Almost all annotations are provided by JEE. There are couple of extension annota
 | [@HttpMethod](HttpMethod-Annotation) | Associates the name of a HTTP method with an annotation. A Java method annotated with a runtime annotation that is itself annotated with this annotation will be used to handle HTTP requests of the indicated HTTP method. |
 | [@Inject](Inject-Annotation) | Identifies injectable constructors, methods, and fields. May apply to static as well as instance members. |
 | [@ManagedBean](ManagedBean-Annotation) | Current implementation uses @ManagedBean annotation only to enable [managed proxy](Managed-Proxy). |
+| [@Named](Named-Annotation) | Injection qualifier annotation for named instances. |
 | [@Path](Path-Annotation) | Identifies the URI path that a resource class or class method will serve requests for. |
 | [@PathParam](PathParam-Annotation) | Binds the value of a URI template parameter or a path segment containing the template parameter to a resource method parameter, resource class field, or resource class bean property. |
 | [@PermitAll](PermitAll-Annotation) | Specifies that all security roles are allowed to invoke the specified method(s), i.e. that the specified method(s) are `unchecked`.  |

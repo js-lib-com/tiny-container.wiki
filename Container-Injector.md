@@ -19,4 +19,4 @@ Compile dependencies are resolved by [j(s) JEE API](https://github.com/js-lib-co
 
 ---
 
-- [Injector Bindings](Injector-Bindings)
+- [Injector Bindings DSL](Injector-Bindings-DSL)

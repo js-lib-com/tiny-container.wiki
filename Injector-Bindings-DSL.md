@@ -7,15 +7,15 @@ Tiny Container uses the same DSL but with couple minor extensions.
 | Attribute | Description |
 |-----------|-------------|
 | [annotatedWith(Annotation)](#with) | Guice compatible variant for [with(Annotation)](#with). |
-| [annotatedWith(Class<? extends Annotation>)](#with) | guice compatible variant for [with(Class<? extends Annotation>)](#with). |
-| [in(Class<? extends Annotation>)](#in) | Declares the instance life span. When using this attribute, a new `scoped provider` is created that wraps current provider. |
-| [instance(T)](#instance) | |
+| [annotatedWith(Class<? extends Annotation>)](#with) | Guice compatible variant for [with(Class<? extends Annotation>)](#with). |
+| [in(Class<? extends Annotation>)](#in) | Declares the instance scope. When using this attribute, a new `scoped provider` is created that wraps current provider. |
+| [instance(T)](#instance) | Bind instance. Instance is created by application and is not managed by injector. |
 | [named(String)](#with) | Convenient variant for [with(Annotation)](#with) when qualifier annotation is [@Named](Named-Annotation). |
 | [on(String)](#on) | Convenient variant for [on(URI)](#on) using URI string representation. |
-| [on(URI)](#on) | |
-| [provider(Provider<T>)](#provider) | |
-| [provider(ITypedProvider<T>)](#provider) | |
-| [service()](#service) | |
+| [on(URI)](#on) | Bind a remote interface via HTTP-RMI protocol found at specified URL. |
+| [provider(Provider<T>)](#provider) | Bind a provider instance responsible for instance creation. |
+| [provider(ITypedProvider<T>)](#provider) | Variant for [provider(Provider<T>)](#provider) when provider implements `ITypedProvider` interface. |
+| [service()](#service) | Declare binding as a service loaded by Java service loader facility. |
 | [to(Class<? extends T>)](#to) | Set binding implementation class. |
 | [toInstance(T)](#instance) | Guice compatible variant for [to(Class<? extends T>)](#to). |
 | [toProvider(Provider<T>)](#provider) | Guice compatible variant for [provider(Provider<T>)](#provider). |

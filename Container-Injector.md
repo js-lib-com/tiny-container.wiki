@@ -1,3 +1,16 @@
 Dependency injection is the only mandatory service that Tiny Container provides, plus two injection related built-in services for managed instance [life cycle](Life-Cycle-Service) and [eager startup](Startup-Service).
 
-Tiny Container does not provide dependency injection by itself; instead it relies on external injector, that must implement `jakarta.inject` API. Deprecated `javax.inject` package is supported. Injector implementation is loaded by container as Java service.
+Tiny Container does not provide dependency injection by itself; instead it relies on external injector, that must implement `jakarta.inject` API. Deprecated `javax.inject` package is supported. Injector implementation is loaded by container as Java service and should be provided at runtime. 
+
+## Project Integration
+Injector implementation is loaded by container as Java service and should be provided at runtime. 
+Reference implementation is provided by [j(s) injector](https://github.com/js-lib-com/injector/wiki) library and need to be included into project runtime dependencies. Compile dependencies are resolved by [j(s) JEE API](https://github.com/js-lib-com/api/wiki/JEE-API) library that is included by container core.
+
+```xml
+<dependency>
+	<groupId>com.js-lib</groupId>
+	<artifactId>js-injector</artifactId>
+	<version>1.0.0</version>
+	<scope>runtime</scope>
+</dependency>
+```

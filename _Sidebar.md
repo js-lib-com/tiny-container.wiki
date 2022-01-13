@@ -9,7 +9,7 @@
     - [HTTP-RMI](HTTP-RMI-Guide)
     - [REST](REST-Guide)
   - [Embedded Container](Embedded-Container)
-  - [Injector Bindings](Injector-Bindings)
+  - [Injector](Container-Injector)
   - [Container Services](Container-Services)
   - [Annotations](Annotations)
   - [Reflection](Managed-Class-Reflection)

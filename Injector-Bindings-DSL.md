@@ -25,6 +25,18 @@ Tiny Container uses the same DSL but with couple minor extensions.
 ## in
 
 ## instance
+Bind and instance created by application that is not managed by injector. Therefore instance cannot benefit from container services.
+
+```java
+bind(Locale.class).instance(Locale.forLanguageTag("ro-RO");
+```
+
+Anywhere locale is injected will have the value declared on binding configuration. To change locale on entire application is enough to change locale bindings.
+
+```
+@Inject
+private Locale locale;
+```
 
 ## on
 

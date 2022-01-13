@@ -31,7 +31,7 @@ public class Service {
 }
 ```
 
-Anyway, for third party types without scope annotation, we should declare the scope on binding definition using `in` attribute. Also scope override is allowed.
+Anyway, for third party types without scope annotation, we should declare the scope on binding definition using `in` attribute. Also scope override is allowed: if type has scope annotation binding scope takes precedence.
 
 ```xml
 <binding bind="com.bussines.Service" in="jakarta.enterprise.context.ApplicationScoped" />

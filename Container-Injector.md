@@ -4,7 +4,7 @@ Tiny Container does not provide dependency injection by itself; instead it relie
 
 ## Project Integration
 Injector implementation is loaded by container as Java service and should be provided at runtime. 
-Reference implementation is provided by [j(s) injector](https://github.com/js-lib-com/injector/wiki) library and need to be included into project runtime dependencies. 
+Reference implementation is provided by [j(s) Injector](https://github.com/js-lib-com/injector/wiki) library and need to be included into project runtime dependencies. 
 
 Compile dependencies are resolved by [j(s) JEE API](https://github.com/js-lib-com/api/wiki/JEE-API) library that is included by container core.
 

@@ -25,10 +25,10 @@ Tiny Container uses the same DSL but with couple minor extensions.
 ## in
 
 ## instance
-Bind and instance created by application. Instance is not managed by injector, therefore cannot benefit from container services.
+Bind and instance created by application. Instance is not managed by injector, therefore cannot benefit from container services. For example, we can declare application global locale.
 
 ```xml
-bind(Locale.class).instance(Locale.forLanguageTag("ro-RO");
+bind(Locale.class).instance(Locale.forLanguageTag("ro-RO"));
 ```
 
 Anywhere locale is injected will have the value declared on binding configuration. To change locale on entire application is enough to change locale bindings.

@@ -23,7 +23,7 @@ Tiny Container uses the same DSL but with couple minor extensions.
 | [with(Class<? extends Annotation>)](#with) | Variant of [with(Annotation)](#with) when type qualifier value is the annotation type itself. |
 
 ## in
-Usually scope is declared on types, class or interface. When create binding, injector retrieves type scope and configures binding accordingly.
+Usually scope is declared on types, class or interface. When create binding, binding builder extracts the type scope annotation and configures binding accordingly.
 
 ```java
 @ApplicationScoped

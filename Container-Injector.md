@@ -4,6 +4,8 @@ Tiny Container does not provide dependency injection by itself; instead it relie
 
 On the other hand JEE does specifies how injection should be used, that is, how to create and inject instances but leaves injector bindings declaration to implementation will.
 
+There are two options for injector bindings declaration: declarative via XML descriptor and imperative using module classes, but both uses exact the same attributes set. See [Injector Bindings DSL](Injector-Bindings-DSL) for attributes description.
+
 ## Project Integration
 Injector implementation is loaded by container as Java service and should be provided at runtime. 
 Reference implementation is provided by [j(s) Injector](https://github.com/js-lib-com/injector/wiki) library and need to be included into project runtime dependencies. 

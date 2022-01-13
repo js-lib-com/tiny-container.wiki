@@ -33,8 +33,8 @@ public class Service {
 
 Anyway, for third party types without scope annotation, we should declare the scope on binding definition using `in` attribute. Also scope override is allowed: if type has scope annotation binding scope takes precedence.
 
-```xml
-<binding bind="com.bussines.Service" in="jakarta.enterprise.context.ApplicationScoped" />
+```java
+bind(Service.class).in(ApplicationScoped);
 ```
 
 When processing scope, bindings builder creates a new `scoped provider` that wraps the current provider.
@@ -42,7 +42,7 @@ When processing scope, bindings builder creates a new `scoped provider` that wra
 ## instance
 Bind and instance created by application. Instance is not managed by injector, therefore cannot benefit from container services. For example, we can declare application global locale.
 
-```xml
+```java
 bind(Locale.class).instance(Locale.forLanguageTag("ro-RO"));
 ```
 

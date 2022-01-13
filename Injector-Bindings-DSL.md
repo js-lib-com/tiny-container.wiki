@@ -8,7 +8,7 @@ Tiny Container uses the same DSL but with couple minor extensions.
 |-----------|-------------|
 | [annotatedWith(Annotation)](#with) | Guice compatible variant for [with(Annotation)](#with). |
 | [annotatedWith(Class<? extends Annotation>)](#with) | Guice compatible variant for [with(Class<? extends Annotation>)](#with). |
-| [in(Class<? extends Annotation>)](#in) | Declares the instance scope. When using this attribute, a new `scoped provider` is created that wraps current provider. |
+| [in(Class<? extends Annotation>)](#in) | Declares or override the instance scope and implicit instance life span. |
 | [instance(T)](#instance) | Bind instance. Instance is created by application and is not managed by injector. |
 | [named(String)](#with) | Convenient variant for [with(Annotation)](#with) when qualifier annotation is [@Named](Named-Annotation). |
 | [on(String)](#on) | Convenient variant for [on(URI)](#on) using URI string representation. |
@@ -23,6 +23,21 @@ Tiny Container uses the same DSL but with couple minor extensions.
 | [with(Class<? extends Annotation>)](#with) | Variant of [with(Annotation)](#with) when type qualifier value is the annotation type itself. |
 
 ## in
+Usually scope is declared on types, class or interface. When create binding, injector retrieves type scope and configures binding accordingly.
+
+```java
+@ApplicationScoped
+public class Service {
+}
+```
+
+Anyway, for third party types without scope annotation, we should declare the scope on binding definition. Also scope override is allowed.
+
+```xml
+<binding bind="com.bussines.Service" in="jakarta.enterprise.context.ApplicationScoped" />
+```
+
+When processing scope, bindings builder creates a new `scoped provider` that wraps the current provider.
 
 ## instance
 Bind and instance created by application. Instance is not managed by injector, therefore cannot benefit from container services. For example, we can declare application global locale.

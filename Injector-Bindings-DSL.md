@@ -25,7 +25,7 @@ Tiny Container uses the same DSL but with couple minor extensions.
 ## in
 
 ## instance
-Bind and instance created by application that is not managed by injector. Therefore instance cannot benefit from container services.
+Bind and instance created by application. Instance is not managed by injector, therefore cannot benefit from container services.
 
 ```xml
 bind(Locale.class).instance(Locale.forLanguageTag("ro-RO");

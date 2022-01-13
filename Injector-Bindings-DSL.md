@@ -34,7 +34,7 @@ public class Service {
 Anyway, for third party types without scope annotation, we should declare the scope on binding definition using `in` attribute. Also scope override is allowed: if type has scope annotation binding scope takes precedence.
 
 ```java
-bind(Service.class).in(ApplicationScoped);
+bind(Service.class).in(ApplicationScoped.class);
 ```
 
 When processing scope, bindings builder creates a new `scoped provider` that wraps the current provider.

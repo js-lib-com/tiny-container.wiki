@@ -150,6 +150,12 @@ Here `to` attribute is not necessary but does not harm. It bounds `Developer` cl
 bind(Developer.class).to(Developer.class);
 ```
 
+This attribute can be followed by [in(Class<? extends Annotation>)](#in) if want to declare the instance scope.
+
+```java
+bind(IPerson.class).to(Developer.class).in(ApplicationScoped.class);
+```
+
 ## with
 Attribute `with` is used to declare binding type qualifier. Given annotation qualifier should implement hash code and equal as described by [Annotation#hashCode](https://docs.oracle.com/javase/8/docs/api/java/lang/annotation/Annotation.html#hashCode--), respective [Annotation#equals](https://docs.oracle.com/javase/8/docs/api/java/lang/annotation/Annotation.html#equals-java.lang.Object-).
 

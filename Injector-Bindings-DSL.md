@@ -103,6 +103,13 @@ bind(Service.class).in(ApplicationScoped.class);
 
 When processing scope, bindings builder creates a new `scoped provider` that wraps the current provider.
 
+```java
+@Inject
+private Service service;
+```
+
+Injector creates a new service instance with application scope - based on `Service` class annotation, and assign it to the field. If service instance was already created, reuse it from cache.
+
 ## instance
 Bind and instance created by application. Instance is not managed by injector, therefore cannot benefit from container services. For example, we can declare application global locale.
 

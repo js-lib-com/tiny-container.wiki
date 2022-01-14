@@ -29,6 +29,16 @@ public class Module extends AbstractModule {
 }
 ```
 
+```java
+public class Bootstrap {
+	public static void main(String... args) throws Exception {
+		try (EmbeddedContainer container = EmbeddedContainer.create(new Module())) {
+			container.getInstance(MainService.class).exec();
+		}
+	}
+}
+```
+
 ## Instance Scopes
 
 ## Project Integration

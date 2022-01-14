@@ -62,6 +62,21 @@ public class Bootstrap {
 ```
 
 ## Instance Scopes
+Scopes are identified by related annotations and current container version uses next scopes:
+1. [@ApplicationScoped](Application-Scoped-Annotation),
+2. [@Singleton](Singleton-Annotation)
+3. [@SessionScoped](Session-Scoped-Annotation),
+4. [@RequestScoped](Request-Scoped-Annotation).
+
+Usually scope is declared on types, classes or interfaces.
+
+```java
+import jakarta.enterprise.context.ApplicationScoped;
+
+@ApplicationScoped
+public class Service {
+}
+```
 
 ## Project Integration
 Injector implementation is loaded by container as Java service and should be provided at runtime. 

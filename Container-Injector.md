@@ -81,9 +81,13 @@ public class Service {
 }
 ```
 
+When create bindings, injector extract scoped annotation from type and deduce binding scope. For third party types without scoped annotation we need to declare scope when declare bindings.
+
 ```java
 bind(Service.class).in(ApplicationScoped.class);
 ```
+
+If bound type has already scoped annotation, binding scope takes precedence. 
 
 ## Project Integration
 Injector implementation is loaded by container as Java service and should be provided at runtime. 

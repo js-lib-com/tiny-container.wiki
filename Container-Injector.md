@@ -13,11 +13,14 @@ There are two options for injector bindings declaration: declarative via XML des
 
 ```xml
 <app package="com.bussines">
-	<binding bind="IGreetings" named="casual" to="CasualGreetings" in="ApplicationScoped" />
+	<binding bind="IGreetings" named="casual" to="impl.CasualGreetings" in="ApplicationScoped" />
 </app>
 ```
 
 ```java
+import js.injector.AbstractModule;
+import jakarta.enterprise.context.ApplicationScoped;
+
 public class Module extends AbstractModule {
 	@Override
 	protected void configure() {

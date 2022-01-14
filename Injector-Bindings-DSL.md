@@ -131,11 +131,43 @@ private Locale locale;
 ```
 
 ## on
+Bind a remote implementation found at specified URL, to local interface, via HTTP-RMI protocol. URL can be specified as a `java.net.URI` or string value.
+
+Type for [bind(Class&lt;T&gt;)](#bind) attribute must be an interface.
+
+```java
+bind(IWikipediaAPI.class).on("https://api.kids-cademy.com/wikipedia");
+
+@Inject
+private IWikipediaAPI wikipediaAPI;
+```
+
+Injector will create a Java proxy for binding interface, proxy that knows HTTP-RMI connected to provided URL. A new proxy instance is created for every injection point. If want to reuse created instance, this attribute can be followed by [in(Class<? extends Annotation>)](#in) attribute.
+
+```java
+bind(IWikipediaAPI.class).on("https://api.kids-cademy.com/wikipedia").in(ApplicationScoped.class);
+```
 
 ## provider
+Bind a custom provider instance in charge with instance creation. Binding builder knows to create build-in providers using binging expression attributes. 
+
+If built-in providers does not cover the needs one can create custom provider by extending `jakarta.inject.Provider<T>`. Anyway, the usual way is to use lambda expression.
+
+```java
+bind(Locale.class).provider(() -> Locale.forLanguageTag("ro-RO"));
+
+@Inject
+private Locale locale;
+```
+
+A new instance is created for every injection point. If want to reuse created instance, this attribute can be followed by [in(Class<? extends Annotation>)](#in) attribute.
+
+```java
+bind(Locale.class).provider(() -> Locale.forLanguageTag("ro-RO")).in(ApplicationScoped.class);
+```
 
 ## service
-Declare binding as a standard Java service. Injector will search runtime libraries for a service declared on `META-INF/services` and instantiate it using Java service loader facility. Type for [bind(Class&lt;T&gt;)](#bind) attribute must be an interface.
+Declare binding for a standard Java service. Injector will search runtime libraries for a service declared on `META-INF/services` and instantiate it using Java service loader facility. Type for [bind(Class&lt;T&gt;)](#bind) attribute must be an interface.
 
 ```java
 bind(IProcessor.class).service(true);

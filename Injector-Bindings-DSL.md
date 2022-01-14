@@ -83,7 +83,9 @@ A valid binding expression can be declared with only this attribute.
 
 ```java
 bind(Developer.class);
+```
 
+```java
 @Inject
 private Developer developer;
 ```

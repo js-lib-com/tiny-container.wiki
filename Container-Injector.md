@@ -81,6 +81,10 @@ public class Service {
 }
 ```
 
+```java
+bind(Service.class).in(ApplicationScoped.class);
+```
+
 ## Project Integration
 Injector implementation is loaded by container as Java service and should be provided at runtime. 
 Reference implementation is provided by [j(s) Injector](https://github.com/js-lib-com/injector/wiki) library and need to be included into project runtime dependencies. 

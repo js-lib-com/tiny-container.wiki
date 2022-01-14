@@ -12,6 +12,8 @@ There are two options for injector bindings declaration: declarative via XML des
 
 ## Bindings Configuration
 
+## Instance Scopes
+
 ## Project Integration
 Injector implementation is loaded by container as Java service and should be provided at runtime. 
 Reference implementation is provided by [j(s) Injector](https://github.com/js-lib-com/injector/wiki) library and need to be included into project runtime dependencies. 

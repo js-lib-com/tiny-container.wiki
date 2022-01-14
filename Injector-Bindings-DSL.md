@@ -49,6 +49,18 @@ There are two methods to declare bindings: programmatic configuration module and
 | [with(Annotation)](#with) | Add binding qualifier annotation. Qualifier value is used together with binding type to define instance key. This property is optional with default to null. |
 | [with(Class<? extends Annotation>)](#with) | Variant of [with(Annotation)](#with) when type qualifier value is the annotation type itself. |
 
+Here follows attributes description. Example uses configuration module syntax; for XML descriptor is similar but using XML notation. For example,
+
+```java
+bind(IPerson.class).with("developer").to(Developer.class);
+```
+
+becomes
+
+```xml
+<binding bind="IPerson" with="developer" to="Developer" />
+```
+
 ## bind
 Starts a new binding expression. A binding expression always starts with instance key declared by this attribute, optionally followed by [with(Annotation)](#with).
 

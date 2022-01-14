@@ -84,7 +84,7 @@ bind(Developer.class);
 private Developer developer;
 ```
 
-This attribute supports both interfaces and classes. Anyway, if type is interface binding expression should contain [to(Class<? extends T>)](#to) attribute, to declare concrete class to instantiate.
+This attribute supports both interfaces and classes. Anyway, if type is interface binding expression should contain [to(Class<? extends T>)](#to) attribute, to declare the concrete class to instantiate.
 
 ## in
 This attribute deals with instance scope declaration. Usually scope is declared on types, classes or interfaces. See [Instance Scopes](Container-Injector#Instance-Scopes).

@@ -85,13 +85,15 @@ private Developer developer;
 ```
 
 ## in
-Usually scope is declared on types, classes or interfaces. When create binding, binding builder extracts the type scope annotation and configures binding accordingly.
+Usually scope is declared on types, classes or interfaces. See [Instance Scopes](Container-Injector#Instance-Scopes).
 
 ```java
 @ApplicationScoped
 public class Service {
 }
 ```
+
+When create binding, binding builder extracts the type scope annotation and configures binding accordingly.
 
 Anyway, for third party types without scope annotation, we should declare the scope on binding definition using `in` attribute. Also scope override is allowed: if type has scope annotation binding scope takes precedence.
 

@@ -63,10 +63,13 @@ public class Bootstrap {
 
 ## Instance Scopes
 Scopes are identified by related annotations and current container version uses next scopes:
-1. [@ApplicationScoped](Application-Scoped-Annotation),
-2. [@Singleton](Singleton-Annotation)
-3. [@SessionScoped](Session-Scoped-Annotation),
-4. [@RequestScoped](Request-Scoped-Annotation).
+
+| Annotation | Description |
+|------------|-------------|
+| [@ApplicationScoped](Application-Scoped-Annotation) | Application scoped instances are bound to application life cycle; they are created on the fly then cached and reused as long the application is active. |
+| [@RequestScoped](Request-Scoped-Annotation) | Scope annotation to mark instances with HTTP request scope. Once created, request instances are kept on Servlet HTTP request and reused till HTTP request processing end. |
+| [@SessionScoped](Session-Scoped-Annotation) | Scope annotation to mark instances with HTTP session scope. Session instances are kept on Servlet HTTP session and reused as long as HTTP session is active. |
+| [@Singleton](Singleton-Annotation) | Mark annotation indicating to container injector to create only one instance for a particular binding. |
 
 Usually scope is declared on types, classes or interfaces.
 
@@ -77,13 +80,6 @@ import jakarta.enterprise.context.ApplicationScoped;
 public class Service {
 }
 ```
-
-| Annotation | Description |
-|------------|-------------|
-| [@ApplicationScoped](Application-Scoped-Annotation) | Application scoped instances are bound to application life cycle; they are created on the fly then cached and reused as long the application is active. |
-| [@RequestScoped](Request-Scoped-Annotation) | Scope annotation to mark instances with HTTP request scope. Once created, request instances are kept on Servlet HTTP request and reused till HTTP request processing end. |
-| [@SessionScoped](Session-Scoped-Annotation) | Scope annotation to mark instances with HTTP session scope. Session instances are kept on Servlet HTTP session and reused as long as HTTP session is active. |
-| [@Singleton](Singleton-Annotation) | Mark annotation indicating to container injector to create only one instance for a particular binding. |
 
 ## Project Integration
 Injector implementation is loaded by container as Java service and should be provided at runtime. 

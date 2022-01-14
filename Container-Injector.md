@@ -22,6 +22,21 @@ Attributes with class values can use shorthand notation if `package` attribute i
 - com.bussines.impl.CasualGreetings
 - jakarta.enterprise.context.ApplicationScoped
 
+
+```java
+import js.embedded.container.EmbeddedContainer;
+
+public class Bootstrap {
+	public static void main(String... args) throws Exception {
+		try (EmbeddedContainer container = EmbeddedContainer.create("app.xml")) {
+			container.getInstance(MainService.class).exec();
+		}
+	}
+}
+```
+
+The same binding declaration using configuration module.
+
 ```java
 import js.injector.AbstractModule;
 import jakarta.enterprise.context.ApplicationScoped;

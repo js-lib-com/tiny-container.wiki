@@ -49,6 +49,8 @@ There are two methods to declare bindings: programmatic configuration module and
 | [with(Annotation)](#with) | Add binding qualifier annotation. Qualifier value is used together with binding type to define instance key. This property is optional with default to null. |
 | [with(Class<? extends Annotation>)](#with) | Variant of [with(Annotation)](#with) when type qualifier value is the annotation type itself. |
 
+## bind
+
 ## in
 Usually scope is declared on types, classes or interfaces. When create binding, binding builder extracts the type scope annotation and configures binding accordingly.
 

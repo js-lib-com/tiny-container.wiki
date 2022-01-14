@@ -50,6 +50,19 @@ There are two methods to declare bindings: programmatic configuration module and
 | [with(Class<? extends Annotation>)](#with) | Variant of [with(Annotation)](#with) when type qualifier value is the annotation type itself. |
 
 ## bind
+Starts a new binding expression. A binding expression always starts with instance key declared by this attribute, optionally followed by [with(Annotation)](#with).
+
+Bind person interface, annotated with `developer` name to `Provider<Developer>`.
+
+```java
+bind(IPerson.class).with("developer").to(Developer.class);
+```
+
+A valid binding expression can be declared with only this attribute.
+
+```java
+bind(Developer.class);
+```
 
 ## in
 Usually scope is declared on types, classes or interfaces. When create binding, binding builder extracts the type scope annotation and configures binding accordingly.

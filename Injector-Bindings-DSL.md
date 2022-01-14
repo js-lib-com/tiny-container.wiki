@@ -26,12 +26,13 @@ JEE specifications deals only with injection usage, that is, how to inject insta
 
 Anyway, there is an excellent solution implemented by [Google Guice](https://javadoc.io/doc/com.google.inject/guice/latest/com/google/inject/Binder.html) for bindings declaration, that uses a domain specific language - [DSL](https://en.wikipedia.org/wiki/Domain-specific_language).
 
-Tiny Container uses the same DSL but with couple minor extensions.
+Tiny Container uses the same DSL but with couple minor extensions. Using this DSL, a binding expression always starts with instance key declared with [bind(Class<T>)](#bind) attribute, optionally followed by [with(Annotation)](#with).
 
 | Attribute | Description |
 |-----------|-------------|
 | [annotatedWith(Annotation)](#with) | Guice compatible variant for [with(Annotation)](#with). |
 | [annotatedWith(Class<? extends Annotation>)](#with) | Guice compatible variant for [with(Class<? extends Annotation>)](#with). |
+| [bind(Class<T>)](#bind) | Starts binding expression for an instance of type `T`. |
 | [in(Class<? extends Annotation>)](#in) | Declares or override the instance scope and implicit instance life span. |
 | [instance(T)](#instance) | Bind instance. Instance is created by application and is not managed by injector. |
 | [named(String)](#with) | Convenient variant for [with(Annotation)](#with) when qualifier annotation is [@Named](Named-Annotation). |

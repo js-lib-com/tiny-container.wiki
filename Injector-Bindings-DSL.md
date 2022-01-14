@@ -69,11 +69,7 @@ Bind person interface, annotated with `developer` name to `Provider<Developer>`.
 
 ```java
 bind(IPerson.class).with("developer").to(Developer.class);
-```
 
-Inject a developer instance based on above bindings.
- 
-```java
 @Inject
 @Named("developer")
 private IPerson developer;
@@ -83,9 +79,7 @@ A valid binding expression can be declared with only this attribute.
 
 ```java
 bind(Developer.class);
-```
 
-```java
 @Inject
 private Developer developer;
 ```

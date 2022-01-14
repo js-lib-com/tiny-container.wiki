@@ -63,7 +63,7 @@ becomes
 See [Bindings Configuration](Container-Injector#Bindings-Configuration) for syntax particularities.
 
 ## bind
-Starts a new binding expression. A binding expression always starts with instance key declared by this attribute, optionally followed by [with(Annotation)](#with).
+Starts a new binding expression. A binding expression always starts with instance key declared by this attribute, optionally followed by [with(Annotation)](#with) attribute.
 
 Bind person interface, annotated with `developer` name to `Provider<Developer>`.
 
@@ -71,10 +71,21 @@ Bind person interface, annotated with `developer` name to `Provider<Developer>`.
 bind(IPerson.class).with("developer").to(Developer.class);
 ```
 
+Inject a developer instance based on above bindings.
+ 
+```java
+@Inject
+@Named("developer")
+private IPerson developer;
+```
+
 A valid binding expression can be declared with only this attribute.
 
 ```java
 bind(Developer.class);
+
+@Inject
+private Developer developer;
 ```
 
 ## in

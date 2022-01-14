@@ -1,3 +1,18 @@
+Container's injector has a set of bindings that map instance key to its provider. Instance key is a qualified type - an Java type with an optional qualifier annotation, used to identify the instance to create. Provider is the factory that creates that instance.
+
+```java
+public interface IPerson {}
+public class Developer implements IPerson {}
+
+bind(IPerson.class).with("developer").to(Developer.class);
+```
+
+```java
+@Inject
+@Named("developer")
+private IPerson developer;
+```
+
 JEE specifications deals only with injection usage, that is, how to create and inject instances but leaves injector bindings declaration to implementation will.
 
 Anyway, there is an excellent solution implemented by [Google Guice](https://javadoc.io/doc/com.google.inject/guice/latest/com/google/inject/Binder.html) for bindings declaration, that uses a domain specific language - [DSL](https://en.wikipedia.org/wiki/Domain-specific_language).

@@ -17,7 +17,7 @@ There are two options for injector bindings declaration: declarative via XML des
 </app>
 ```
 
-After preprocessing class attributes become:
+Attributes with class values can use shorthand notation is `package` attribute is provided. Also scoped annotations can use simple name. Container performs a descriptor preprocessing resolving class qualified names. After preprocessing, class attributes from sample become:
 - com.bussines.IGreetings
 - com.bussines.impl.CasualGreetings
 - jakarta.enterprise.context.ApplicationScoped

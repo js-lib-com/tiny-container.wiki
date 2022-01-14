@@ -10,6 +10,7 @@
 - [Embedded Container](Embedded-Container)
 
 - [Injector Bindings](Injector-Bindings)
+  - [bind](Injector-Bindings#bind)
   - [in](Injector-Bindings#in)
   - [instance](Injector-Bindings#instance)
   - [on](Injector-Bindings#on)

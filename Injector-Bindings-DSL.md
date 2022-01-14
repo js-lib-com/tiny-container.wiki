@@ -154,7 +154,7 @@ bind(Developer.class).to(Developer.class);
 Attribute `with` is used to declare binding type qualifier. Given annotation qualifier should implement hash code and equal as described by [Annotation#hashCode](https://docs.oracle.com/javase/8/docs/api/java/lang/annotation/Annotation.html#hashCode--), respective [Annotation#equals](https://docs.oracle.com/javase/8/docs/api/java/lang/annotation/Annotation.html#equals-java.lang.Object-).
 
 ```java
-bind(IPerson.class).with(Names.name("developer").to(Developer.class);
+bind(IPerson.class).with(Names.name("developer")).to(Developer.class);
 ```
 
 The same result, in this particular case of `@Named` qualifier.

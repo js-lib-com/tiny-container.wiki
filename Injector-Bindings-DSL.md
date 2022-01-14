@@ -1,11 +1,19 @@
 Container's injector has a set of bindings that map instance key to its provider. Instance key is a qualified type - an Java type with an optional qualifier annotation, used to identify the instance to create. Provider is the factory that creates that instance.
 
+Be it a person interface and an specialized class, developer. 
+
 ```java
 public interface IPerson {}
 public class Developer implements IPerson {}
+```
 
+Next binding declaration maps the person interface annotated with `developer` name to a `Provider<Developer>`, able to create instances of developer class. Remember that a `jakarta.inject.Provider<T>` is a functional interface able to create instances of type `T`.
+ 
+```java
 bind(IPerson.class).with("developer").to(Developer.class);
 ```
+
+Next field dependency injection identifies instance key as being the person interface annotated with `developer` name and, based on above binding definition, uses `Provider<Developer>` to create a developer instance and assign to the field.
 
 ```java
 @Inject

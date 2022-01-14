@@ -97,6 +97,8 @@ When create binding, binding builder extracts the type scope annotation and conf
 
 Anyway, for third party types without scope annotation, we should declare the scope on binding definition using `in` attribute. Also scope override is allowed: if type has scope annotation binding scope takes precedence.
 
+In next binding expression `in` attribute is not necessary since `Service` class is already annotated.
+
 ```java
 bind(Service.class).in(ApplicationScoped.class);
 ```
@@ -109,6 +111,8 @@ private Service service;
 ```
 
 Injector creates a new service instance with application scope - based on `Service` class annotation, and assign it to the field. If service instance was already created, reuse it from cache.
+
+If exists, scope declaration using `in` attribute must be the last into binding expression.
 
 ## instance
 Bind and instance created by application. Instance is not managed by injector, therefore cannot benefit from container services. For example, we can declare application global locale.
@@ -131,15 +135,19 @@ private Locale locale;
 ## service
 
 ## to
-Attribute `to` is used to set implementation class.
+Declare the concrete instance class that should be created by provider for this particular binding expression. This attribute is necessary only if [bind(Class&lt;T&gt;)](#bind) attribute does not already declare the instance concrete type.
 
 ```java
 bind(IPerson.class).to(Developer.class);
-```
 
-```java
 @Inject
 private IPerson developer;
+```
+
+Here `to` attribute is not necessary but does not harm. It bounds `Developer` class to itself.
+
+```java
+bind(Developer.class).to(Developer.class);
 ```
 
 ## with
@@ -154,6 +162,8 @@ The same result, in this particular case of `@Named` qualifier.
 ```java
 bind(IPerson.class).with("developer").to(Developer.class);
 ```
+
+When binding has qualifier declared, injection point should also declare it. Otherwise binding is not found or may found a wrong one.
 
 ```java
 @Inject

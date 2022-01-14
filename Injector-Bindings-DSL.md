@@ -28,6 +28,8 @@ Anyway, there is an excellent solution implemented by [Google Guice](https://jav
 
 Tiny Container uses the same DSL but with couple minor extensions. A binding expression is a sequence of keywords named attributes. It always starts with instance key declared with [bind(Class<T>)](#bind) attribute, optionally followed by [with(Annotation)](#with). The rest of expression declares the provider.
 
+There are two methods to declare bindings: programmatic configuration module and declarative XML descriptor. Both uses the same attributes, in the same order and semantic.
+
 | Attribute | Description |
 |-----------|-------------|
 | [annotatedWith(Annotation)](#with) | Guice compatible variant for [with(Annotation)](#with). |

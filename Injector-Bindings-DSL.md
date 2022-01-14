@@ -85,7 +85,7 @@ private Developer developer;
 ```
 
 ## in
-Usually scope is declared on types, classes or interfaces. See [Instance Scopes](Container-Injector#Instance-Scopes).
+This attribute deals with instance scope declaration. Usually scope is declared on types, classes or interfaces. See [Instance Scopes](Container-Injector#Instance-Scopes).
 
 ```java
 @ApplicationScoped

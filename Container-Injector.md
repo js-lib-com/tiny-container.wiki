@@ -17,6 +17,11 @@ There are two options for injector bindings declaration: declarative via XML des
 </app>
 ```
 
+After preprocessing class attributes become:
+- com.bussines.IGreetings
+- com.bussines.impl.CasualGreetings
+- jakarta.enterprise.context.ApplicationScoped
+
 ```java
 import js.injector.AbstractModule;
 import jakarta.enterprise.context.ApplicationScoped;

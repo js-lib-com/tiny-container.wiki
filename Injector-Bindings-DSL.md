@@ -144,7 +144,7 @@ bind(IPerson.class).to(Developer.class);
 private IPerson developer;
 ```
 
-Here `to` attribute is not necessary but does not harm. It bounds `Developer` class to itself.
+On next binding expression `to` attribute is not necessary but does not harm. It bounds `Developer` class to itself.
 
 ```java
 bind(Developer.class).to(Developer.class);

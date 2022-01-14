@@ -60,6 +60,7 @@ becomes
 ```xml
 <binding bind="IPerson" with="developer" to="Developer" />
 ```
+See [Bindings Configuration](Container-Injector#Bindings-Configuration).
 
 ## bind
 Starts a new binding expression. A binding expression always starts with instance key declared by this attribute, optionally followed by [with(Annotation)](#with).

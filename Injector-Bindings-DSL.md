@@ -26,26 +26,26 @@ JEE specifications deals only with injection usage, that is, how to inject insta
 
 Anyway, there is an excellent solution implemented by [Google Guice](https://javadoc.io/doc/com.google.inject/guice/latest/com/google/inject/Binder.html) for bindings declaration, that uses a domain specific language - [DSL](https://en.wikipedia.org/wiki/Domain-specific_language).
 
-Tiny Container uses the same DSL but with couple minor extensions. A binding expression is a sequence of keywords named attributes. It always starts with instance key declared with [bind(Class<T>)](#bind) attribute, optionally followed by [with(Annotation)](#with). The rest of expression declares the provider.
+Tiny Container uses the same DSL but with couple minor extensions. A binding expression is a sequence of keywords named attributes. It always starts with instance key declared with [bind(Class&lt;T&gt;)](#bind) attribute, optionally followed by [with(Annotation)](#with). The rest of expression declares the provider.
 
-There are two methods to declare bindings: programmatic configuration module and declarative XML descriptor. Both uses the same attributes, in the same order and semantic.
+There are two methods to declare bindings: programmatic configuration module and declarative XML descriptor. Both uses the same attributes, in the same order and with the same semantic.
 
 | Attribute | Description |
 |-----------|-------------|
 | [annotatedWith(Annotation)](#with) | Guice compatible variant for [with(Annotation)](#with). |
 | [annotatedWith(Class<? extends Annotation>)](#with) | Guice compatible variant for [with(Class<? extends Annotation>)](#with). |
-| [bind(Class<T>)](#bind) | Starts binding expression for an instance of type `T`. |
+| [bind(Class&lt;T&gt;)](#bind) | Starts binding expression for an instance of type `T`. |
 | [in(Class<? extends Annotation>)](#in) | Declares or override the instance scope and implicit instance life span. |
 | [instance(T)](#instance) | Bind instance. Instance is created by application and is not managed by injector. |
 | [named(String)](#with) | Convenient variant for [with(Annotation)](#with) when qualifier annotation is [@Named](Named-Annotation). |
 | [on(String)](#on) | Convenient variant for [on(URI)](#on) using URI string representation. |
 | [on(URI)](#on) | Bind a remote interface via HTTP-RMI protocol found at specified URL. |
-| [provider(Provider<T>)](#provider) | Bind a provider instance responsible for instance creation. |
-| [provider(ITypedProvider<T>)](#provider) | Variant for [provider(Provider<T>)](#provider) when provider implements `ITypedProvider` interface. |
+| [provider(Provider&lt;T&gt;)](#provider) | Bind a provider instance responsible for instance creation. |
+| [provider(ITypedProvider&lt;T&gt;)](#provider) | Variant for [provider(Provider<T>)](#provider) when provider implements `ITypedProvider` interface. |
 | [service()](#service) | Declare binding as a service loaded by Java service loader facility. |
 | [to(Class<? extends T>)](#to) | Set binding implementation class. |
 | [toInstance(T)](#instance) | Guice compatible variant for [to(Class<? extends T>)](#to). |
-| [toProvider(Provider<T>)](#provider) | Guice compatible variant for [provider(Provider<T>)](#provider). |
+| [toProvider(Provider&lt;T&gt;)](#provider) | Guice compatible variant for [provider(Provider<T>)](#provider). |
 | [with(Annotation)](#with) | Add binding qualifier annotation. Qualifier value is used together with binding type to define instance key. This property is optional with default to null. |
 | [with(Class<? extends Annotation>)](#with) | Variant of [with(Annotation)](#with) when type qualifier value is the annotation type itself. |
 

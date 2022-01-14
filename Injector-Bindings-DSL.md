@@ -84,6 +84,8 @@ bind(Developer.class);
 private Developer developer;
 ```
 
+This attribute supports both interfaces and classes. Anyway, if type is interface binding expression should contain [to(Class<? extends T>)](#to) attribute, to declare concrete class to instantiate.
+
 ## in
 This attribute deals with instance scope declaration. Usually scope is declared on types, classes or interfaces. See [Instance Scopes](Container-Injector#Instance-Scopes).
 
@@ -133,6 +135,20 @@ private Locale locale;
 ## provider
 
 ## service
+Declare binding as a standard Java service. Injector will search runtime libraries for a service declared on `META-INF/services` and instantiate it using Java service loader facility. Type for [bind(Class&lt;T&gt;)](#bind) attribute must be an interface.
+
+```java
+bind(IProcessor.class).service(true);
+
+@Inject
+private IProcessor processor;
+```
+
+Remember that Java service loader creates a new service instance every time is invoked. If want to reuse created service instance, this attribute can be followed by [in(Class<? extends Annotation>)](#in) attribute.
+
+```java
+bind(IProcessor.class).service(true).in(ApplicationScoped.class);
+```
 
 ## to
 Declare the concrete instance class that should be created by provider for this particular binding expression. This attribute is necessary only if [bind(Class&lt;T&gt;)](#bind) attribute does not already declare the instance concrete type.

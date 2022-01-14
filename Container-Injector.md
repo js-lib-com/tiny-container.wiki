@@ -13,7 +13,7 @@ There are two options for injector bindings declaration: declarative via XML des
 
 ```xml
 <app package="com.bussines">
-	<binding bind="IGreetingsFactory" named="casual" to="CasualGreetingsFactory" in="ApplicationScoped" />
+	<binding bind="IGreetings" named="casual" to="CasualGreetings" in="ApplicationScoped" />
 </app>
 ```
 
@@ -21,7 +21,7 @@ There are two options for injector bindings declaration: declarative via XML des
 public class Module extends AbstractModule {
 	@Override
 	protected void configure() {
-		bind(IGreetingsFactory.class).named("casual").to(CasualGreetingsFactory).in(ApplicationScoped.class);
+		bind(IGreetings.class).named("casual").to(CasualGreetings).in(ApplicationScoped.class);
 	}
 }
 ```

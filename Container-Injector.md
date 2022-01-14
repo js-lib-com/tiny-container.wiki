@@ -30,6 +30,8 @@ public class Module extends AbstractModule {
 ```
 
 ```java
+import js.embedded.container.EmbeddedContainer;
+
 public class Bootstrap {
 	public static void main(String... args) throws Exception {
 		try (EmbeddedContainer container = EmbeddedContainer.create(new Module())) {

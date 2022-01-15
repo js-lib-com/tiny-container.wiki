@@ -24,6 +24,7 @@
 
 - [Extensions](Extensions)
   - [SPI](SPI-Module)
+  - [Extension Point](Extension-Point)
 
 - [Implementation Details](Implementation-Details)
   - [Container Architecture](Container-Architecture)

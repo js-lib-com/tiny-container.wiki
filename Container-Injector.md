@@ -8,6 +8,48 @@ When dealing with dependency injection there are two concerns:
  
 On the other hand JEE does specifies how injection should be used, that is, how to inject instances but leaves injector bindings declaration to implementation will. Tiny Container uses [j(s) Injector API](https://github.com/js-lib-com/api/wiki/Injector-API) and does not depends on any particular implementation; injector implementation is loaded by container as Java service and should be provided at runtime. 
 
+## Injection Types
+
+```java
+@Inject
+private ISalesDAO salesDAO;
+```
+
+```java
+@Inject
+@Named("developer")
+private IPerson developer;
+```
+
+```java
+@Inject
+private Provider<ShoppingCart> shoppingCardProvider;
+```
+
+```java
+@ApplicationScoped
+public class Service {
+	private final ISalesDAO salesDAO;
+
+	@Inject
+	public Service(ISalesDAO salesDAO) {
+		this.salesDAO = salesDAO;
+	}
+}
+```
+
+```java
+@ApplicationScoped
+public class Service {
+	private ISalesDAO salesDAO;
+
+	@Inject
+	public void setSalesDAO(ISalesDAO saledDAO) {
+		this.salesDAO = salesDAO;
+	}
+}
+```
+
 ## Bindings Configuration
 There are two options for injector bindings declaration: declarative via XML descriptor and imperative using module classes, but both uses exact the same attributes set. See [Injector Bindings DSL](Injector-Bindings-DSL) for attributes description.
 

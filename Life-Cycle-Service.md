@@ -59,6 +59,9 @@ public class Service {
 	private void preDestroy() { }
 }
 ```
+
+Post-construct callback is executed before any other instance method but after constructor - obviously. This is at a point when all instance fields injection was already performed; this holds true for any type of injection: dependency, resource or context parameter.
+
 Usually, life cycle callbacks are used to initialize instance state and to acquire and release resources.
 
 ## Life Span

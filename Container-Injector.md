@@ -137,7 +137,7 @@ If there are multiple constructors container injector need to decide which one t
 
 Developer should be aware that field injection occurs after instance creation and at the moment constructor is executed...
 
-This is indeed true for all types of injection, not only dependencies injection, like [resource](Resource-Injection-Service) and [context parameter](Context-Parameter-Service) injection. 
+This is indeed true for all types of injections, not only dependencies, like [resource](Resource-Injection-Service) and [context parameter](Context-Parameter-Service) injection. 
 
 ## Project Integration
 Injector implementation is loaded by container as Java service and should be provided at runtime. 

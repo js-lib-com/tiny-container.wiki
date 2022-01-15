@@ -130,7 +130,7 @@ When create bindings, injector extract scoped annotation from type and deduce bi
 bind(Service.class).in(ApplicationScoped.class);
 ```
 
-If bound type has already scoped annotation, binding scope takes precedence. 
+Binding configuration overrides type level scoped annotation. If bound type has already scoped annotation, binding scope takes precedence. 
 
 ## Instance Constructor
 If there are multiple constructors container injector need to decide which one to use for instance creation.

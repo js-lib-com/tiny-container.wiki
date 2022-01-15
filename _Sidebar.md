@@ -14,6 +14,10 @@
   - [Annotations](Annotations)
   - [Reflection](Managed-Class-Reflection)
 
+- [Extensions](Extensions)
+  - [SPI](SPI-Module)
+  - [Extension Point](Extension-Point)
+
 - [Runtimes](Runtimes)
     - [Apache Tomcat](Tomcat-Integration)
       - [Context Parameters](Tomcat-Context-Parameter)
@@ -21,10 +25,6 @@
       - [Security](Tomcat-Security)
 
     - [Tiny Server](Tiny-Server)
-
-- [Extensions](Extensions)
-  - [SPI](SPI-Module)
-  - [Extension Point](Extension-Point)
 
 - [Implementation Details](Implementation-Details)
   - [Container Architecture](Container-Architecture)

@@ -135,9 +135,25 @@ If bound type has already scoped annotation, binding scope takes precedence.
 ## Instance Constructor
 If there are multiple constructors container injector need to decide which one to use for instance creation.
 
-Developer must be aware that field injection occurs after instance creation - hence constructor execution, but before [@PostConstruct](PostConstruct-Annotation) life cycle callback.
+Developer must be aware that field injection occurs after instance creation - hence constructor execution, but before any method invocation, including [@PostConstruct](PostConstruct-Annotation) life cycle callback. This is indeed true for all types of injections, not only dependencies, like [resource](Resource-Injection-Service) and [context parameter](Context-Parameter-Service) injection. 
 
-This is indeed true for all types of injections, not only dependencies, like [resource](Resource-Injection-Service) and [context parameter](Context-Parameter-Service) injection. 
+As a consequence constructor cannot use the fields designated for injection; the canonical way to initialize instance state is the use the post-construct callback.
+
+```java
+public class Service {
+	@Inject
+	private Properties properties;
+
+	public Service() {
+		// here properties field is null
+	}
+
+	@PostConstruct
+	private void postConstruct() {
+		// here properties field is properly initialized
+	}
+}
+```
 
 ## Project Integration
 Injector implementation is loaded by container as Java service and should be provided at runtime. 

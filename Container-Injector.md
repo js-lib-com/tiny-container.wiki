@@ -135,7 +135,7 @@ If bound type has already scoped annotation, binding scope takes precedence.
 ## Instance Constructor
 If there are multiple constructors container injector need to decide which one to use for instance creation.
 
-Developer should be aware that field injection occurs after instance creation and at the moment constructor is executed...
+Developer should be aware that field injection occurs after instance creation - therefore constructor execution, but before [@PostConstruct](PostConstruct-Annotation) life cycle callback.
 
 This is indeed true for all types of injections, not only dependencies, like [resource](Resource-Injection-Service) and [context parameter](Context-Parameter-Service) injection. 
 

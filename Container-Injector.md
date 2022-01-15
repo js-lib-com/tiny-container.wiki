@@ -132,6 +132,15 @@ bind(Service.class).in(ApplicationScoped.class);
 
 If bound type has already scoped annotation, binding scope takes precedence. 
 
+## Instance Constructor
+Of there are multiple constructors container injector need to decide which one to use for instance creation.
+
+Developer should be aware that field injection occurs after instance creation
+
+and at the moment constructor is executed
+
+This is indeed true for all types of injection, not only dependencies injection, like [resource](Resource-Injection-Service) and [context parameter](Context-Parameter-Service) injection. 
+
 ## Project Integration
 Injector implementation is loaded by container as Java service and should be provided at runtime. 
 Reference implementation is provided by [j(s) Injector](https://github.com/js-lib-com/injector/wiki) library and need to be included into project runtime dependencies. 

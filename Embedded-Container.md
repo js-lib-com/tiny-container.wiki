@@ -18,7 +18,7 @@ import js.embedded.container.EmbeddedContainer; // defined by j(s) Embedded Cont
 public class Bootstrap {
 	public static void main(String... arguments) {
 		try (EmbeddedContainer container = EmbeddedContainer.create(new Module())) {
-			container.getInstance(MainService.class).execute(arguments);
+			container.getInstance(IMainService.class).execute(arguments);
 		}
 	}
 }	
@@ -26,15 +26,15 @@ public class Bootstrap {
 
 Configuration module - or modules since multiple modules are supported, are in charge with injection binding definitions. Modules depend on [j(s) Injector API](https://github.com/js-lib-com/api/wiki/Injector-API).
 
-Multiple modules can be created into implementation packages, to keep things structured and implementation classes hidden on their packages. 
+Multiple modules can be created into implementation packages, to keep things structured and implementation classes hidden on their packages. In below configuration module service implementations have package level visibility. Interfaces are declared in a globally visible package.
 
 ```java
 import js.injector.AbstractModule; // defined by j(s) Injector API
 
 public class Module extends AbstractModule {
 	protected void configure() {
-		bind(MainService.class);
-		bind(AppService.class);
+		bind(IMainService.class).to(MainServiceImpl.class);
+		bind(IWorkerService.class).to(WorkerServiceImpl.class);
 	}
 }
 ```
@@ -46,11 +46,11 @@ Application main service with dependencies injection.
 ```java
 import jakarta.inject.Inject;
 
-public class MainService {
-	private final WorkerService worker;
+public class MainService implements IMainService {
+	private final IWorkerService worker;
 
 	@Inject
-	private Main(WorkerService worker) {
+	private Main(IWorkerService worker) {
 		this.worker = worker;
 	}
 

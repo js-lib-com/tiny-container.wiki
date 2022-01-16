@@ -37,7 +37,7 @@ public class Module extends AbstractModule {
 }
 ```
 
-See [bindings configuration](Container-Injector#Bindings-Configuration) description for details.
+See [bindings configuration](Container-Injector#Bindings-Configuration) and [bindings DSL](Injector-Bindings-DSL) descriptions for details.
 
 Application main service with dependencies injection.
 

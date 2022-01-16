@@ -67,7 +67,7 @@ Attributes with class values can use shorthand notation if `package` attribute i
 - com.bussines.impl.CasualGreetings
 - jakarta.enterprise.context.ApplicationScoped
 
-For embedded containers there is the option to declare the bindings from above XML descriptor, using a configuration module. This method has the clear advantage of types checked by compiler but it add a dependency on [j(s) Injector API](https://github.com/js-lib-com/api/wiki/Injector-API).
+For embedded containers there is the option to declare the bindings from above XML descriptor, using a configuration module. This method has the clear advantage of types checked by compiler but it add a dependency on [j(s) Injector API](https://github.com/js-lib-com/api/wiki/Injector-API), which is not part of JEE. Anyway, embedded container application already depends on non standard [j(s) Embedded Container API](https://github.com/js-lib-com/api/wiki/Embedded-Container-API), that could not be avoided.
 
 ```java
 import js.injector.AbstractModule;

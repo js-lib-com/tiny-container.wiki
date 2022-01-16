@@ -11,6 +11,7 @@ On the other hand JEE does specifies how injection should be used, that is, how 
 ## Injection Types
 There are three basic ways to inject dependencies: field, constructor and method injection.
 
+Simple, not qualified field injection:
 ```java
 @Inject
 private ISalesDAO salesDAO;

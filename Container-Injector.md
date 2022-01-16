@@ -150,7 +150,7 @@ public class Task {
 }
 ```
 
-In next case, `Task` class have multiple constructors but none annotated. In this case the default one is used for instance creation.
+In next case, `Task` class have multiple constructors, including explicit default constructor, but none annotated. In this case the default one is used for instance creation.
 
 ```java
 public class Task {

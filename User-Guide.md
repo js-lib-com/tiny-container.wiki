@@ -10,8 +10,8 @@
 - [Embedded Container](Embedded-Container)
 
 - [Injector](Container-Injector)
+  - [Injection Types](Container-Injector#Injection-Types)
   - [Bindings Configuration](Container-Injector#Bindings-Configuration)
-  - [Instance Scopes](Container-Injector#Instance-Scopes)
   - [Injector Bindings](Injector-Bindings-DSL)
     - [bind](Injector-Bindings-DSL#bind)
     - [in](Injector-Bindings-DSL#in)
@@ -21,6 +21,10 @@
     - [service](Injector-Bindings-DSL#service)
     - [to](Injector-Bindings-DSL#to)
     - [with](Injector-Bindings-DSL#with)
+  - [Instance Scopes](Container-Injector#Instance-Scopes)
+  - [Instance Constructor](Container-Injector#Instance-Constructor)
+  - [State Initialization](Container-Injector#State-Initialization)
+  - [Life Cycle](Container-Injector#Life-Cycle)
 
 - [Container Services](Container-Services)
   - [Asynchronous](Asynchronous-Service)

@@ -53,39 +53,29 @@ SP = " "
 CRLF = "\r\n"
 ```
 
-Because of dynamically typed scripting languages HTTP does not transport parameter types and because compiled languages does
-not preserve parameter names into the binary, protocol is not able to transport parameter name. For these reasons HTTP-RMI
-transport parameters ordered by position and instance data only. It is caller responsibility to ensure that parameters order
-and type are correct.
+Because of dynamically typed scripting languages HTTP does not transport parameter types and because compiled languages does not preserve parameter names into the binary, protocol is not able to transport parameter name. For these reasons HTTP-RMI transport parameters ordered by position and instance data only. It is caller responsibility to ensure that parameters order and type are correct.
 
-<h3>HTTP-RMI Request</h3> Below is a sample HTTP-RMI request, as serialized on the wire. The target method is
-<code>js.bbnet.hub.PushNotificationService#push</code> and it has a single argument, a notification instance. Class and
-method names are carried out by request URI whereas parameter is serialized JSON into request body. Please note that even if
-a single parameter it is encoded as an array, the actual parameters list. In this sample, application context is
-<code>app</code>.
+## HTTP-RMI Request
+Below is a sample HTTP-RMI request, as serialized on the wire. The target method is `js.bbnet.hub.PushNotificationService#push` and it has a single argument, a notification instance. Class and method names are carried out by request URI whereas parameter is serialized JSON into request body. Please note that even if a single parameter it is encoded as an array, the actual parameters list. In this sample, application context is `app`.
 
-<pre>
+```http
  POST /app/js/bbnet/hub/PushNotificationService/push.rmi HTTP/1.1CRLF
  Content-Type: application/jsonCRLF
  Content-Length: 61CRLF
  CRLF
  [{"id":1,"title":"Intelihouse","text":"Kitchen smoke sensor."}]
-</pre>
+```
 
-Message body contains remote method parameters list, ordered by position. It is caller responsibility to send parameters in
-the number and order required by remote method signature.
-<p>
-HTTP specifications does not mandate <code>Content-Type</code> header, server logic being required to consider it as
-<code>application/octet-stream</code>. HTTP-RMI server implementation departs a little and consider
-<code>application/json</code> as default, in the case content type is not supplied. This way, a simplified HTTP-RMI request
-may look like:
+Message body contains remote method parameters list, ordered by position. It is caller responsibility to send parameters in the number and order required by remote method signature.
 
-<pre>
+HTTP specifications does not mandate <code>Content-Type</code> header, server logic being required to consider it as `application/octet-stream`. HTTP-RMI server implementation departs a little and consider `application/json` as default, in the case content type is not supplied. This way, a simplified HTTP-RMI request may look like:
+
+```http
  POST /app/js/bbnet/hub/PushNotificationService/push.rmi HTTP/1.1CRLF
  Content-Length: 61CRLF
  CRLF
  [{"id":1,"title":"Intelihouse","text":"Kitchen smoke sensor."}]
-</pre>
+```
 
 <h4>HTTP-RMI for Remote Method with no Formal Parameters.</h4> HTTP specs does not mandate <code>Content-Length</code> header
 if there is no message body. Considering this, if the remote method about to be invoked has no formal parameters HTTP-RMI

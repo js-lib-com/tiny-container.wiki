@@ -17,6 +17,10 @@ Remote access to business methods via HTTP-RMI protocol.
 </web-app>
 ```
 
+## Form Upload
+
+## Postman
+
 ## Project Integration
 HTTP-RMI service is provided by `tiny-http-rmi` module and need to be included into project runtime dependencies.
 

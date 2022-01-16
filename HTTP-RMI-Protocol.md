@@ -20,17 +20,17 @@ request = request-start-line CRLF
           [ request-body ]
          
 request-start-line = "POST" SP [ "/" context ] "/" class-name "/" method-name "." extension SP VER
-context = &lt; application context name &gt;
-class-name = &lt; qualified class name using / instead of . &gt;
-method-name = &lt; method name &gt;
+context = < application context name >
+class-name = < qualified class name using / instead of . >
+method-name = < method name >
 extension = "rmi"
           
 request-header = [ content-type ]  
                | [ content=length ]
 content-type = "application/json" | "application/octet-stream"
-content-length = &lt; content length &gt;
+content-length = < content length >
 
-request-body = &lt; actual parameters list encoded accordingly content type header &gt;
+request-body = < actual parameters list encoded accordingly content type header >
 
 response = response-start-line CRLF
            *(response-header CRLF)
@@ -39,14 +39,14 @@ response = response-start-line CRLF
 
 response-start-line = VER SP status-code SP reason CRLF
 status-code = 200 | 400 | 401 | 403 | 404 | 500
-reason = &lt; explanatory text - inherited from HTTP but not used in HTTP-RMI &gt;
+reason = < explanatory text - inherited from HTTP but not used in HTTP-RMI >
 
 response-header = [ content-type ]
                 | [ content-length ]
 content-type = "application/json" | "application/octet-stream"
-content-length = &lt; content length &gt;
+content-length = < content length >
                  
-response-body = &lt; return value encoded accordingly content type header &gt;
+response-body = < return value encoded accordingly content type header >
 
 VER = "HTTP/1.1"
 SP = " "

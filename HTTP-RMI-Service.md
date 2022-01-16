@@ -1,5 +1,7 @@
 Remote access to business methods via HTTP-RMI protocol.
 
+## Servlet Mapping
+
 ```xml
 <web-app>
 	<servlet>

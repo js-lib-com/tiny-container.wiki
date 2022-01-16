@@ -112,7 +112,7 @@ Embedded container is provided by `tiny-core` that need to be included into proj
 	<groupId>com.js-lib</groupId>
 	<artifactId>tiny-core</artifactId>
 	<version>1.3.2</version>
-	<scope>runtime</scope>
+	<scope>provided</scope>
 </dependency>
 ```
 

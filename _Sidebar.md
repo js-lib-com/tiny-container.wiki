@@ -17,6 +17,7 @@
 - [Extensions](Extensions)
   - [SPI](SPI-Module)
   - [Extension Point](Extension-Point)
+  - [Connector](Extension-Connector)
 
 - [Runtimes](Runtimes)
     - [Apache Tomcat](Tomcat-Integration)

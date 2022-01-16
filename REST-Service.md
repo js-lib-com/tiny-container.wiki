@@ -7,7 +7,7 @@ REST access to business services based on JAX-RS annotations. This module implem
 		<servlet-class>js.tiny.container.rest.RestServlet</servlet-class>
 		<load-on-startup>1</load-on-startup>
 	</servlet>
-	...
+
 	<servlet-mapping>
 		<servlet-name>rest-servlet</servlet-name>
 		<url-pattern>/rest/*</url-pattern>

@@ -12,7 +12,7 @@ Server-Sent Events
 
 
 ## Application
-If need a place to store global state one can create an `Application` class and configure to start first using [@Singleton](Singleton-Annotation) and zero [@Priority](Priority-Annotation) annotations. And, since Tiny Container ensure reversed destruction order it will be destroyed last.
+If need a place to store global state one can create an `Application` class and configure to start first using [@Application-Scoped](Application-Scoped-Annotation) and zero [@Priority](Priority-Annotation) annotations. And, since Tiny Container ensure reversed destruction order it will be destroyed last.
 
 ```java
 @ApplicationScoped

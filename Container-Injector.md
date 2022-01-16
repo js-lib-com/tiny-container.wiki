@@ -135,7 +135,7 @@ Binding configuration overrides type level scoped annotation. If bound type has 
 ## Instance Constructor
 To create an instance, injector needs a constructor. If there is no constructor defined compiler synthesize a default one. If there are multiple constructors container injector need to decide which one to use.
 
-The rule of thumbs is to use the constructor marked with `@Inject` annotation or the default - zero parameters constructor.
+The rule of thumbs is to use the constructor marked with `@Inject` annotation or the default - zero parameters constructor. This is indeed the way specified by JEE.
 
 In below case, constructor marked with `@Inject` annotation is chosen for instance creation, even if there is default constructor explicitly defined.
 

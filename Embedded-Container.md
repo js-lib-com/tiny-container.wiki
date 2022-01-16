@@ -41,11 +41,17 @@ public class Module extends AbstractModule {
 
 See [bindings configuration](Container-Injector#Bindings-Configuration) and [bindings DSL](Injector-Bindings-DSL) descriptions for details.
 
-Application main service with dependencies injection.
+Application main service implementation with dependencies injection. This class depends only on JEE API.
 
 ```java
+import jakarta.annotation.PostConstruct;
+import jakarta.annotation.PreDestroy;
+import jakarta.ejb.Asynchronous;
+import jakarta.ejb.Schedule;
+import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 
+@ApplicationScoped
 public class MainService implements IMainService {
 	private final IWorkerService worker;
 
@@ -54,9 +60,23 @@ public class MainService implements IMainService {
 		this.worker = worker;
 	}
 
-	public void run(Object... arguments) {
+	@PostConstruct
+	private void postConstruct() { }
+
+	@PreDestroy
+	private void preDestroy() { }
+
+	public void execute(Object... arguments) {
+		process();
+	}
+
+	@Asynchronous
+	public void process() {
 		worker.process();
 	}
+
+	@Schedule(minute = "30", hour = "4")
+	private void timer() { }
 }	
 ```
 

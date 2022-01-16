@@ -2,10 +2,6 @@ Remote access to business methods via HTTP-RMI protocol.
 
 ```xml
 <web-app>
-	<listener>
-		<listener-class>js.tiny.container.servlet.TinyContainer</listener-class>
-	</listener>
-
 	<servlet>
 		<servlet-name>rmi-servlet</servlet-name>
 		<servlet-class>js.tiny.container.net.HttpRmiServlet</servlet-class>

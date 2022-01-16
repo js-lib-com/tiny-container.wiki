@@ -37,6 +37,8 @@ public class Module extends AbstractModule {
 }
 ```
 
+See [bindings configuration](Container-Injector#Bindings-Configuration) description for details.
+
 Application main service with dependencies injection.
 
 ```java

@@ -11,11 +11,14 @@ On the other hand JEE does specifies how injection should be used, that is, how 
 ## Injection Types
 There are three basic ways to inject dependencies: field, constructor and method injection.
 
-Simple, not qualified field injection:
+Here is a simple, not qualified field injection.
+
 ```java
 @Inject
 private ISalesDAO salesDAO;
 ```
+
+Also a field injection but qualified with a name. When binding was created, person with `developer` qualifier was linked to a developer class.
 
 ```java
 @Inject
@@ -23,10 +26,23 @@ private ISalesDAO salesDAO;
 private IPerson developer;
 ```
 
+If instance to inject has life span narrower that target instance we need to inject a provider, instead of direct instance injection. 
+
+In sample code below shopping cart has [@SessionScoped](Session-Scoped-Annotation). When using shopping cart on `buyBook` business method, we first get the instance from provider. Container injector knows to retrieve the right instance for current HTTP session.
+
 ```java
-@Inject
-private Provider<ShoppingCart> shoppingCardProvider;
+@ApplicationScoped
+public class Service {
+	@Inject
+	private Provider<ShoppingCart> shoppingCardProvider;
+
+	public void buyBook(String ISBN) {
+		shoppingCartProvider.get().addBook(ISBN);
+	}
+}
 ```
+
+Constructor injection is the recommended way to inject dependencies. It has the clear advantage of using immutable state.
 
 ```java
 @ApplicationScoped
@@ -39,6 +55,8 @@ public class Service {
 	}
 }
 ```
+
+A less common injection method is to use a setter method. This may allow for some custom processing.
 
 ```java
 @ApplicationScoped
@@ -252,3 +270,5 @@ Compile dependencies are resolved by [j(s) JEE API](https://github.com/js-lib-co
 ---
 
 - [Injector Bindings DSL](Injector-Bindings-DSL)
+
+Last updated 1/16/2022.

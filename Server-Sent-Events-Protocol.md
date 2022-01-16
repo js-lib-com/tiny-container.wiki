@@ -12,9 +12,9 @@ This library implementation imposes couple constrains as described by below gram
 ```bnf
 event-stream = *event
 event = event-field data-field [retry-field] CRLF
-event-field = "event" ":" &lt; event qualified class name &gt; CRLF
-data-field = "data" ":" &lt; json encoded event instance &gt; CRLF
-retry-field = "retry" ":" &lt; retry timeout in milliseconds &gt; CRLF
+event-field = "event" ":" < event qualified class name > CRLF
+data-field = "data" ":" < json encoded event instance > CRLF
+retry-field = "retry" ":" < retry timeout in milliseconds > CRLF
 ```
 Here are listed this library constrains compared with W3C grammar:
 | Container Constraints | W3C Grammar |

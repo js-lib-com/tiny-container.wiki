@@ -67,10 +67,10 @@ Attributes with class values can use shorthand notation if `package` attribute i
 - com.bussines.impl.CasualGreetings
 - jakarta.enterprise.context.ApplicationScoped
 
-For embedded containers there is the option to declare the bindings from above XML descriptor, using a configuration module. This method has the clear advantage of types checked by compiler but it add a dependency on [j(s) Injector API](https://github.com/js-lib-com/api/wiki/Injector-API), which is not part of JEE. Anyway, embedded container application already depends on non standard [j(s) Embedded Container API](https://github.com/js-lib-com/api/wiki/Embedded-Container-API), that could not be avoided.
+For embedded containers there is the option to declare the bindings from above XML descriptor, using a configuration module. This method has the clear advantage of types checked by compiler but it add a dependency on [j(s) Injector API](https://github.com/js-lib-com/api/wiki/Injector-API), which is not part of JEE.
 
 ```java
-import js.injector.AbstractModule;
+import js.injector.AbstractModule; // defined by j(s) Injector API
 import jakarta.enterprise.context.ApplicationScoped;
 
 public class Module extends AbstractModule {
@@ -81,13 +81,16 @@ public class Module extends AbstractModule {
 }
 ```
 
+Anyway, embedded container application already depends on non standard [j(s) Embedded Container API](https://github.com/js-lib-com/api/wiki/Embedded-Container-API), that could not be avoided.
+
+To create a container using configuration modules one should provide module instances when create container. More that a single module instance are supported.
+
 ```java
-import js.embedded.container.EmbeddedContainer;
+import js.embedded.container.EmbeddedContainer; // defined by j(s) Embedded Container API
 
 public class Bootstrap {
 	public static void main(String... args) throws Exception {
 		try (EmbeddedContainer container = EmbeddedContainer.create(new Module())) {
-			container.getInstance(MainService.class).exec();
 		}
 	}
 }

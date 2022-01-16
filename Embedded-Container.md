@@ -107,10 +107,6 @@ See [Bindings Configuration](Container-Injector#Bindings-Configuration) for bind
 ## Project Integration
 Embedded container is provided by `tiny-core` that need to be included into project runtime dependencies. 
 
-Bootstrap and injector configuration modules depends for compilation on [j(s) Embedded Container](https://github.com/js-lib-com/api/wiki/Embedded-Container-API), respective [j(s) Injector](https://github.com/js-lib-com/api/wiki/Injector-API) APIs, both included by container core.
-
-Compile dependencies for business classes are resolved by [j(s) JEE API](https://github.com/js-lib-com/api/wiki/JEE-API) library that is also included by container core. Business classes may have third party dependencies.
-
 ```xml
 <dependency>
 	<groupId>com.js-lib</groupId>
@@ -119,3 +115,7 @@ Compile dependencies for business classes are resolved by [j(s) JEE API](https:/
 	<scope>runtime</scope>
 </dependency>
 ```
+
+Bootstrap and injector configuration modules depends for compilation on [j(s) Embedded Container](https://github.com/js-lib-com/api/wiki/Embedded-Container-API), respective [j(s) Injector](https://github.com/js-lib-com/api/wiki/Injector-API) APIs, both included by container core.
+
+Compile dependencies for business classes are resolved by [j(s) JEE API](https://github.com/js-lib-com/api/wiki/JEE-API) library that is also included by container core. Business classes may have third party dependencies.

@@ -4,7 +4,7 @@ Tiny Container is well suited to be embedded into standalone applications that r
 An application using embedded container has three major components:
 - bootstrap class
 - injection configuration module(s)
-- business classes 
+- business interfaces and implementation classes
 
 Only bootstrap and configuration module(s) have dependencies on non standard JEE APIs. A full functional application can be created with business classes depending only JEE API. 
 

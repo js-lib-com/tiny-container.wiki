@@ -1,4 +1,4 @@
-Tiny Container is well suited to be embedded into standalone applications that run in Java SE environment. Because it is so small it can be distributed in application archive. 
+Tiny Container is well suited to be embedded into standalone applications that run in Java SE environment. Because it is so small it can be distributed in application archive. And because is highly modular application should include only used container services.
 
 ## Application Anatomy
 An application using embedded container has three major components:

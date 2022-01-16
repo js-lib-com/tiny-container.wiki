@@ -171,6 +171,33 @@ public class Service {
 ```
 
 ## Life Cycle
+Instances created by container injector has managed life cycle. Scoped instances has full life cycle managed - both instance construction and destruction, whereas instances without scope has only construction and are garbage collected when no longer used.
+
+To give business logic the chance to integrate custom logic there are two life cycle callbacks, defined with annotations:
+- [@PostContruct](PostConstruct-Annotation) - invoked when scoped instance is newly created, but not when reused from cache,
+- [@PreDestroy](PreDestroy-Annotation) - invoked just after instance removed from provider cache, becoming candidate for garbage collector.
+
+```java
+@ApplicationScoped
+public class Service {
+	@PostConstruct
+	private void postConstruct() {}
+
+	@PreDestroy
+	private void preDestroy() {}
+}
+```
+
+In sample code, Task class has no scoped annotation and its binding does not define a scope. Therefore it can have only @PostConstruct callback. @PreDestroy callback, if declared, is silently ignored.
+
+```java
+public class Task {
+	@PostConstruct
+	private void postConstruct() {}
+}
+```
+
+Usually, life cycle callbacks are used to initialize instance state and to acquire and release resources. See [Life Cycle](Life-Cycle-Service) service description.
 
 ## Project Integration
 Injector implementation is loaded by container as Java service and should be provided at runtime. 

@@ -137,15 +137,55 @@ To create an instance, injector needs a constructor. If there is no constructor 
 
 The rule of thumbs is to use the constructor marked with `@Inject` annotation or the default - zero parameters constructor.
 
-If there is at least one constructor but none annotated or default container injector throws `js.injector.ProvisionException`.
-
-Also, the same exception is thrown if there are multiple constructors annotated.
+In below case, constructor marked with `@Inject` annotation is chosen for instance creation, even if there is default constructor explicitly defined.
 
 ```java
-public class Service {
-	@Inject public Service(String name) {}
+public class Task {
+	public Task() {}
 
-	@Inject public Service(Properties properties) {}
+	@Inject
+	public Task(String name) {}
+
+	public Task(Properties properties) {}
+}
+```
+
+In sample code, `Task` class have multiple constructors but none annotated. In this case the default one is used for instance creation.
+
+```java
+public class Task {
+	public Task() {}
+
+	public Task(String name) {}
+
+	public Task(Properties properties) {}
+}
+```
+
+Although below `Task` class has no explicit constructor defined, it is valid because compiler takes care to synthesize the default constructor.
+
+```java
+public class Task {
+}
+```
+
+If there is at least one constructor but none annotated or default, container injector throws `js.injector.ProvisionException`.
+
+```java
+public class Task {
+	public Task(String name) {}
+}
+```
+
+Also, the same exception is thrown if there are multiple constructors marked with `@Inject` annotation.
+
+```java
+public class Task {
+	@Inject
+	public Task(String name) {}
+
+	@Inject 
+	public Task(Properties properties) {}
 }
 ```
 

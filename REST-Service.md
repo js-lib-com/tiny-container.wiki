@@ -1,6 +1,23 @@
 REST access to business services based on JAX-RS annotations. This module implementations a subset of the [JSR 370](https://jcp.org/en/jsr/detail?id=370) specification, but still useable in production. 
 
 ```xml
+<web-app>
+	<servlet>
+		<servlet-name>rest-servlet</servlet-name>
+		<servlet-class>js.tiny.container.rest.RestServlet</servlet-class>
+		<load-on-startup>1</load-on-startup>
+	</servlet>
+	...
+	<servlet-mapping>
+		<servlet-name>rest-servlet</servlet-name>
+		<url-pattern>/rest/*</url-pattern>
+	</servlet-mapping>
+</web-app>    
+```
+## Project Integration
+REST service is provided by `tiny-rest` module that need to be included into project runtime dependencies.
+
+```xml
 <dependency>
 	<groupId>com.js-lib</groupId>
 	<artifactId>tiny-rest</artifactId>
@@ -8,9 +25,3 @@ REST access to business services based on JAX-RS annotations. This module implem
 	<scope>provided</scope>
 </dependency>
 ```
-
----
-
-- [Modules](Modules)
-- [Container Architecture](Container-Architecture)
-- [Home](Home)

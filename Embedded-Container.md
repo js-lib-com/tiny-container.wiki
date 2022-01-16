@@ -87,7 +87,7 @@ If one prefers to use declarative alternative to define injector bindings, shoul
 public class Main {
 	public static void main(String... arguments) {
 		try (EmbeddedContainer container = EmbeddedContainer.create()) {
-			container.getInstance(MainService.class).execute();
+			container.getInstance(IMainService.class).execute();
 		}
 	}
 }	
@@ -97,8 +97,8 @@ Here is the application descriptor declaring the same bindings as above configur
 
 ```xml
 <app package="com.business">
-	<bindings bind="MainService" />
-	<bindings bind="AppService" />
+	<bindings bind="IMainService" to="impl.MainService" />
+	<bindings bind="IWorkerService" to="impl.WorkerService" />
 </app>
 ```
 

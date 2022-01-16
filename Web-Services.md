@@ -33,17 +33,6 @@ public class Application {
 
 Of course injector binding should be defined into injector configuration module. Since application class is already annotated with `@ApplicationScoped` there is no the need to declare scope using `in` attribute on binding expression.
 
-```java
-public class Module extends AbstractModule {
-	@Override
-	protected void configure() {
-		bind(Application.class);
-	}
-}
-```
-
-The same goes for injector configuration using XML descriptor - see Injector Bindings for details.
-
 ```xml
 <app package="com.business.service">
 	<binding bind="Application" />

@@ -54,31 +54,20 @@ public class Service {
 ## Bindings Configuration
 There are two options for injector bindings declaration: declarative via XML descriptor and imperative using module classes, but both uses exact the same attributes set. See [Injector Bindings DSL](Injector-Bindings-DSL) for attributes description.
 
+Since it does not add non-standard dependencies XML descriptor file is the preferred way. Tiny Container searches for a hard coded file `/app.xml` in application resources root. On web applications it must be deployed on `WEB-INF/app.xml`. A binding XML element - direct child to root element, is used to declare an injector binding. All XML attributes are mapped one-to-one to bindings DSL attributes.
+
 ```xml
 <app package="com.bussines">
 	<binding bind="IGreetings" named="casual" to="impl.CasualGreetings" in="ApplicationScoped" />
 </app>
 ```
 
-Attributes with class values can use shorthand notation if `package` attribute is provided. Also scoped annotations can use simple name. Container performs a descriptor preprocessing resolving class qualified names. After preprocessing, class attributes from sample become:
+Attributes with class values can use shorthand notation if `package` attribute is provided. Also scoped annotations can use simple class name. Container performs a descriptor preprocessing resolving class qualified names. After preprocessing, class attributes from sample become:
 - com.bussines.IGreetings
 - com.bussines.impl.CasualGreetings
 - jakarta.enterprise.context.ApplicationScoped
 
-
-```java
-import js.embedded.container.EmbeddedContainer;
-
-public class Bootstrap {
-	public static void main(String... args) throws Exception {
-		try (EmbeddedContainer container = EmbeddedContainer.create("app.xml")) {
-			container.getInstance(MainService.class).exec();
-		}
-	}
-}
-```
-
-The same binding declaration using configuration module.
+For embedded containers there is the option to declare the bindings from above XML descriptor, using a configuration module. This method has the clear advantage of types checked by compiler but it add a dependency on [j(s) Injector API](https://github.com/js-lib-com/api/wiki/Injector-API).
 
 ```java
 import js.injector.AbstractModule;

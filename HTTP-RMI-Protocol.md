@@ -1,4 +1,4 @@
-This package implements a lite version of remote method invocation using HTTP for transport. Also provides support logic for W3C Server-Sent Events. Using HTTP for transport is a natural choice. HTTP is a lingua franca; it passes through firewalls and proxies and is hard to imagine a network that does not allow this protocol to go out.
+This document describe remote method invocation using HTTP for transport. Using HTTP for transport is a natural choice. HTTP is a lingua franca; it passes through firewalls and proxies and is hard to imagine a network that does not allow this protocol to go out.
 
 ## HTTP-RMI, Hyper Text Remote Invocation Protocol
 HTTP-RMI is a remote method invocation protocol using HTTP as transport. This package provides server side incoming requests handler, see {@link js.tiny.container.net.HttpRmiServlet}; usually a HTTP-RMI request uses _rmi_ extension. HTTP-RMI can be used to connect JavaScript client logic via AJAX requests. Also using this library one can connect two Java processes via the same HTTP-RMI protocol. Anyway, because it is a text protocol ending points language is not really relevant.
@@ -358,3 +358,5 @@ Note that this solution is subject to same origin constrain and is usable with s
  xhr.setRequestHeader("Content-Type", "application/json; charset=UTF-8");
  xhr.send(JSON.stringify([ 47.1569, 27.5903 ]));
 ```
+
+Last updated 1/16/2022.

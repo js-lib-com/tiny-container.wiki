@@ -1,6 +1,12 @@
-Tiny Container is primarily designed for back end business services consumed by smart clients like mobile and PWA applications. Clients connect to business services via agreed protocols. Current container version has built-in support for two protocols:
+Tiny Container is primarily designed for back end business services consumed by smart clients like mobile and PWA applications. Clients connect to business services via agreed protocols. Current container version has built-in support next protocols:
 - HTTP-RMI
 - REST
+- Web Sockets
+
+By far the most common data format is JSON but by no means is limited to; there is support for all common web formats...
+
+Server-Sent Events
+
  
 
 ```xml

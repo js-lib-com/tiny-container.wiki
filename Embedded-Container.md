@@ -26,6 +26,8 @@ public class Bootstrap {
 
 Configuration module - or modules since multiple modules are supported, are in charge with injection binding definitions. Modules depend on [j(s) Injector API](https://github.com/js-lib-com/api/wiki/Injector-API).
 
+Multiple modules can be created into implementation packages, to keep things structured and implementation classes hidden on their packages. 
+
 ```java
 import js.injector.AbstractModule; // defined by j(s) Injector API
 

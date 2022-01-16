@@ -116,7 +116,7 @@ Embedded container is provided by `tiny-core` that need to be included into proj
 </dependency>
 ```
 
-Depending on container services used by business implementation we may need to include service modules too. For example, in our case study we need to add modules for asynchronous and timer services.
+Depending on container services used by business implementation we may need to include service modules too. For example, in our case study we need to add runtime dependencies for asynchronous and timer services.
 
 ```xml
 <dependency>

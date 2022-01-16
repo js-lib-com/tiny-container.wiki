@@ -152,7 +152,7 @@ public class Service {
 ## State Initialization
 Developer must be aware that field injection occurs after instance creation - hence constructor execution, but before any method invocation, including [@PostConstruct](PostConstruct-Annotation) life cycle callback. This is indeed true for all types of injections, not only dependencies, like [resource](Resource-Injection-Service) and [context parameter](Context-Parameter-Service) injection. 
 
-As a consequence constructor cannot use the fields designated for injection; the canonical way to initialize instance state is the use the post-construct callback.
+As a consequence constructor cannot use the fields designated for injection.
 
 ```java
 public class Service {
@@ -169,6 +169,8 @@ public class Service {
 	}
 }
 ```
+
+The canonical way to initialize instance state is the use the post-construct life cycle callback. Note that post-construction is performed for all instances created by injector, with or without scope.
 
 ## Life Cycle
 Instances created by container injector has managed life cycle. Scoped instances has full life cycle managed - both instance construction and destruction, whereas instances without scope has only construction and are garbage collected when no longer used.
@@ -188,7 +190,7 @@ public class Service {
 }
 ```
 
-In sample code, Task class has no scoped annotation and its binding does not define a scope. Therefore it can have only `@PostConstruct` callback. If declared, `@PreDestroy` callback is silently ignored.
+In sample code, Task class has no scoped annotation and its binding does not define a scope. Therefore it can have only `post-construct lie cycle callback. If declared, pre-destroy callback is silently ignored.
 
 ```java
 public class Task {

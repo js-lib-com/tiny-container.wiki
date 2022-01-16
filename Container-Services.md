@@ -15,6 +15,6 @@ Tiny Container is highly modular, its architecture resembling micro-kernel patte
 | [Security](Security-Service) | Declarative, roles based, access authorization to application resources. |
 | [Timer](Timer-Service) | Timer services, both declarative calendar based and fixed period or timeout values. |
 | [Transaction](Transaction-Service) | Declarative transactions, both mutable and immutable. |
-| [Web](Web-Service) | Java Servlet and HTTP-RMI remote access to business services. |
+| [Web](Web-Service) | Java Servlet integration with Tiny Container services. |
 
 Last updated 1/10/2022.

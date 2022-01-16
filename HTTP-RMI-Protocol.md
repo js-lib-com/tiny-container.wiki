@@ -195,92 +195,71 @@ Lets say on context <em>http://services.bbnet.ro</em> we have deployed `js.bbnet
  }
 ```
 
-On client side, in order to create the Java Proxy instance of the remote service we need the service interface. There are two
-means to invoke the service method, asynchronously or not, and we need to provide user code from client with both methods. Is
-obvious that the overload with <code>callback</code> parameter is executed asynchronously. Note that the
-<code>callback</code> parameter, if present, should be the last.
+On client side, in order to create the Java Proxy instance of the remote service we need the service interface. There are two means to invoke the service method, asynchronously or not, and we need to provide user code from client with both methods. Is obvious that the overload with `callback` parameter is executed asynchronously. Note that the `callback` parameter, if present, should be the last.
 
-<pre>
+```java
 package js.bbnet.service;
 
 public interface WeatherService {
 	Weather getCurrentWeather(double latitude, double longitude);
 
-	void getCurrentWeather(double latitude, double longitude, Callback&lt;Weather&gt; callback);
+	void getCurrentWeather(double latitude, double longitude, Callback<Weather> callback);
 }
-</pre>
+```
 
-Now, the logic from client can create its own service interface, as above - but be aware to respect the original package even
-if not part of client code base package root. Anyway, it is a good practice for service implementor to provide the interface,
-transport objects and service specific exceptions, if any declared by remote method signature. In order to avoid conflict
-with its own local interface service implementation uses a service provider package. By convention service provider package
-is a sub-package of service interface package, with the name <code>client</code>. Please note the package name from below
+Now, the logic from client can create its own service interface, as above - but be aware to respect the original package even if not part of client code base package root. Anyway, it is a good practice for service implementor to provide the interface, transport objects and service specific exceptions, if any declared by remote method signature. In order to avoid conflict with its own local interface service implementation uses a service provider package. By convention service provider package is a sub-package of service interface package, with the name `client`. Please note the package name from below
 sample code.
 
-<pre>
+```java
  package js.bbnet.service.client;
  
  public interface WeatherService {
      Weather getCurrentWeather(double latitude, double longitude);
      
-     void getCurrentWeather(double latitude, double longitude, Callback&lt;Weather&gt; callback);
+     void getCurrentWeather(double latitude, double longitude, Callback<Weather> callback);
  }
  . . .
  public class Weather {
  }
-</pre>
+```
 
-Above service interface and transport object class is archived and distributed by service manufacturer. Client code needs
-only to include the JAR in its class path. This solution is not only convenient but it solves parameters oder limitation -
-HTTP-RMI protocol transport method parameters ordered by position and is client code responsibility to ensure order and types
-correctness.
+Above service interface and transport object class is archived and distributed by service manufacturer. Client code needs only to include the JAR in its class path. This solution is not only convenient but it solves parameters oder limitation - HTTP-RMI protocol transport method parameters ordered by position and is client code responsibility to ensure order and types correctness.
 
-<h4>Synchronous Mode</h4> Usually, HTTP-RMI transactions are executed asynchronous in a separated execution thread; actually
-current implementation uses {@link js.lang.AsyncTask}. If remote method does return value caller should provide a callback to
-get it.
+## Synchronous Mode 
+Usually, HTTP-RMI transactions are executed asynchronous in a separated execution thread; actually current implementation uses {@link js.lang.AsyncTask}. If remote method does return value caller should provide a callback to get it.
 
-<pre>
+```java
 service.getCurrentWeather(47.1569, 27.5903, new Callback(Weather) {
 	void handle(Weather weather) {
 		// handle remote method returned value
 	}
 });
-</pre>
+```
 
-This asynchronous usage pattern may not be desirable if caller should invoke a number of remote methods in sequence like in
-snippet below.
+This asynchronous usage pattern may not be desirable if caller should invoke a number of remote methods in sequence like in snippet below.
 
-<pre>
+```java
 DirtyFiles dirtyFiles = buildManager.getDirtyFiles(productionDir);
 buildManager.synchronize(productionDir, dirtyFiles);
-</pre>
+```
 
-For such cases HTTP-RMI supports synchronous mode, auto-magically enabled when remote method does return value and callback
-is not supplied on remote invocation. There is no way to enable synchronous mode for a void remote method; workaround is to
-change remote method signature to return a boolean always true. Caller should be aware that synchronous mode blocks caller
-execution thread till remote method execution completes.
+For such cases HTTP-RMI supports synchronous mode, auto-magically enabled when remote method does return value and callback is not supplied on remote invocation. There is no way to enable synchronous mode for a void remote method; workaround is to change remote method signature to return a boolean always true. Caller should be aware that synchronous mode blocks caller execution thread till remote method execution completes.
 
-<h4>Exception Handling</h4> HTTP-RMI is inherently complex and bad things can happen on caller machine, networking or remote
-machine. Local failing conditions are somewhat under caller control and is free to handle local generated exception as may
-consider. Networking problems rise {@link java.io.IOException}. Server side exception are propagated to client using
-{@link js.rmi.RemoteException}. Processing rule is simple: if remote service interface declare an exception this client
-implementation will propagate it to the caller. Otherwise throws unchecked {@link js.rmi.RmiException}.
+## Exception Handling
+HTTP-RMI is inherently complex and bad things can happen on caller machine, networking or remote machine. Local failing conditions are somewhat under caller control and is free to handle local generated exception as may consider. Networking problems rise {@link java.io.IOException}. Server side exception are propagated to client using {@link js.rmi.RemoteException}. Processing rule is simple: if remote service interface declare an exception this client implementation will propagate it to the caller. Otherwise throws unchecked {@link js.rmi.RmiException}.
 
-<pre>
+```java
 try {
 	service.method();
 } catch (ServiceException exception) {
 	// handle service checked exception
 }
-</pre>
+```
 
-For asynchronous calls things are a little more complicated. Due to asynchronous execution in a separated thread is not
-possible to simple catch remote invocation exception. Anyway, if one found himself in a desperate need to catch remote
-exceptions for a particular method only there is an work around: call remote method synchronously and wraps into
-{@link js.lang.AsyncTask}.
+For asynchronous calls things are a little more complicated. Due to asynchronous execution in a separated thread is not possible to simple catch remote invocation exception. Anyway, if one found himself in a desperate need to catch remote exceptions for a particular method only there is an work around: call remote method synchronously and wraps into {@link js.lang.AsyncTask}.
 
-<pre>
-AsyncTask&lt;Object&gt; task = new AsyncTask&lt;Object&gt;() {
+```java
+AsyncTask<Object> task = new AsyncTask<Object>() {
 	protected Object execute() throws Throwable {
 		try {
 			service.method();
@@ -290,27 +269,20 @@ AsyncTask&lt;Object&gt; task = new AsyncTask&lt;Object&gt;() {
 	}
 };
 task.start();
-</pre>
+```
 
-Above solution may be of help only when a specific exception handling for a particular remote method is desired. For
-application global asynchronous exception handling one can use {@link js.lang.AsyncExceptionListener}.
+Above solution may be of help only when a specific exception handling for a particular remote method is desired. For application global asynchronous exception handling one can use {@link js.lang.AsyncExceptionListener}.
 
-<h4>Business Exception Handling</h4> Business exceptions are constrains imposed by business logic that cannot be enforced on
-client. Under normal conditions data is validated by client logic and reach the server side normalized. Anyway, there may be
-complex business constrains between data items, data that is persisted on server. In order to avoid server communication
-delays and adding complexity to client data validation logic, this library uses {@link js.rmi.BusinessException} to signal a
+## Business Exception Handling
+Business exceptions are constrains imposed by business logic that cannot be enforced on client. Under normal conditions data is validated by client logic and reach the server side normalized. Anyway, there may be complex business constrains between data items, data that is persisted on server. In order to avoid server communication delays and adding complexity to client data validation logic, this library uses {@link js.rmi.BusinessException} to signal a
 constrain is not fulfilled. Client side logic will display an alert based on business exception error code.
-<p>
-Business exception instance is sent back to client code with HTTP status code 400 - HttpServletResponse.SC_BAD_REQUEST and
-JSON serialization. For sample code see above <em>Exception Handling</em> replacing <em>ServiceException</em> with
-<em>BusinessException</em>.
 
-<h3>Java HttpURLConnection Client</h3> For Java applications that does not benefit from j(s)-lib Server library one can write
-an HTTP-RMI client using raw HTTP connection class supplied by JRE. A simplified sample code is listed below. Note that
-implementation should take care of parameters proper types and order and that parameters list are always an array, even if
-with a single item. Also it should handle returned value, including exceptions.
+Business exception instance is sent back to client code with HTTP status code 400 - HttpServletResponse.SC_BAD_REQUEST and JSON serialization. For sample code see above `Exception Handling` replacing `ServiceException` with `BusinessException`.
 
-<pre>
+## Java HttpURLConnection Client
+For Java applications that does not benefit from j(s)-lib Server library one can write an HTTP-RMI client using raw HTTP connection class supplied by JRE. A simplified sample code is listed below. Note that implementation should take care of parameters proper types and order and that parameters list are always an array, even if with a single item. Also it should handle returned value, including exceptions.
+
+```java
 URL request = new URL("http://services.bbnet.ro/js/bbnet/services/WeatherService/getCurrentWeather.rmi");
 HttpURLConnection connection = (HttpURLConnection) request.openConnection();
 connection.setRequestProperty("Content-Type", "application/json;charset=UTF-8");
@@ -337,17 +309,14 @@ case 500:
 	break;
 default:
 }
-</pre>
+```
 
-There is an implementation issue related to HttpURLConnection response handling. First we need to retrieve HTTP response
-status code using connection.getResponseCode(). At this point HttpURLConnection perform the actual HTTP transaction: send
-request, wait for response and parse headers and prepare body for access via a stream. Now, if status code is 200 HTTP
-response body is accessed via connection.getInputStream(); for all other codes uses instead connection.getErrorStream().
-Trying to use connection.getInputStream() when status code is not 200 will rise IOException.
+There is an implementation issue related to HttpURLConnection response handling. First we need to retrieve HTTP response status code using connection.getResponseCode(). At this point HttpURLConnection perform the actual HTTP transaction: send request, wait for response and parse headers and prepare body for access via a stream. Now, if status code is 200 HTTP response body is accessed via connection.getInputStream(); for all other codes uses instead connection.getErrorStream(). Trying to use connection.getInputStream() when status code is not 200 will rise IOException.
 
-<h4>HTTP-RMI JavaScript Client</h4> This HTTP-RMI client uses j(s)-lib Client library. . . .
+## HTTP-RMI JavaScript Client
+This HTTP-RMI client uses j(s)-lib Client library. . . .
 
-<pre>
+```javascript
  js.bbnet.services.WeatherService = {
      _REMOTE_CONTEXT_URL: "http://services.bbnet.ro/",
      
@@ -361,26 +330,23 @@ Trying to use connection.getInputStream() when status code is not 200 will rise 
          rmi.exec(__callback__, __scope__);
      }
  };
-</pre>
+```
 
-<pre>
+```javascript
  js.bbnet.services.WeatherService.getCurrentWeather(47.1569, 27.5903, function(weather) {
      weatherView.setObject(weather);
  }, this);
-</pre>
+```
 
-<h4>JavaScript W3C XHLHttpRequest Client</h4> Consuming remote services via HTTP-RMI using W3C XMLHttpRequest is standard:
-create XHR instance, register event listener, open, set request headers and send. When used as HTTP-RMI client there are
-couple issues to note:
-<ul>
-<li>HTTP method is always POST
-<li>URL to open is fully qualified, that is, contains remote application context
-<li>Remote method actual arguments are encoded into request body using specified content type
-</ul>
-Note that this solution is subject to same origin constrain and is usable with servers configured with CORS or from Smart TVs
-application based on JavaScript where cross domain requests are allowed.
+## JavaScript W3C XHLHttpRequest Client
+Consuming remote services via HTTP-RMI using W3C XMLHttpRequest is standard: create XHR instance, register event listener, open, set request headers and send. When used as HTTP-RMI client there are couple issues to note:
+- HTTP method is always POST
+- URL to open is fully qualified, that is, contains remote application context
+- Remote method actual arguments are encoded into request body using specified content type
 
-<pre>
+Note that this solution is subject to same origin constrain and is usable with servers configured with CORS or from Smart TVs application based on JavaScript where cross domain requests are allowed.
+
+```javascript
  var xhr = new XMLHttpRequest();
  xhr.onreadystatechange = function() {
      if(xhr.readyState == 4) {
@@ -391,4 +357,4 @@ application based on JavaScript where cross domain requests are allowed.
  xhr.open("POST", "http://services.bbnet.ro/js/bbnet/services/WeatherService/getCurrentWeather.rmi", true);
  xhr.setRequestHeader("Content-Type", "application/json; charset=UTF-8");
  xhr.send(JSON.stringify([ 47.1569, 27.5903 ]));
-</pre>
+```

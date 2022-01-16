@@ -1,9 +1,11 @@
-Standalone application with embedded container.
+Tiny Container is well suited to be embedded into standalone applications that run in Java SE environment. Because it is so small it can be distributed in application archive. 
+
+## Application Anatomy
 
 ```java
 import js.embedded.container.EmbeddedContainer;
 
-public class Main {
+public class Bootstrap {
 	public static void main(String... arguments) {
 		try (EmbeddedContainer container = EmbeddedContainer.create(new Module())) {
 			container.getInstance(MainService.class).execute();
@@ -12,26 +14,31 @@ public class Main {
 }	
 ```
 
+Application main service with dependencies injection.
+
 ```java
 import jakarta.inject.Inject;
 
 public class MainService {
-	private final AppService service;
+	private final WorkerService worker;
 
 	@Inject
-	private Main(AppService service) {
-		this.service = service;
+	private Main(WorkerService worker) {
+		this.worker = worker;
 	}
 
 	public void execute() {
-		service.process();
+		worker.process();
 	}
 }	
 ```
 
+Configuration module for bindings definition.
+
 ```java
+import js.injector.AbstractModule;
+
 public class Module extends AbstractModule {
-	@Override
 	protected void configure() {
 		bind(MainService.class);
 		bind(AppService.class);

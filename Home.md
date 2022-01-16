@@ -81,40 +81,7 @@ public class Main {
 }	
 ```
 
-Unfortunately console applications have a dependency on non Java standard API: `import js.embedded.container.EmbeddedContainer;`, that cannot be avoided. But is the only one and, anyway, is not a dependency on Tiny Container; specific container implementation is loaded as a Java service. 
-
-And if this dependency really bother one can confine it only on application bootstrap class, by splitting above main class in two.
-
-```java
-import js.embedded.container.EmbeddedContainer;
-
-public class Main {
-	public static void main(String... arguments) {
-		try (EmbeddedContainer container = EmbeddedContainer.create(new Module())) {
-			container.getInstance(MainService.class).execute();
-		}
-	}
-}	
-```
-
-Separated main service without any non standard dependency.
-
-```java
-import jakarta.inject.Inject;
-
-public class MainService {
-	private final AppService service;
-
-	@Inject
-	private Main(AppService service) {
-		this.service = service;
-	}
-
-	public void execute() {
-		service.process();
-	}
-}	
-```
+See [Embedded Container](Embedded-Container) for an application sample.
 
 ## Services Modularity
 Tiny Container intercepts client requests for business services adding configured container services. Except for very few built-in services, all container services are provided by extension modules that can be included on application dependencies list only when needed. Container service modules are loaded at runtime with standard Java service loader.

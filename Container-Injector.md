@@ -133,8 +133,23 @@ bind(Service.class).in(ApplicationScoped.class);
 Binding configuration overrides type level scoped annotation. If bound type has already scoped annotation, binding scope takes precedence. 
 
 ## Instance Constructor
-If there are multiple constructors container injector need to decide which one to use for instance creation.
+To create an instance, injector needs a constructor. If there is no constructor defined compiler synthesize a default one. If there are multiple constructors container injector need to decide which one to use.
 
+The rule of thumbs is to use the constructor marked with `@Inject` annotation or the default - zero parameters constructor.
+
+If there is at least one constructor but none annotated or default container injector throws `js.injector.ProvisionException`.
+
+Also, the same exception is thrown if there are multiple constructors annotated.
+
+```java
+public class Service {
+	@Inject public Service(String name) {}
+
+	@Inject public Service(Properties properties) {}
+}
+```
+
+## State Initialization
 Developer must be aware that field injection occurs after instance creation - hence constructor execution, but before any method invocation, including [@PostConstruct](PostConstruct-Annotation) life cycle callback. This is indeed true for all types of injections, not only dependencies, like [resource](Resource-Injection-Service) and [context parameter](Context-Parameter-Service) injection. 
 
 As a consequence constructor cannot use the fields designated for injection; the canonical way to initialize instance state is the use the post-construct callback.
@@ -154,6 +169,8 @@ public class Service {
 	}
 }
 ```
+
+## Life Cycle
 
 ## Project Integration
 Injector implementation is loaded by container as Java service and should be provided at runtime. 

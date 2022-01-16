@@ -38,3 +38,27 @@ public class Module extends AbstractModule {
 	}
 }
 ```
+
+## XML Descriptor
+If one prefers to use declarative alternative to define injector bindings, should provide no arguments when create embedded container. In this case Tiny Container looks for a file `/app.xml` on application resources root. 
+
+```java
+public class Main {
+	public static void main(String... arguments) {
+		try (EmbeddedContainer container = EmbeddedContainer.create()) {
+			container.getInstance(MainService.class).execute();
+		}
+	}
+}	
+```
+
+Here is the application descriptor declaring the same bindings as above configuration module.
+
+```xml
+<app package="com.business">
+	<bindings bind="MainService" />
+	<bindings bind="AppService" />
+</app>
+```
+
+See [Bindings Configuration](Container-Injector#Bindings-Configuration) for bindings description.

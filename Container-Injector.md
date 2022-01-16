@@ -188,7 +188,7 @@ public class Service {
 }
 ```
 
-In sample code, Task class has no scoped annotation and its binding does not define a scope. Therefore it can have only @PostConstruct callback. @PreDestroy callback, if declared, is silently ignored.
+In sample code, Task class has no scoped annotation and its binding does not define a scope. Therefore it can have only `@PostConstruct` callback. If declared, `@PreDestroy` callback is silently ignored.
 
 ```java
 public class Task {

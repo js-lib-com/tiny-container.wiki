@@ -77,136 +77,113 @@ HTTP specifications does not mandate <code>Content-Type</code> header, server lo
  [{"id":1,"title":"Intelihouse","text":"Kitchen smoke sensor."}]
 ```
 
-<h4>HTTP-RMI for Remote Method with no Formal Parameters.</h4> HTTP specs does not mandate <code>Content-Length</code> header
-if there is no message body. Considering this, if the remote method about to be invoked has no formal parameters HTTP-RMI
-request is reduced to:
+## HTTP-RMI for Remote Method with no Formal Parameters.
+HTTP specs does not mandate `Content-Length` header if there is no message body. Considering this, if the remote method about to be invoked has no formal parameters HTTP-RMI request is reduced to:
 
-<pre>
+```http
  POST /app/js/bbnet/hub/PushNotificationService/reset.rmi HTTP/1.1CRLF
  CRLF
-</pre>
+```
 
-<h3>HTTP-RMI Response</h3> HTTP-RMI response convey back to client information about overall method execution state and
-method return value, if any, encoded into response body. Current implementation recognizes next response status codes:
-<ul>
-<li>200 - method executed successfully, body may contain method returned value encoded accordingly response
-<code>Content-Type</code>,
-<li>400 - business constrain broken, body contains {@link js.rmi.BusinessException} instance encoded
-<code>application/json</code>,
-<li>401 - not authorized,
-<li>403 - server understood the request but actively refuses to process it; common cause may be Tomcat filtering by remote
-address,
-<li>404 - resource not found may occur if front end HTTP server is not configured correctly or trying to use incorrect
-protocol, e.g. attempt to access securely a public method,
-<li>500 - execution fail, body contains {@link js.rmi.RemoteException} instance encoded <code>application/json</code>.
-</ul>
-Response <code>Content-Type</code> header should be set to reflect used encoding. As with request, current implementation
-uses <code>application/json</code> and <code>application/octet-stream</code>. If response content type is
-<code>application/json</code> HTTP-RMI does not use <code>Transfer-Encoding</code>, specifically does not support chunked
-transfer, so always include <code>Content-Length</code>.
+## HTTP-RMI Response
+HTTP-RMI response convey back to client information about overall method execution state and method return value, if any, encoded into response body. Current implementation recognizes next response status codes:
+- 200 - method executed successfully, body may contain method returned value encoded accordingly response `Content-Type`,
+- 400 - business constrain broken, body contains {@link js.rmi.BusinessException} instance encoded `application/json`,
+- 401 - not authorized,
+- 403 - server understood the request but actively refuses to process it; common cause may be Tomcat filtering by remote address,
+- 404 - resource not found may occur if front end HTTP server is not configured correctly or trying to use incorrect protocol, e.g. attempt to access securely a public method,
+- 500 - execution fail, body contains {@link js.rmi.RemoteException} instance encoded `application/json`.
 
-<h4>HTTP-RMI Response for Valid Return Value</h4> Method return value, in current implementation, can be sent using JSON or
-octet-stream encoding. Response status code is 200, successful execution. For streams <code>Content-Length</code> can miss in
-which case <code>Transfer-Encoding</code> is <code>chunked</code>.
+Response `Content-Type` header should be set to reflect used encoding. As with request, current implementation uses `application/json` and `application/octet-stream`. If response content type is `application/json` HTTP-RMI does not use `Transfer-Encoding`, specifically does not support chunked transfer, so always include `Content-Length`.
 
-<pre>
+## HTTP-RMI Response for Valid Return Value
+Method return value, in current implementation, can be sent using JSON or octet-stream encoding. Response status code is 200, successful execution. For streams `Content-Length` can miss in which case `Transfer-Encoding` is `chunked`.
+
+```http
  HTTP/1.1 200CRLF
  Content-Type: application/jsonCRLF
  Content-Length: 44CRLF
  CRLF
  {"id":1,"firstName":"John","lastName":"Doe"}
-</pre>
+```
 
-<pre>
+```http
  HTTP/1.1 200CRLF
  Content-Type: application/octet-streamCRLF
  Content-Length: 78CRLF
  CRLF
- &lt;stream of bytes&gt;
-</pre>
+ <stream of bytes>
+```
 
-<h4>HTTP-RMI Response for Exception</h4> If method execution fails {@link js.tiny.container.net.HttpRmiServlet} creates an
-exception transport instance, see {@link js.rmi.RemoteException}, and initialize it with target exception class name and
-message. Then sent it back to client using JSON encoding and response status code 500, server internal error.
+## HTTP-RMI Response for Exception
+If method execution fails {@link js.tiny.container.net.HttpRmiServlet} creates an exception transport instance, see {@link js.rmi.RemoteException}, and initialize it with target exception class name and message. Then sent it back to client using JSON encoding and response status code 500, server internal error.
 
-<pre>
+```http
  HTTP/1.1 500CRLF
  Content-Type: application/jsonCRLF
  Content-Length: 70CRLF
  CRLF
  {"cause":"js.db.PersistenceException","message":"Connection timeout."}
-</pre>
+```
 
-<h4>Void HTTP-RMI Response</h4> HTTP-RMI response for void methods has no <code>Content-Type</code> but
-<code>Content-Length</code> should be 0 and of course response body should be empty. HTTP specs does not strictly require
-<code>Content-Length</code> response header; if is missing client should read till server closes the connection. In order to
-help client implementation HTTP-RMI requires <code>Content-Length</code> response header even for void return values.
-Finally, response status code is 200 since it is a successful invocation.
+## Void HTTP-RMI Response
+HTTP-RMI response for void methods has no `Content-Type` but `Content-Length` should be 0 and of course response body should be empty. HTTP specs does not strictly require `Content-Length` response header; if is missing client should read till server closes the connection. In order to help client implementation HTTP-RMI requires `Content-Length` response header even for void return values. Finally, response status code is 200 since it is a successful invocation.
 
-<pre>
+```http
  HTTP/1.1 200CRLF
  Content-Length: 0CRLF
  CRLF
-</pre>
+```
 
-<h4>NULL HTTP-RMI Response</h4> NULL return value is always send back using JSON encoding and 200 response status code
-because it is a valid execution.
+## NULL HTTP-RMI Response
+NULL return value is always send back using JSON encoding and 200 response status code because it is a valid execution.
 
-<pre>
+```http
  HTTP/1.1 200CRLF
  Content-Type: application/jsonCRLF
  Content-Length: 4CRLF
  CRLF
  null
-</pre>
+```
 
-<h3>HTTP-RMI Client</h3> This section describe HTTP-RMI usage from client point of view. Here are covered only Java and
-JavaScript languages, but based on principles described here and on <em>HTTP-RMI Protocol Description</em> section porting to
-other languages should be reasonable easy.
+## HTTP-RMI Client
+This section describe HTTP-RMI usage from client point of view. Here are covered only Java and JavaScript languages, but based on principles described here and on `HTTP-RMI Protocol Description` section porting to other languages should be reasonable easy.
 
-<h4>HTTP-RMI Java Client</h4> Here is described a HTTP-RMI client running in a web application powered by j(s)-lib Server
-library. This is the most likely to be used scenario when client is written in Java language.
-<p>
-First we need to acquire a remote service instance. For this we need to know the URL of the context where service is deployed
-and uses global {@link js.tiny.container.spi.Factory}, as in snippet below. The returned instance is in fact a Java Proxy
-that implements remote service interface and delegates {@link js.net.client.HttpRmiTransactionHandler} as invocation handler.
+## HTTP-RMI Java Client
+Here is described a HTTP-RMI client running in a web application powered by j(s)-lib Server library. This is the most likely to be used scenario when client is written in Java language.
 
-<pre>
+First we need to acquire a remote service instance. For this we need to know the URL of the context where service is deployed and uses global {@link js.tiny.container.spi.Factory}, as in snippet below. The returned instance is in fact a Java Proxy that implements remote service interface and delegates {@link js.net.client.HttpRmiTransactionHandler} as invocation handler.
+
+```java
 URL implementationURL = "http://services.bbnet.ro";
 WeatherService service = Factory.getInstance(implementationURL, WeatherService.class);
-</pre>
+```
 
-Once we have service instance we simply invoke the method using language means. The actual remote invocation can occur
-synchronously, when caller thread is blocked till invocation completion.
+Once we have service instance we simply invoke the method using language means. The actual remote invocation can occur synchronously, when caller thread is blocked till invocation completion.
 
-<pre>
+```java
 Weather weather = service.getCurrentWeather(47.1569, 27.5903);
-</pre>
+```
 
-The second option is to execute it asynchronously when we provide a {@link js.lang.Callback} and return immediately. After
-remote invocation completion callback <code>handle</code> method is executed.
+The second option is to execute it asynchronously when we provide a {@link js.lang.Callback} and return immediately. After remote invocation completion callback <code>handle</code> method is executed.
 
-<pre>
+```java
 service.getCurrentWeather(47.1569, 27.5903, new Callback(Weather) {
 	void handle(Weather weather) {
 	}
 });
-</pre>
+```
 
-No matter which variant caller may choose, when service method is called,
-{@link js.net.client.HttpRmiTransactionHandler#invoke(Object, java.lang.reflect.Method, Object[])} is executed. It takes care
-to create {@link js.net.client.HttpRmiTransaction} instance and delegates it for actual HTTP-RMI transaction execution. Note
-that {@link js.net.client.HttpRmiTransaction} is always synchronous. If {@link js.lang.Callback} was supplied to service
-method invocation, {@link js.net.client.HttpRmiTransactionHandler} uses {@link js.lang.AsyncTask} to wrap synchronous
+No matter which variant caller may choose, when service method is called, {@link js.net.client.HttpRmiTransactionHandler#invoke(Object, java.lang.reflect.Method, Object[])} is executed. It takes care to create {@link js.net.client.HttpRmiTransaction} instance and delegates it for actual HTTP-RMI transaction execution. Note that {@link js.net.client.HttpRmiTransaction} is always synchronous. If {@link js.lang.Callback} was supplied to service method invocation, {@link js.net.client.HttpRmiTransactionHandler} uses {@link js.lang.AsyncTask} to wrap synchronous
 {@link js.net.client.HttpRmiTransaction} execution.
 
-<h3>Remote Service Client</h3> Lets say on context <em>http://services.bbnet.ro</em> we have deployed
-<code>js.bbnet.services.WeatherService</code> service, which has its implementation, of course, on the same context.
+## Remote Service Client
+Lets say on context <em>http://services.bbnet.ro</em> we have deployed `js.bbnet.services.WeatherService` service, which has its implementation, of course, on the same context.
 
-<pre>
+```java
  package js.bbnet.service;
  
- {@literal @}Remote
+ @Remote
  public interface WeatherService {
      Weather getCurrentWeather(double latitude, double longitude);
  }
@@ -216,7 +193,7 @@ method invocation, {@link js.net.client.HttpRmiTransactionHandler} uses {@link j
          // service implementation
      }
  }
-</pre>
+```
 
 On client side, in order to create the Java Proxy instance of the remote service we need the service interface. There are two
 means to invoke the service method, asynchronously or not, and we need to provide user code from client with both methods. Is

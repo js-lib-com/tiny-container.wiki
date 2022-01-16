@@ -150,7 +150,7 @@ public class Service {
 ```
 
 ## State Initialization
-Developer must be aware that field injection occurs after instance creation - hence constructor execution, but before any method invocation, including [@PostConstruct](PostConstruct-Annotation) life cycle callback. This is indeed true for all types of injections, not only dependencies, like [resource](Resource-Injection-Service) and [context parameter](Context-Parameter-Service) injection. 
+Developer must be aware that field injection occurs after instance creation - hence constructor execution, but before any method invocation, including [@PostConstruct](PostConstruct-Annotation) life cycle callback. This is indeed true for all types of field injections, not only dependencies, like [resource](Resource-Injection-Service) and [context parameter](Context-Parameter-Service) injection. 
 
 As a consequence constructor cannot use the fields designated for injection.
 

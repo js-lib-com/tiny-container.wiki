@@ -1,17 +1,40 @@
 Tiny Container is well suited to be embedded into standalone applications that run in Java SE environment. Because it is so small it can be distributed in application archive. 
 
 ## Application Anatomy
+An application using embedded container has three major components:
+- bootstrap class
+- injection configuration module(s)
+- business classes 
+
+Only bootstrap and configuration module(s) have dependencies on non standard JEE APIs. A full functional application can be created with business classes depending only JEE API. 
+
+Bootstrap is the application starting point. It creates, configure and destroy embedded container and launch application main service. Bootstrap class depends on [j(s) Embedded Container API](https://github.com/js-lib-com/api/wiki/Embedded-Container-API).
+
+When create embedded container we need to supply injection configuration module; multiple modules are supported.
 
 ```java
-import js.embedded.container.EmbeddedContainer;
+import js.embedded.container.EmbeddedContainer; // defined by j(s) Embedded Container API
 
 public class Bootstrap {
 	public static void main(String... arguments) {
 		try (EmbeddedContainer container = EmbeddedContainer.create(new Module())) {
-			container.getInstance(MainService.class).execute();
+			container.getInstance(MainService.class).execute(arguments);
 		}
 	}
 }	
+```
+
+Configuration module - or modules since multiple modules are supported, are in charge with injection binding definitions. Modules depend on [j(s) Injector API](https://github.com/js-lib-com/api/wiki/Injector-API).
+
+```java
+import js.injector.AbstractModule; // defined by j(s) Injector API
+
+public class Module extends AbstractModule {
+	protected void configure() {
+		bind(MainService.class);
+		bind(AppService.class);
+	}
+}
 ```
 
 Application main service with dependencies injection.
@@ -27,23 +50,10 @@ public class MainService {
 		this.worker = worker;
 	}
 
-	public void execute() {
+	public void run(Object... arguments) {
 		worker.process();
 	}
 }	
-```
-
-Configuration module for bindings definition.
-
-```java
-import js.injector.AbstractModule;
-
-public class Module extends AbstractModule {
-	protected void configure() {
-		bind(MainService.class);
-		bind(AppService.class);
-	}
-}
 ```
 
 ## XML Descriptor

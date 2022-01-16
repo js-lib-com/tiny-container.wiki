@@ -8,6 +8,9 @@
   - [REST](REST-Guide)
 
 - [Embedded Container](Embedded-Container)
+  - [Application Anatomy](Embedded-Container#Application-Anatomy)
+  - [XML Descriptor](Embedded-Container#XML-Descriptor)
+  - [Project Integration](Embedded-Container#Project-Integration)
 
 - [Injector](Container-Injector)
   - [Injection Types](Container-Injector#Injection-Types)

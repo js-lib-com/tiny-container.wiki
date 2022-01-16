@@ -1,7 +1,7 @@
 This document describe remote method invocation using HTTP for transport. Using HTTP for transport is a natural choice. HTTP is a lingua franca; it passes through firewalls and proxies and is hard to imagine a network that does not allow this protocol to go out.
 
 ## HTTP-RMI, Hyper Text Remote Invocation Protocol
-HTTP-RMI is a remote method invocation protocol using HTTP as transport. This package provides server side incoming requests handler, see {@link js.tiny.container.net.HttpRmiServlet}; usually a HTTP-RMI request uses _rmi_ extension. HTTP-RMI can be used to connect JavaScript client logic via AJAX requests. Also using this library one can connect two Java processes via the same HTTP-RMI protocol. Anyway, because it is a text protocol ending points language is not really relevant.
+HTTP-RMI is a remote method invocation protocol using HTTP as transport. This package provides server side incoming requests handler; usually a HTTP-RMI request uses _rmi_ extension. HTTP-RMI can be used to connect JavaScript client logic via AJAX requests. Also using this library one can connect two Java processes via the same HTTP-RMI protocol. Anyway, because it is a text protocol ending points language is not really relevant.
 
 It uses `requestURI` to convey class and method names and HTTP message body for method parameters and returned value. Current implementation supports both objects and bytes streams for both parameters and returned value. Objects are always encoded _application/json_ and streams _application/octet-stream_.
 
@@ -88,11 +88,11 @@ HTTP specs does not mandate `Content-Length` header if there is no message body.
 ## HTTP-RMI Response
 HTTP-RMI response convey back to client information about overall method execution state and method return value, if any, encoded into response body. Current implementation recognizes next response status codes:
 - 200 - method executed successfully, body may contain method returned value encoded accordingly response `Content-Type`,
-- 400 - business constrain broken, body contains {@link js.rmi.BusinessException} instance encoded `application/json`,
+- 400 - business constrain broken, body contains `js.rmi.BusinessException` instance encoded `application/json`,
 - 401 - not authorized,
 - 403 - server understood the request but actively refuses to process it; common cause may be Tomcat filtering by remote address,
 - 404 - resource not found may occur if front end HTTP server is not configured correctly or trying to use incorrect protocol, e.g. attempt to access securely a public method,
-- 500 - execution fail, body contains {@link js.rmi.RemoteException} instance encoded `application/json`.
+- 500 - execution fail, body contains `js.rmi.RemoteException` instance encoded `application/json`.
 
 Response `Content-Type` header should be set to reflect used encoding. As with request, current implementation uses `application/json` and `application/octet-stream`. If response content type is `application/json` HTTP-RMI does not use `Transfer-Encoding`, specifically does not support chunked transfer, so always include `Content-Length`.
 
@@ -116,7 +116,7 @@ Method return value, in current implementation, can be sent using JSON or octet-
 ```
 
 ## HTTP-RMI Response for Exception
-If method execution fails {@link js.tiny.container.net.HttpRmiServlet} creates an exception transport instance, see {@link js.rmi.RemoteException}, and initialize it with target exception class name and message. Then sent it back to client using JSON encoding and response status code 500, server internal error.
+If method execution fails `js.tiny.container.net.HttpRmiServlet` creates an exception transport instance, see `js.rmi.RemoteException`, and initialize it with target exception class name and message. Then sent it back to client using JSON encoding and response status code 500, server internal error.
 
 ```http
  HTTP/1.1 500CRLF
@@ -152,7 +152,7 @@ This section describe HTTP-RMI usage from client point of view. Here are covered
 ## HTTP-RMI Java Client
 Here is described a HTTP-RMI client running in a web application powered by j(s)-lib Server library. This is the most likely to be used scenario when client is written in Java language.
 
-First we need to acquire a remote service instance. For this we need to know the URL of the context where service is deployed and uses global {@link js.tiny.container.spi.Factory}, as in snippet below. The returned instance is in fact a Java Proxy that implements remote service interface and delegates {@link js.net.client.HttpRmiTransactionHandler} as invocation handler.
+First we need to acquire a remote service instance. For this we need to know the URL of the context where service is deployed and uses global factory, as in snippet below. The returned instance is in fact a Java Proxy that implements remote service interface and delegates `js.net.client.HttpRmiTransactionHandler` as invocation handler.
 
 ```java
 URL implementationURL = "http://services.bbnet.ro";
@@ -165,7 +165,7 @@ Once we have service instance we simply invoke the method using language means. 
 Weather weather = service.getCurrentWeather(47.1569, 27.5903);
 ```
 
-The second option is to execute it asynchronously when we provide a {@link js.lang.Callback} and return immediately. After remote invocation completion callback <code>handle</code> method is executed.
+The second option is to execute it asynchronously when we provide a callback and return immediately. After remote invocation completion callback `handle` method is executed.
 
 ```java
 service.getCurrentWeather(47.1569, 27.5903, new Callback(Weather) {
@@ -174,8 +174,7 @@ service.getCurrentWeather(47.1569, 27.5903, new Callback(Weather) {
 });
 ```
 
-No matter which variant caller may choose, when service method is called, {@link js.net.client.HttpRmiTransactionHandler#invoke(Object, java.lang.reflect.Method, Object[])} is executed. It takes care to create {@link js.net.client.HttpRmiTransaction} instance and delegates it for actual HTTP-RMI transaction execution. Note that {@link js.net.client.HttpRmiTransaction} is always synchronous. If {@link js.lang.Callback} was supplied to service method invocation, {@link js.net.client.HttpRmiTransactionHandler} uses {@link js.lang.AsyncTask} to wrap synchronous
-{@link js.net.client.HttpRmiTransaction} execution.
+No matter which variant caller may choose, when service method is called, `js.net.client.HttpRmiTransactionHandler#invoke(Object, java.lang.reflect.Method, Object[])` is executed. It takes care to create `js.net.client.HttpRmiTransaction` instance and delegates it for actual HTTP-RMI transaction execution. Note that `js.net.client.HttpRmiTransaction` is always synchronous. If `js.lang.Callback` was supplied to service method invocation, `js.net.client.HttpRmiTransactionHandler` uses `js.lang.AsyncTask` to wrap synchronous `js.net.client.HttpRmiTransaction` execution.
 
 ## Remote Service Client
 Lets say on context <em>http://services.bbnet.ro</em> we have deployed `js.bbnet.services.WeatherService` service, which has its implementation, of course, on the same context.
@@ -226,7 +225,7 @@ sample code.
 Above service interface and transport object class is archived and distributed by service manufacturer. Client code needs only to include the JAR in its class path. This solution is not only convenient but it solves parameters oder limitation - HTTP-RMI protocol transport method parameters ordered by position and is client code responsibility to ensure order and types correctness.
 
 ## Synchronous Mode 
-Usually, HTTP-RMI transactions are executed asynchronous in a separated execution thread; actually current implementation uses {@link js.lang.AsyncTask}. If remote method does return value caller should provide a callback to get it.
+Usually, HTTP-RMI transactions are executed asynchronous in a separated execution thread; actually current implementation uses `js.lang.AsyncTask`. If remote method does return value caller should provide a callback to get it.
 
 ```java
 service.getCurrentWeather(47.1569, 27.5903, new Callback(Weather) {
@@ -246,7 +245,7 @@ buildManager.synchronize(productionDir, dirtyFiles);
 For such cases HTTP-RMI supports synchronous mode, auto-magically enabled when remote method does return value and callback is not supplied on remote invocation. There is no way to enable synchronous mode for a void remote method; workaround is to change remote method signature to return a boolean always true. Caller should be aware that synchronous mode blocks caller execution thread till remote method execution completes.
 
 ## Exception Handling
-HTTP-RMI is inherently complex and bad things can happen on caller machine, networking or remote machine. Local failing conditions are somewhat under caller control and is free to handle local generated exception as may consider. Networking problems rise {@link java.io.IOException}. Server side exception are propagated to client using {@link js.rmi.RemoteException}. Processing rule is simple: if remote service interface declare an exception this client implementation will propagate it to the caller. Otherwise throws unchecked {@link js.rmi.RmiException}.
+HTTP-RMI is inherently complex and bad things can happen on caller machine, networking or remote machine. Local failing conditions are somewhat under caller control and is free to handle local generated exception as may consider. Networking problems rise `java.io.IOException`. Server side exception are propagated to client using `js.rmi.RemoteException`. Processing rule is simple: if remote service interface declare an exception this client implementation will propagate it to the caller. Otherwise throws unchecked `js.rmi.RmiException`.
 
 ```java
 try {
@@ -256,7 +255,7 @@ try {
 }
 ```
 
-For asynchronous calls things are a little more complicated. Due to asynchronous execution in a separated thread is not possible to simple catch remote invocation exception. Anyway, if one found himself in a desperate need to catch remote exceptions for a particular method only there is an work around: call remote method synchronously and wraps into {@link js.lang.AsyncTask}.
+For asynchronous calls things are a little more complicated. Due to asynchronous execution in a separated thread is not possible to simple catch remote invocation exception. Anyway, if one found himself in a desperate need to catch remote exceptions for a particular method only there is an work around: call remote method synchronously and wraps into `js.lang.AsyncTask`.
 
 ```java
 AsyncTask<Object> task = new AsyncTask<Object>() {
@@ -271,10 +270,10 @@ AsyncTask<Object> task = new AsyncTask<Object>() {
 task.start();
 ```
 
-Above solution may be of help only when a specific exception handling for a particular remote method is desired. For application global asynchronous exception handling one can use {@link js.lang.AsyncExceptionListener}.
+Above solution may be of help only when a specific exception handling for a particular remote method is desired. For application global asynchronous exception handling one can use `js.lang.AsyncExceptionListener`.
 
 ## Business Exception Handling
-Business exceptions are constrains imposed by business logic that cannot be enforced on client. Under normal conditions data is validated by client logic and reach the server side normalized. Anyway, there may be complex business constrains between data items, data that is persisted on server. In order to avoid server communication delays and adding complexity to client data validation logic, this library uses {@link js.rmi.BusinessException} to signal a
+Business exceptions are constrains imposed by business logic that cannot be enforced on client. Under normal conditions data is validated by client logic and reach the server side normalized. Anyway, there may be complex business constrains between data items, data that is persisted on server. In order to avoid server communication delays and adding complexity to client data validation logic, this library uses `js.rmi.BusinessException` to signal a
 constrain is not fulfilled. Client side logic will display an alert based on business exception error code.
 
 Business exception instance is sent back to client code with HTTP status code 400 - HttpServletResponse.SC_BAD_REQUEST and JSON serialization. For sample code see above `Exception Handling` replacing `ServiceException` with `BusinessException`.

@@ -105,7 +105,7 @@ Here is the application descriptor declaring the same bindings as above configur
 See [Bindings Configuration](Container-Injector#Bindings-Configuration) for bindings description.
 
 ## Project Integration
-Embedded container is provided by `tiny-core` that need to be included into project runtime dependencies. 
+Embedded container is provided by `tiny-core` that need to be included into project runtime dependencies.
 
 ```xml
 <dependency>

@@ -87,7 +87,7 @@ If one prefers to use declarative alternative to define injector bindings, shoul
 public class Main {
 	public static void main(String... arguments) {
 		try (EmbeddedContainer container = EmbeddedContainer.create()) {
-			container.getInstance(IMainService.class).execute();
+			container.getInstance(IMainService.class).execute(arguments);
 		}
 	}
 }	

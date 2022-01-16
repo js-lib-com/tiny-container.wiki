@@ -32,3 +32,5 @@ HTTP-RMI service is provided by `tiny-http-rmi` module and need to be included i
 	<scope>provided</scope>
 </dependency>
 ```
+
+[HTTP-RMI Protocol](HTTP-RMI-Protocol)

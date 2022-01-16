@@ -52,6 +52,7 @@
   - [@HttpMethod](HttpMethod-Annotation)
   - [@Inject](Inject-Annotation)
   - [@ManagedBean](ManagedBean-Annotation)
+  - [@Named](Named-Annotation)
   - [@Path](Path-Annotation)
   - [@PathParam](PathParam-Annotation)
   - [@PermitAll](PermitAll-Annotation)

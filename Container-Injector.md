@@ -155,11 +155,11 @@ Developer must be aware that field injection occurs after instance creation - he
 As a consequence constructor cannot use the fields designated for injection.
 
 ```java
-public class Service {
+public class task {
 	@Inject
 	private Properties properties;
 
-	public Service() {
+	public Task() {
 		// here properties field is null
 	}
 

@@ -116,6 +116,28 @@ Embedded container is provided by `tiny-core` that need to be included into proj
 </dependency>
 ```
 
+Depending on container services used by business implementation we may need to include service modules too. For example, in our case study we need to add modules for asynchronous and timer services.
+
+```xml
+<dependency>
+	<groupId>com.js-lib</groupId>
+	<artifactId>tiny-async</artifactId>
+	<version>1.3.2</version>
+	<scope>provided</scope>
+</dependency>
+```
+
+respective, 
+
+```xml
+<dependency>
+	<groupId>com.js-lib</groupId>
+	<artifactId>tiny-timer</artifactId>
+	<version>1.3.2</version>
+	<scope>provided</scope>
+</dependency>
+```
+
 Bootstrap and injector configuration modules depends for compilation on [j(s) Embedded Container](https://github.com/js-lib-com/api/wiki/Embedded-Container-API), respective [j(s) Injector](https://github.com/js-lib-com/api/wiki/Injector-API) APIs, both included by container core.
 
 Compile dependencies for business classes are resolved by [j(s) JEE API](https://github.com/js-lib-com/api/wiki/JEE-API) library that is also included by container core. Business classes may have third party dependencies.

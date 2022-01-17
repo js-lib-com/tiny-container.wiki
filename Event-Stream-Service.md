@@ -1,5 +1,22 @@
 W3C Server-Sent Events implementation.
 
+## Deployment Descriptor
+
+```xml
+<web-app>
+	<servlet>
+		<servlet-name>event-stream</servlet-name>
+		<servlet-class>js.tiny.container.net.EventStreamServlet</servlet-class>
+		<load-on-startup>1</load-on-startup>
+	</servlet>
+
+	<servlet-mapping>
+		<servlet-name>event-stream</servlet-name>
+		<url-pattern>*.event</url-pattern>
+	</servlet-mapping>
+</web-app>
+```
+
 ## Project Integration
 Event Stream service is provided by `tiny-event-stream` module and need to be included into project compile dependencies.
 

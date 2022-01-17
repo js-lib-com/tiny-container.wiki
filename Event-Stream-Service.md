@@ -7,7 +7,6 @@ W3C Server-Sent Events implementation.
 	<servlet>
 		<servlet-name>event-stream</servlet-name>
 		<servlet-class>js.tiny.container.net.EventStreamServlet</servlet-class>
-		<load-on-startup>1</load-on-startup>
 	</servlet>
 
 	<servlet-mapping>

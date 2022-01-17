@@ -16,6 +16,9 @@ REST access to business services based on JAX-RS annotations. This module implem
 	</servlet-mapping>
 </web-app>    
 ```
+
+For REST servlet mapping we cannot use extension like `*.rmi` because REST protocol by design does not have file extensions. The only option we left is path selector and usually it is `/rest/*`, meaning that all requests starting with `rest` are routed to REST servlet.
+
 ## Project Integration
 REST service is provided by `tiny-rest` module that need to be included into project runtime dependencies.
 

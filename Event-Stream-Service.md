@@ -17,19 +17,23 @@ W3C Server-Sent Events implementation.
 </web-app>
 ```
 
+## Working Example
+Here is an echo service that has multiple clients connected. When a client publish a message it is pushed to all, including sender.
+
 ```java
 import js.tiny.container.net.EventStreamManager;
 
-public class Service {
+public class EchoService {
 	@Inject
 	private EventStreamManager eventStream;
 
-	@PostConstruct
-	private void postConstruct() {
-		eventStream.push(new ConsoleMessageEvent("Service created."));
+	private void publish(String message) {
+		eventStream.push(new ConsoleMessageEvent(message));
 	}
 }
 ```
+
+A Javascript client opens event source and display to console event message.
 
 ```javascript
 ServerEvents = new EventSource("server.event");

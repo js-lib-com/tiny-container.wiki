@@ -1,6 +1,6 @@
 Remote access to business methods via HTTP-RMI protocol.
 
-## Servlet Mapping
+## Deployment Descriptor
 
 ```xml
 <web-app>

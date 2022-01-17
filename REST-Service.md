@@ -1,14 +1,13 @@
 REST access to business services based on JAX-RS annotations. This module implementations a subset of the [JSR 370](https://jcp.org/en/jsr/detail?id=370) specification, but still useable in production. 
 
 ## Deployment Descriptor
-REST requests must be routed to `js.tiny.container.rest.RestServlet` servlet. For this we need to declare servlet on application deployment descriptor, `web.xml`. It is recommended but not mandatory to load REST servlet at container startup, see `<load-on-startup>`.
+REST requests must be routed to `js.tiny.container.rest.RestServlet` servlet. For this we need to declare servlet on application deployment descriptor, `web.xml`.
 
 ```xml
 <web-app>
 	<servlet>
 		<servlet-name>rest-servlet</servlet-name>
 		<servlet-class>js.tiny.container.rest.RestServlet</servlet-class>
-		<load-on-startup>1</load-on-startup>
 	</servlet>
 
 	<servlet-mapping>

@@ -20,13 +20,23 @@ W3C Server-Sent Events implementation.
 Here is an echo service that has multiple clients connected. When a client publish a message it is pushed to all, including sender.
 
 ```java
+import jakarta.ejb.Startup;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
+import jakarta.ws.rs.POST;
+import jakarta.ws.rs.Path;
+import jakarta.ws.rs.PathParam;
 import js.tiny.container.net.EventStreamManager;
 
+@ApplicationScoped
+@Startup
 public class EchoService {
 	@Inject
 	private EventStreamManager eventStream;
 
-	private void publish(String message) {
+	@POST
+	@Path("publish/{message}")
+	public void publish(@PathParam("message") String message) {
 		eventStream.push(new ConsoleMessageEvent(message));
 	}
 }

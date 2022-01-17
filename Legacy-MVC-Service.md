@@ -17,6 +17,8 @@ Model View Controller framework for legacy applications.
 </web-app>
 ```
 
+Usually MVC servlet is mapped by extension `*.xsp`, where XSP stands for Extensible Server Pages.
+
 ## Project Integration
 Legacy MVC service is provided by tiny-mvc module and need to be included into project compile dependencies.
 

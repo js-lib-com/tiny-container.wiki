@@ -1,4 +1,4 @@
-Model View Controller framework for legacy applications.
+Model View Controller framework for legacy applications. Tiny Container supports this architecture for legacy application, the recommended paradigm being smart client - server.
 
 ## Deployment Descriptor
 MVC requests are processed by `js.tiny.container.mvc.ResourceServlet` that should be declared on deployment descriptor.

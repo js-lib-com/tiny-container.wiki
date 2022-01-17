@@ -9,7 +9,7 @@ Tiny Container is highly modular, its architecture resembling micro-kernel patte
 | [HTTP-RMI](HTTP-RMI-Service) | Remote access to business methods via HTTP-RMI protocol. |
 | [Interceptor](Interceptor-Service) | Execute custom made interceptor logic before, after or around the business methods. |
 | [Legacy MVC](Legacy-MVC-Service) | Model View Controller framework for legacy applications. |
-| [Life Cycle](Life-Cycle-Service) | Managed instance scope and life cycle callbacks. |
+| [Life Cycle](Life-Cycle-Service) | Managed instances scope and life cycle callbacks. |
 | [Performance Monitor](Performance-Monitor-Service) | Managed method meters that updates internal counters about execution time, invocation and exceptions count. |
 | [Resource](Resource-Injection-Service) | JNDI resource injection on managed instance, both both resource adapters (aka connectors) and simple environment entries. |
 | [REST](REST-Service) | REST access to business services based on JAX-RS annotations. |

@@ -17,6 +17,24 @@ W3C Server-Sent Events implementation.
 </web-app>
 ```
 
+```java
+import js.tiny.container.net.EventStreamManager;
+
+public class Service {
+	@Inject
+	private EventStreamManager eventStream;
+
+	@PostConstruct
+	private void postConstruct() {
+		eventStream.push(new ConsoleMessageEvent("Service created."));
+	}
+}
+```
+
+```javascript
+
+```
+
 ## Project Integration
 Event Stream service is provided by `tiny-event-stream` module and need to be included into project compile dependencies.
 

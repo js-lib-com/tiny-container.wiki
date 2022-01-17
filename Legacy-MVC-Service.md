@@ -1,6 +1,7 @@
 Model View Controller framework for legacy applications.
 
 ## Deployment Descriptor
+MVC requests are processed by `js.tiny.container.mvc.ResourceServlet` that should be declared on deployment descriptor.
 
 ```xml
 <web-app>

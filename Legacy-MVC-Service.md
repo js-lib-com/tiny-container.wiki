@@ -1,6 +1,6 @@
 Model View Controller framework for legacy applications.
 
-## Servlet Integration
+## Deployment Descriptor
 
 ```xml
 <web-app>

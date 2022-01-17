@@ -32,7 +32,9 @@ public class Service {
 ```
 
 ```javascript
+ServerEvents = new EventSource("server.event");
 
+ServerEvents.addEventListener("ConsoleMessageEvent", event => console.log(JSON.parse(event.data)));
 ```
 
 ## Project Integration

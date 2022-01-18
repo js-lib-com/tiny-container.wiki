@@ -25,9 +25,6 @@ public class Service {
 
 By default runtime context parameter is not mandatory. If parameter is missing from runtime context, field is left to its compile time value, either default / null value or that explicitly initialized by code. Anyway, if `mandatory` attribute is configured to true, container throws `js.tiny.container.contextparam.NoContextParamException` if context parameter is missing.
 
-## Configuration Exception
-Tiny Container throws [ServiceConfigurationException](Service-Configuration-Exception) on container start if use `@ContextParam` annotation on a final field.
-
 ## Type Conversion
 Context parameter value is always string and is converted to target field type using converter provided by [j(s) Commons](https://github.com/js-lib-com/commons) library. Here are built-in converters: Boolean, Character, Byte, Short, Integer, Long, Float, Double, Enum, Date both java.util and java.sql, Time, Timestamp, Class, File, URL, URI, Locale, TimeZone and Charset. Boxed types apply also to related primitives.
 
@@ -78,6 +75,8 @@ public class Service {
 	private LocalDate creationDate;
 }
 ```
+## Exceptions
+Tiny Container throws [Service Configuration Exception](Container-Exceptions#Service-Configuration-Exception) on container start if use `@ContextParam` annotation on a final field. Also throws [No Context Param Exception](Container-Exceptions#NoContextParamException) if a mandatory parameter is not defined on runtime context.
 
 ## Project Integration
 Context Parameter service is provided by `tiny-context-param` module and need to be included into project compile dependencies.

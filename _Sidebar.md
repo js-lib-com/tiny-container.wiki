@@ -18,14 +18,6 @@
   - [Extension Point](Extension-Point)
   - [Connector](Extension-Connector)
 
-- [Runtimes](Runtimes)
-    - [Apache Tomcat](Tomcat-Integration)
-      - [Context Parameters](Tomcat-Context-Parameter)
-      - [Environment](Tomcat-Environment)
-      - [Security](Tomcat-Security)
-
-    - [Tiny Server](Tiny-Server)
-
 - [Implementation Details](Implementation-Details)
   - [Container Architecture](Container-Architecture)
   - [Managed Class](Managed-Class)

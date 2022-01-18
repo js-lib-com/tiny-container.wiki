@@ -12,6 +12,7 @@
   - [Annotations](Annotations)
   - [Reflection](Managed-Class-Reflection)
   - [Exceptions](Container-Exceptions)
+  - [Third Party Libraries](Third-Party-Libraries)
 
 - [Extensions](Extensions)
   - [SPI](SPI-Module)
@@ -25,6 +26,5 @@
   - [Container Lifecycle](Container-Lifecycle)
   - [HTTP-RMI Protocol](HTTP-RMI-Protocol)
   - [Server-Sent Events Protocol](Server-Sent-Events-Protocol)
-  - [Third Party Libraries](Third-Party-Libraries)
 
 - [Glossary](Glossary)

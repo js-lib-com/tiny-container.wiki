@@ -1,1 +1,1 @@
-- [ServiceConfigurationException](Service-Configuration-Exception)
+- [Service Configuration Exception](Service-Configuration-Exception)

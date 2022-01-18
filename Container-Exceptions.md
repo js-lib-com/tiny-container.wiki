@@ -7,14 +7,14 @@ Exceptions thrown by Tiny Container, core or service modules.
 ## Authorization Exception
 Attempt to access private resource without proper authorization. 
 
-Checked exception `js.tiny.container.spi.AuthorizationException` is thrown by security service when there is an attempt to access a private resource but requester is not authenticated or does not have authorization for that particular resource.
+Checked exception `js.tiny.container.spi.AuthorizationException` is thrown by [security service](Security-Service) when there is an attempt to access a private resource but requester is not authenticated or does not have authorization for that particular resource.
 
 In the most generic use case one can access private resources only after authentication. It is reasonable to consider normal flow when access private resources after authentication and breaking this normal flow as exception.
 
 ## No Context Param Exception
 Missing mandatory context parameter.
 
-Runtime exception `js.tiny.container.contextparam.NoContextParamException` is thrown by [Context Parameter](Context-Parameter-Service) service if a mandatory parameter is not defined on runtime context.
+Runtime exception `js.tiny.container.contextparam.NoContextParamException` is thrown by [context parameter service](Context-Parameter-Service) if a mandatory parameter is not defined on runtime context.
 
 This exception is critical and prevent container from starting but there is stack trace dump on logger.
 

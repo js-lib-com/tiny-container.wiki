@@ -11,7 +11,7 @@
   - [Container Services](Container-Services)
   - [Annotations](Annotations)
   - [Reflection](Managed-Class-Reflection)
-  - [Exceptions](Runtime-Exceptions)
+  - [Exceptions](Container-Exceptions)
 
 - [Extensions](Extensions)
   - [SPI](SPI-Module)

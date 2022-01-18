@@ -33,7 +33,9 @@ public class Service {
 ```
 
 ## Exceptions
-Tiny Container throws [Service Configuration Exception](Container-Exceptions#Service-Configuration-Exception) on container start if use `@ContextParam` annotation on a final field.
+Tiny Container throws [Service Configuration Exception](Container-Exceptions#Service-Configuration-Exception) on container start if use `@ContextParam` annotation on a final field. 
+
+Also throws [No Context Param Exception](Container-Exceptions#NoContextParamException) if a mandatory parameter is not defined on runtime context.
 
 ## Warning
 This annotation is not standard and should be avoided if business code portability is desired.

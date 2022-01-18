@@ -76,7 +76,9 @@ public class Service {
 }
 ```
 ## Exceptions
-Tiny Container throws [Service Configuration Exception](Container-Exceptions#Service-Configuration-Exception) on container start if use `@ContextParam` annotation on a final field. Also throws [No Context Param Exception](Container-Exceptions#NoContextParamException) if a mandatory parameter is not defined on runtime context.
+Tiny Container throws [Service Configuration Exception](Container-Exceptions#Service-Configuration-Exception) on container start if use `@ContextParam` annotation on a final field. 
+
+Also throws [No Context Param Exception](Container-Exceptions#NoContextParamException) if a mandatory parameter is not defined on runtime context.
 
 ## Project Integration
 Context Parameter service is provided by `tiny-context-param` module and need to be included into project compile dependencies.

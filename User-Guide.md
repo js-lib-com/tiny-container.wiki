@@ -4,8 +4,11 @@
   - [Distributed MVC](Container-Overview#Distributed-MVC)
 
 - [Web Services](Web-Services)
-  - [HTTP-RMI](HTTP-RMI-Guide)
-  - [REST](REST-Guide)
+  - [HTTP-RMI](HTTP-RMI-Service)
+  - JSON-RPC
+  - [REST](REST-Service)
+  - Web Sockets
+  - [Server-Sent Events](Event-Stream-Service)
 
 - [Embedded Container](Embedded-Container)
   - [Application Anatomy](Embedded-Container#Application-Anatomy)

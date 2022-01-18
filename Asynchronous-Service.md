@@ -35,12 +35,6 @@ public class Service {
 }
 ```
 
-## Configuration Exception
-Tiny Container enforces JEE specification constrains and throws [ServiceConfigurationException](Service-Configuration-Exception) on container start, if:
-- a static method is marked asynchronous,
-- void method throws checked exception,
-- non void method return other type than `java.util.concurrent.Future<T>`.
-
 ## Future&lt;T&gt; Usage
 Be it a business method for books generation in PDF format, that is executed asynchronously. PDF generation method loads book content from some repository, throwing `BookNotFoundException` if ISBN not found. Then executes a long running process that creates the PDF file. 
 
@@ -112,6 +106,12 @@ public class Service {
 }
 ```
 Above asynchronous method will throw `jakarta.enterprise.context.ContextNotActiveException` on runtime because of attempting to access HTTP session outside HTTP request thread.
+
+## Exceptions
+Tiny Container enforces JEE specification constrains and throws [Service Configuration Exception](Container-Exceptions#Service-Configuration-Exception) on container start, if:
+- a static method is marked asynchronous,
+- void method throws checked exception,
+- non void method return other type than `java.util.concurrent.Future<T>`.
 
 ## Project Integration
 Asynchronous service is provided by `tiny-async` module and need to be included into project runtime dependencies. Compile dependencies are resolved by [j(s) JEE API](https://github.com/js-lib-com/api/wiki/JEE-API) library that is included by container core.

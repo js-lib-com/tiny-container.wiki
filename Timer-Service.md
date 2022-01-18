@@ -3,7 +3,7 @@ Timer services, both declarative calendar based and fixed period or timeout valu
 Timeout callback methods can have any access modifier but cannot be static or final. It must not return any value and must not throw any checked exception. Anyway, if a periodic timer throws a runtime exception, timer service dumps the stack trace to logger and schedules the next time event.
 
 ## Configuration Exception
-Tiny Container enforces JEE specification constrains for timer service and throws [ServiceConfigurationException](Service Configuration Exception) on container start, if timeout callback method:
+Tiny Container enforces JEE specification constrains for timer service and throws [ServiceConfigurationException](Service-Configuration-Exception) on container start, if timeout callback method:
 - is static,
 - is final,
 - does return a value,

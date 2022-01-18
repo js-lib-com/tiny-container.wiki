@@ -21,9 +21,4 @@ Because of modular nature of Tiny Container, the list of third party dependencie
 | [Commons FileUpload](https://commons.apache.org/proper/commons-fileupload/) | 1.3.3 | The Commons FileUpload package makes it easy to add robust, high-performance, file upload capability to your servlets and web applications. |
 | [Commons IO](https://commons.apache.org/proper/commons-io/) | 2.2 | Apache Commons IO is a library of utilities to assist with developing IO functionality. |
 
----
-
-- [Home](Home)
-- [Container Architecture](Container-Architecture)
-
 Last updated 1/10/2022.

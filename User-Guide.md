@@ -82,4 +82,9 @@
   - [Method Name](Managed-Class-Reflection#Method-Name)
   - [Working Example](Managed-Class-Reflection#Working-Example)
 
+- [Exceptions](Container-Exceptions)
+  - [Authorization Exception](Container-Exceptions#Authorization-Exception)
+  - [No Context Param Exception](Container-Exceptions#No-Context-Param-Exception)
+  - [Service Configuration Exception](Container-Exceptions#Service-Configuration-Exception)
+
 Last updated 1/16/2022.

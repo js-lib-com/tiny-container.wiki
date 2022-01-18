@@ -23,7 +23,7 @@
   - [Container Architecture](Container-Architecture)
   - [Managed Class](Managed-Class)
   - [Managed Method](Managed-Method)
-  - [Container Lifecycle](Container-Lifecycle)
+  - [Container Life Cycle](Container-Life-Cycle)
   - [HTTP-RMI Protocol](HTTP-RMI-Protocol)
   - [Server-Sent Events Protocol](Server-Sent-Events-Protocol)
 

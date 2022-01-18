@@ -77,7 +77,7 @@ Classes annotated with `@ApplicationScoped` should be thread safe. Therefore the
 
 - [Annotations](Annotations)
 - [@Singleton](Singleton-Annotation)
-- [@SessionScoped](Session-Scoped-Annotation)
-- [@RequestScoped](Request-Scoped-Annotation)
+- [@SessionScoped](SessionScoped-Annotation)
+- [@RequestScoped](RequestScoped-Annotation)
 
 Last updated 1/9/2022.

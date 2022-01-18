@@ -28,7 +28,7 @@ private IPerson developer;
 
 If instance to inject has life span narrower that target instance we need to inject a provider, instead of direct instance injection. 
 
-In sample code below shopping cart has [@SessionScoped](Session-Scoped-Annotation). When using shopping cart on `buyBook` business method, we first get the instance from provider. Container injector knows to retrieve the right instance for current HTTP session.
+In sample code below shopping cart has [@SessionScoped](SessionScoped-Annotation). When using shopping cart on `buyBook` business method, we first get the instance from provider. Container injector knows to retrieve the right instance for current HTTP session.
 
 ```java
 @ApplicationScoped
@@ -120,9 +120,9 @@ Scopes are identified by related annotations and current container version uses 
 
 | Annotation | Description |
 |------------|-------------|
-| [@ApplicationScoped](Application-Scoped-Annotation) | Application scoped instances are bound to application life cycle; they are created on the fly then cached and reused as long the application is active. |
-| [@RequestScoped](Request-Scoped-Annotation) | Scope annotation to mark instances with HTTP request scope. Once created, request instances are kept on Servlet HTTP request and reused till HTTP request processing end. |
-| [@SessionScoped](Session-Scoped-Annotation) | Scope annotation to mark instances with HTTP session scope. Session instances are kept on Servlet HTTP session and reused as long as HTTP session is active. |
+| [@ApplicationScoped](ApplicationScoped-Annotation) | Application scoped instances are bound to application life cycle; they are created on the fly then cached and reused as long the application is active. |
+| [@RequestScoped](RequestScoped-Annotation) | Scope annotation to mark instances with HTTP request scope. Once created, request instances are kept on Servlet HTTP request and reused till HTTP request processing end. |
+| [@SessionScoped](SessionScoped-Annotation) | Scope annotation to mark instances with HTTP session scope. Session instances are kept on Servlet HTTP session and reused as long as HTTP session is active. |
 | [@Singleton](Singleton-Annotation) | Mark annotation indicating to container injector to create only one instance for a particular binding. |
 
 Usually scope is declared on types, classes or interfaces.

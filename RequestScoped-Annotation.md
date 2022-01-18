@@ -118,7 +118,7 @@ Above asynchronous method will throw `jakarta.enterprise.context.ContextNotActiv
 
 - [Annotations](Annotations)
 - [@Singleton](Singleton-Annotation)
-- [@ApplicationScoped](Application-Scoped-Annotation)
-- [@SessionScoped](Session-Scoped-Annotation)
+- [@ApplicationScoped](ApplicationScoped-Annotation)
+- [@SessionScoped](SessionScoped-Annotation)
 
 Last updated 1/9/2022.

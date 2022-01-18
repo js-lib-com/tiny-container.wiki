@@ -85,7 +85,7 @@ public class Client {
 If book generation is not complete when client try to get resulting file, client thread is blocked till PDF generation is finished.
 
 ## HTTP Request
-Is not allowed to use HTTP request related services in a method executed asynchronously. For example, is not possible to inject instances with scope [@RequestScoped](Request-Scoped-Annotation) or [@SessionScoped](Session-Scoped-Annotation).
+Is not allowed to use HTTP request related services in a method executed asynchronously. For example, is not possible to inject instances with scope [@RequestScoped](RequestScoped-Annotation) or [@SessionScoped](SessionScoped-Annotation).
 
 ```java
 @SessionScoped

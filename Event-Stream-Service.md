@@ -49,9 +49,10 @@ public class EchoService {
 A Javascript client opens event source and display to console event message.
 
 ```javascript
-ServerEvents = new EventSource("server.event");
-
-ServerEvents.addEventListener("ConsoleMessageEvent", event => console.log(JSON.parse(event.data)));
+document.addEventListener("DOMContentLoaded", () => {
+	const ServerEvents = new EventSource("server.event");
+	ServerEvents.addEventListener("ConsoleMessageEvent", event => console.log(JSON.parse(event.data)));
+});
 ```
 
 ## Project Integration

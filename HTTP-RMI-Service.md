@@ -1,5 +1,7 @@
 Remote access to business methods via HTTP-RMI protocol.
 
+On client side there is a Java dynamic proxy that allows accessing remote methods using member access operator, that is, dot notation.
+
 ## Deployment Descriptor
 
 ```xml

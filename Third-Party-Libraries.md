@@ -29,6 +29,7 @@ Because of modular nature of Tiny Container, the list of runtime dependencies of
 |---------|---------|-------------|
 | [j(s) JSON](https://github.com/js-lib-com/json-impl) | 2.1.0 | Reference Implementation for j(s)-lib JSON API. |
 | [j(s) DOM](https://github.com/js-lib-com/dom-impl) | 1.2.0 | Reference implementation for Simplified X(HT)ML DOM Interface. |
+| [j(s) log4j](https://github.com/js-lib-com/log4j) | 1.3.0 | Provider implementation of j(s)-lib logger based on log4j-1.2.16. |
 
 ## Project Integration
 
@@ -41,12 +42,23 @@ Reference Implementation for j(s)-lib JSON API.
 	<scope>runtime</scope>
 </dependency>
 ```
+
 Reference implementation for Simplified X(HT)ML DOM Interface.
 ```xml
 <dependency>
 	<groupId>com.js-lib</groupId>
 	<artifactId>js-dom</artifactId>
 	<version>1.2.0</version>
+	<scope>runtime</scope>
+</dependency>
+```
+
+Provider implementation of j(s)-lib logger based on log4j-1.2.16.
+```xml
+<dependency>
+	<groupId>com.js-lib</groupId>
+	<artifactId>js-log4j</artifactId>
+	<version>1.3.0</version>
 	<scope>runtime</scope>
 </dependency>
 ```

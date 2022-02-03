@@ -25,13 +25,17 @@ Here is the complete libraries list of the current Tiny Container implementation
 ## Runtime
 Because of modular nature of Tiny Container, the list of runtime dependencies of an application depends on the actual used modules. 
 
+| Library | Version | Description |
+|---------|---------|-------------|
+| https://github.com/js-lib-com/json-impl | 2.1.0 | Reference Implementation for j(s)-lib JSON API. |
+
 ## Project Integration
 
 ```xml
 <dependency>
 	<groupId>com.js-lib</groupId>
-	<artifactId>tiny-http-rmi</artifactId>
-	<version>1.3.2</version>
-	<scope>provided</scope>
+	<artifactId>js-json</artifactId>
+	<version>2.1.0</version>
+	<scope>runtime</scope>
 </dependency>
 ```

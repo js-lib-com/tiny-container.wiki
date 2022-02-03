@@ -34,6 +34,16 @@ Because of modular nature of Tiny Container, the list of runtime dependencies of
 
 ## Project Integration
 
+Dependency injector based on Java `jakarta.inject` annotations.
+```xml
+<dependency>
+	<groupId>com.js-lib</groupId>
+	<artifactId>js-injector</artifactId>
+	<version>1.0.0</version>
+	<scope>runtime</scope>
+</dependency>
+```
+
 Reference Implementation for j(s)-lib JSON API.
 ```xml
 <dependency>

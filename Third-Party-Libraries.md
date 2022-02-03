@@ -18,7 +18,7 @@ Here is the complete libraries list of the current Tiny Container implementation
 | [j(s) JSON API](https://github.com/js-lib-com/api/tree/master/json-api) | 2.1 | JSON Parser and Serializer. |
 | [j(s) Template API](https://github.com/js-lib-com/api/tree/master/template-api) | 1.1 | Declarative Templates Engine. |
 | [j(s) Transaction API](https://github.com/js-lib-com/api/tree/master/transaction-api) | 1.3 | Simple Local Transaction API. |
-| [j(s) Injector](https://github.com/js-lib-com/injector) | 1.0.0 | Dependency injector based on Java `jakarta.inject` annotations. |
+| [j(s) Injector](https://github.com/js-lib-com/injector) | 1.0.0 | Dependency injector based on `jakarta.inject` annotations. |
 | [Commons FileUpload](https://commons.apache.org/proper/commons-fileupload/) | 1.3.3 | The Commons FileUpload package makes it easy to add robust, high-performance, file upload capability to your servlets and web applications. |
 | [Commons IO](https://commons.apache.org/proper/commons-io/) | 2.2 | Apache Commons IO is a library of utilities to assist with developing IO functionality. |
 
@@ -34,7 +34,7 @@ Because of modular nature of Tiny Container, the list of runtime dependencies of
 
 ## Project Integration
 
-Dependency injector based on Java `jakarta.inject` annotations.
+Dependency injector based on `jakarta.inject` annotations.
 ```xml
 <dependency>
 	<groupId>com.js-lib</groupId>

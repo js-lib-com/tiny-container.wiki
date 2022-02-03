@@ -28,6 +28,7 @@ Because of modular nature of Tiny Container, the list of runtime dependencies of
 | Library | Version | Description |
 |---------|---------|-------------|
 | [j(s) JSON](https://github.com/js-lib-com/json-impl) | 2.1.0 | Reference Implementation for j(s)-lib JSON API. |
+| [j(s) DOM](https://github.com/js-lib-com/dom-impl) | 1.2.0 | Reference implementation for Simplified X(HT)ML DOM Interface. |
 
 ## Project Integration
 
@@ -36,6 +37,15 @@ Because of modular nature of Tiny Container, the list of runtime dependencies of
 	<groupId>com.js-lib</groupId>
 	<artifactId>js-json</artifactId>
 	<version>2.1.0</version>
+	<scope>runtime</scope>
+</dependency>
+```
+
+```xml
+<dependency>
+	<groupId>com.js-lib</groupId>
+	<artifactId>js-dom</artifactId>
+	<version>1.2.0</version>
 	<scope>runtime</scope>
 </dependency>
 ```

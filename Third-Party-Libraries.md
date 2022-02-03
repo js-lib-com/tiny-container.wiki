@@ -24,3 +24,14 @@ Here is the complete libraries list of the current Tiny Container implementation
 
 ## Runtime
 Because of modular nature of Tiny Container, the list of runtime dependencies of an application depends on the actual used modules. 
+
+## Project Integration
+
+```xml
+<dependency>
+	<groupId>com.js-lib</groupId>
+	<artifactId>tiny-http-rmi</artifactId>
+	<version>1.3.2</version>
+	<scope>provided</scope>
+</dependency>
+```

@@ -32,6 +32,7 @@ Because of modular nature of Tiny Container, the list of runtime dependencies of
 
 ## Project Integration
 
+Reference Implementation for j(s)-lib JSON API.
 ```xml
 <dependency>
 	<groupId>com.js-lib</groupId>
@@ -40,7 +41,7 @@ Because of modular nature of Tiny Container, the list of runtime dependencies of
 	<scope>runtime</scope>
 </dependency>
 ```
-
+Reference implementation for Simplified X(HT)ML DOM Interface.
 ```xml
 <dependency>
 	<groupId>com.js-lib</groupId>

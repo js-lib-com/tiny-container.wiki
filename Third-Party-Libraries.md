@@ -27,7 +27,7 @@ Because of modular nature of Tiny Container, the list of runtime dependencies of
 
 | Library | Version | Description |
 |---------|---------|-------------|
-| https://github.com/js-lib-com/json-impl | 2.1.0 | Reference Implementation for j(s)-lib JSON API. |
+| [j(s) JSON](https://github.com/js-lib-com/json-impl) | 2.1.0 | Reference Implementation for j(s)-lib JSON API. |
 
 ## Project Integration
 

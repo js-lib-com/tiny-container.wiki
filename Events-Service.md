@@ -33,8 +33,11 @@ public interface IPerson {
 	IPerson lastName(String lastName);
 
 	static class ChangedEvent {
-		ChangeEvent(String fieldName, Object value) {
+		ChangeEvent(String type, Object value) {
 		}
+
+		public String type() {}
+		public <T> T value() {}
 	}
 }
 ```

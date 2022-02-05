@@ -71,13 +71,13 @@ public class PersonActivity {
 
 	public void onPersonChanged(@Observes IPerson.ChangedEvent event) {
 		switch(event.type()) {
-			case "firstName":
-				firstNameView.setText(event.value());
-				break;
+		case "firstName":
+			firstNameView.setText(event.value());
+			break;
 
-			case "lastName":
-				lastName.setText(event.value());
-				break;
+		case "lastName":
+			lastName.setText(event.value());
+			break;
 		}
 	}
 }

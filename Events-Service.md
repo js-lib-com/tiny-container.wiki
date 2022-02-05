@@ -26,11 +26,11 @@ public class TextChangedEvent {
 public interface IPerson {
 	String firstName();
 
-	void firstName(String firstName);
+	IPerson firstName(String firstName);
 
 	String lastName();
 
-	void lastName(String lastName);
+	IPerson lastName(String lastName);
 
 	static class ChangedEvent {
 		ChangeEvent(String fieldName, Object value) {

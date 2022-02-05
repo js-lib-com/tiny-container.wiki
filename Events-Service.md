@@ -75,3 +75,10 @@ public class PersonActivity {
 	}
 }
 ```
+
+```java
+@Inject
+IPerson person;
+
+person.fisrtName("Iulian");
+```

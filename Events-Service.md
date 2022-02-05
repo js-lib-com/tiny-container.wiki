@@ -24,7 +24,8 @@ public class TextChangedEvent {
 
 ```java
 public class PersonModel {
-	private String name;
+	private String firstName;
+	private String lastName;
 
 	public void onNameChanged(@Observes PersonNameChangedEvent event) {
 		name = event.getText();

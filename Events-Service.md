@@ -89,8 +89,8 @@ public class PersonActivity {
 ```
 
 ```xml
-<ConstraintLayout android:id="@+id/person">
-	<TextView android:id="@+id/first_name" app:events="IPerson.ChangedEvent" ... />
-	<TextView android:id="@+id/last_name" app:events="IPerson.ChangedEvent" ... />
+<ConstraintLayout android:id="@+id/person" ... >
+	<ActiveTextView android:id="@+id/first_name" app:events="IPerson.ChangedEvent" ... />
+	<ActiveTextView android:id="@+id/last_name" app:events="IPerson.ChangedEvent" ... />
 </ConstraintLayout>
 ```

@@ -23,7 +23,19 @@ public class TextChangedEvent {
 ```
 
 ```java
-public class PersonModel {
+public interface IPerson {
+	String firstName();
+
+	void firstName(String firstName);
+
+	String lastName();
+
+	void lastName(String lastName);
+}
+```
+
+```java
+public class Person implements IPerson {
 	private String firstName;
 	private String lastName;
 

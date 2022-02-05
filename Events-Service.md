@@ -40,6 +40,13 @@ public interface IPerson {
 ```
 
 ```java
+@Inject
+IPerson person;
+
+person.fisrtName("Iulian").lastName("Rotaru");
+```
+
+```java
 public class Person implements IPerson {
 	private String firstName;
 	private String lastName;
@@ -74,11 +81,4 @@ public class PersonActivity {
 		}
 	}
 }
-```
-
-```java
-@Inject
-IPerson person;
-
-person.fisrtName("Iulian");
 ```

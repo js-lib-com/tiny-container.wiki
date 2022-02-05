@@ -31,6 +31,9 @@ public interface IPerson {
 	String lastName();
 
 	void lastName(String lastName);
+
+	interface ChangedEvent {
+	}
 }
 ```
 
@@ -41,6 +44,13 @@ public class Person implements IPerson {
 
 	public void onNameChanged(@Observes PersonNameChangedEvent event) {
 		name = event.getText();
+	}
+
+	@Inject
+	private Event<IPerson.ChangedEvent> event;
+
+	public void firstName(String firstName) {
+		event.fire(new IPerson.ChangeEvent(firstName));
 	}
 }
 ```

@@ -47,6 +47,8 @@ person.fisrtName("Iulian").lastName("Rotaru");
 ```
 
 ```java
+import javax.enterprise.event.Event;
+
 public class Person implements IPerson {
 	private String firstName;
 	private String lastName;

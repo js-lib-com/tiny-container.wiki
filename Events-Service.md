@@ -14,3 +14,20 @@ public class ActiveModel {
 	} 
 }
 ```
+
+---
+
+```java
+public class TextChangedEvent {
+}
+```
+
+```java
+public class PersonModel {
+	private String name;
+
+	public void onNameChanged(@Observes PersonNameChangedEvent event) {
+		name = event.getText();
+	}
+}
+```

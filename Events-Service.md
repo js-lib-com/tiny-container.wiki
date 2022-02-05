@@ -32,7 +32,9 @@ public interface IPerson {
 
 	void lastName(String lastName);
 
-	interface ChangedEvent {
+	static class ChangedEvent {
+		ChangeEvent(String fieldName, Object value) {
+		}
 	}
 }
 ```
@@ -50,7 +52,7 @@ public class Person implements IPerson {
 	private Event<IPerson.ChangedEvent> event;
 
 	public void firstName(String firstName) {
-		event.fire(new IPerson.ChangeEvent(firstName));
+		event.fire(new IPerson.ChangeEvent("firstName", firstName));
 	}
 }
 ```

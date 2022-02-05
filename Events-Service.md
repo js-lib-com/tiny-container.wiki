@@ -56,3 +56,22 @@ public class Person implements IPerson {
 	}
 }
 ```
+
+```java
+public class PersonActivity {
+	private TextView firstNameView;
+	private TextView lastNameView;
+
+	public void onPersonChanged(@Observes IPerson.ChangedEvent event) {
+		switch(event.type()) {
+			case "firstName":
+				firstNameView.setText(event.value());
+				break;
+
+			case "lastName":
+				lastName.setText(event.value());
+				break;
+		}
+	}
+}
+```

@@ -4,19 +4,17 @@ On business logic, container [services](Container-Services) are declared using s
 
 Anyway, there are couple optional services provided by Tiny Container and custom services are supported. In fact is a good practice to add a custom container service when there is functionality common to multiple business modules.
 
-## Service Annotation
-First step in creating a container service is to decide annotations that should be used by business logic in order to actually use that container service. Ideally should use JEE annotations in which case custom container service should observe annotation specific behavior, as implemented by standard containers.
-
-Anyway, custom annotations are acceptable.
-
+## Case Study
+Lets consider a hypothetical IOT automata for a central heating. There are two devices deployed into local network: a temperature sensor and an actuator. For both we have interfaces and we want a Java dynamic proxy that knows devices communication protocol. 
+ 
 ```java
 @ApplicationScoped
-public class Automata {
+public class CentralHeatingAutomata {
 	@Device(host = "192.168.0.10")
-	private Sensor temperatureSensor;
+	private ISensor temperatureSensor;
 
 	@Device(host = "192.168.0.11")
-	private Actuator centralHeating;
+	private IActuator centralHeating;
 
 	@Schedule(second = "*/10")
 	private void regulatoryLoop() {
@@ -30,3 +28,8 @@ public class Automata {
 	}
 }
 ```
+
+## Service Annotation
+First step in creating a container service is to decide annotations that should be used by business logic in order to actually use that container service. Ideally should use JEE annotations in which case custom container service should observe annotation specific behavior, as implemented by standard containers.
+
+Anyway, custom annotations are acceptable.

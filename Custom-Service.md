@@ -79,7 +79,6 @@ public class DevicesService implements IInstancePostConstructProcessor {
 				field.set(instance, proxy);
 			}
 		}
-		return false;
 	}
 }
 ```

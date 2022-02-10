@@ -63,7 +63,7 @@ public @interface Device {
 ## Implementation
 
 ```java
-public class ClassContextParam implements IInstancePostConstructProcessor {
+public class DevicesService implements IInstancePostConstructProcessor {
 	@Override
 	public Priority getPriority() {
 		return Priority.INJECT;

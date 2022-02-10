@@ -81,4 +81,20 @@ public class ClassContextParam extends BaseContextParam implements IClassPostLoa
 }
 ```
 
+```java
+public class DeviceProxy<T> implements InvocationHandler<T> {
+	private final String host;
+
+	public DeviceProxy(String host) {
+		this.host = host;
+	}
+
+	@Override
+	public Object invoke(Object proxy, Method method, Object[] args) throws Throwable {
+		// here we know device host and remote action and parameters inferred from 'method' argument
+		// perform device remote invocation using a client that knows the device protocol
+	}
+}
+```
+
 ## Project Integration

@@ -6,7 +6,23 @@ Anyway, there are couple optional services provided by Tiny Container and custom
 
 ## Case Study
 Lets consider a hypothetical IOT automata for a central heating. There are two devices deployed into local network: a temperature sensor and an actuator. For both we have interfaces and we want a Java dynamic proxy that knows devices communication protocol. 
- 
+
+```java
+public interface ISensor {
+	double read();
+}
+```
+
+```java
+public interface IActuator {
+	void turnON();
+
+	vod turnOFF();
+}
+```
+
+Here is our central heating automata with devices injected using an annotation provided by the container custom service we will create. An this is all on business code.
+
 ```java
 @ApplicationScoped
 public class CentralHeatingAutomata {

@@ -63,15 +63,16 @@ public @interface Device {
 ## Implementation
 
 ```java
-public class ClassContextParam extends BaseContextParam implements IClassPostLoadedProcessor {
+public class ClassContextParam implements IInstancePostConstructProcessor {
 	@Override
 	public Priority getPriority() {
 		return Priority.INJECT;
 	}
 
 	@Override
-	public <T> boolean onClassPostLoaded(IManagedClass<T> managedClass) {
-		for (Field field : managedClass.getImplementationClass().getDeclaredFields()) {
+	public <T> void onInstancePostConstruct(T instance) {
+		final Class<?> implementationClass = instance.getClass();
+		for (Field field : implementationClass.getDeclaredFields()) {
 			Device annotation = field.getAnnotation(Device.class);
 			if (annotation != null) {
 				Object proxy = DeviceProxy.create(field.getType(), annotation.host());

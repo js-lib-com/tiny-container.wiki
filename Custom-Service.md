@@ -51,3 +51,7 @@ The rest of this article will focus on container service creation and deployment
 First step in creating a container service is to decide annotations that should be used by business logic in order to actually use that container service. Ideally should use JEE annotations in which case custom container service should observe annotation specific behavior, as implemented by standard containers.
 
 Anyway, custom annotations are acceptable.
+
+## Implementation
+
+## Project Integration

@@ -62,4 +62,22 @@ public @interface Device {
 
 ## Implementation
 
+public class ClassContextParam extends BaseContextParam implements IClassPostLoadedProcessor {
+	@Override
+	public Priority getPriority() {
+		return Priority.INJECT;
+	}
+
+	@Override
+	public <T> boolean onClassPostLoaded(IManagedClass<T> managedClass) {
+		for (Field field : managedClass.getImplementationClass().getDeclaredFields()) {
+			if (field.getAnnotation(ContextParam.class) != null && Modifier.isStatic(field.getModifiers())) {
+				setField(field, null);
+			}
+		}
+		// this processor acts on class static field and does not use instance or method services
+		return false;
+	}
+}
+
 ## Project Integration

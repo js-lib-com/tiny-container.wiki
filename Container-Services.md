@@ -2,7 +2,7 @@ Tiny Container is highly modular, its architecture resembling micro-kernel patte
 
 ![](images/container-architecture.svg)
 
-On business logic, container [services](Container-Services) are declared using standard JEE [annotations](Annotations). Anyway, there are couple proprietary services provided by Tiny Container and custom container services are supported. In fact is a good practice to add a [custom service](Custom-Service) when there is functionality common to multiple business modules.
+On business logic, container [services](Container-Services) are declared using standard JEE [annotations](Annotations). Anyway, there are couple proprietary services provided by Tiny Container and custom container services are supported. In fact is a good practice to add [custom container services](Custom-Service) when there is functionality common to multiple business modules.
 
 Here are all services provided by Tiny Container, built-in and extension modules, standard and proprietary.
 

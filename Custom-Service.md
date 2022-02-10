@@ -20,10 +20,11 @@ public class Automata {
 
 	@Schedule(second = "*/10")
 	private void regulatoryLoop() {
-		if(temperatureSensor.read() < 22.5) {
+		double temperature = temperatureSensor.read();
+		if(temperature < 22.25) {
 			centralHeating.turnON();
 		}
-		else {
+		if(temperature > 22.75) {
 			centralHeating.turnOFF();
 		}
 	}

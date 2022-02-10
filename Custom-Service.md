@@ -84,11 +84,11 @@ public class DevicesService implements IInstancePostConstructProcessor {
 ```
 
 ```java
-public class DeviceProxy<T> implements InvocationHandler<T> {
-	public static <T> T create(Class<?> deviceInterface, String host) {
-		final Class<T>[] interfaces = new Class[] { deviceInterface };
-		final InvocationHandler handler = new ProxyHandler<T>(host);
-		return (T) Proxy.newProxyInstance(DeviceProxy.class.getClassLoader(), interfaces, handler);
+public class DeviceProxy implements InvocationHandler {
+	public static Object create(Class<?> deviceInterface, String host) {
+		final Class<?>[] interfaces = new Class[] { deviceInterface };
+		final InvocationHandler handler = new DeviceProxy(host);
+		return Proxy.newProxyInstance(DeviceProxy.class.getClassLoader(), interfaces, handler);
 	}
 
 	private final String host;

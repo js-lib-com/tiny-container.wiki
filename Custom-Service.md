@@ -73,7 +73,8 @@ public class ClassContextParam extends BaseContextParam implements IClassPostLoa
 	public <T> boolean onClassPostLoaded(IManagedClass<T> managedClass) {
 		for (Field field : managedClass.getImplementationClass().getDeclaredFields()) {
 			if (field.getAnnotation(Device.class) != null) {
-				setField(field, null);
+				field.setAccessible(true);
+				field.set(instance, value);
 			}
 		}
 		return false;
@@ -83,6 +84,11 @@ public class ClassContextParam extends BaseContextParam implements IClassPostLoa
 
 ```java
 public class DeviceProxy<T> implements InvocationHandler<T> {
+	public static <T> T create(Class<?> deviceInterface, String host) {
+		final InvocationHandler handler = new ProxyHandler<T>(host);
+		return (T) Proxy.newProxyInstance(DeviceProxy.class.getClassLoader(), deviceInterface, handler);
+	}
+
 	private final String host;
 
 	public DeviceProxy(String host) {

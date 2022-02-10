@@ -72,9 +72,10 @@ public class ClassContextParam extends BaseContextParam implements IClassPostLoa
 	@Override
 	public <T> boolean onClassPostLoaded(IManagedClass<T> managedClass) {
 		for (Field field : managedClass.getImplementationClass().getDeclaredFields()) {
-			if (field.getAnnotation(Device.class) != null) {
-				field.setAccessible(true);
-				field.set(instance, value);
+			Device annotation = field.getAnnotation(Device.class);
+			if (annotation != null) {
+				Object proxy = DeviceProxy.create(field.getType(), annotation.host());
+				field.set(instance, proxy);
 			}
 		}
 		return false;

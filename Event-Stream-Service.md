@@ -85,7 +85,8 @@ import js.net.client.EventStreamClient;
 
 public class Main {
 	public static void main(String... args) throws IOException {
-		try (EventStreamClient client = new EventStreamClient(new URL("http://localhost:8080/echo/server.event"))) {
+		URL eventStreamURL = new URL("http://localhost:8080/echo/server.event");
+		try (EventStreamClient client = new EventStreamClient(eventStreamURL)) {
 			client.addMapping(ConsoleMessageEvent.class);
 			client.await(event -> System.out.println(event));
 		}

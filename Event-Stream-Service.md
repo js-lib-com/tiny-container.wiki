@@ -20,6 +20,8 @@ Declare the event stream event and map it to an URL path. In example we use fix 
 ## Working Example
 Here is an echo service that can have one or multiple clients connected. When a client publish a message using REST request, it is pushed to all clients, including the sender.
 
+Events stream manager is injected on service instance and takes care to push events to all connected clients.
+
 ```java
 import jakarta.annotation.security.PermitAll;
 import jakarta.ejb.Remote;
@@ -29,6 +31,7 @@ import jakarta.inject.Inject;
 import jakarta.ws.rs.POST;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.PathParam;
+
 import js.tiny.container.net.EventStreamManager;
 
 @ApplicationScoped
@@ -47,7 +50,7 @@ public class EchoService {
 }
 ```
 
-Sent event has a single field, `text` used to convey event formatted text. This field is also known on client side.
+Sent event has a single field, `text` used to convey event formatted text. This field is also known on client side. Sent event class should implement `js.lang.Event` to be accepted by events stream manager.
 
 ```java
 import js.lang.Event;
@@ -61,6 +64,7 @@ public class ConsoleMessageEvent implements Event {
 }
 
 ```
+As one can note server logic has two not standard dependencies: `js.tiny.container.net.EventStreamManager` and `js.lang.Event`. They both are resolved by including `tiny-event-stream` module into project, see [project integration](#Project-Integration).
 
 A Javascript client opens event source and displays to console the event message. After JSON deserialization we have an object with the fields sent from server, see above `ConsoleMessageEvent`. Event source is connected to server on `server.event` resource that is mapped by web deployment descriptor.
 

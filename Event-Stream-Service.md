@@ -75,6 +75,24 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 ```
 
+## Java Client
+
+```java
+import java.io.IOException;
+import java.net.URL;
+
+import js.net.client.EventStreamClient;
+
+public class Main {
+	public static void main(String... args) throws IOException {
+		try (EventStreamClient client = new EventStreamClient(new URL("http://localhost:8080/echo/server.event"))) {
+			client.addMapping(ConsoleMessageEvent.class);
+			client.await(event -> System.out.println(event));
+		}
+	}
+}
+```
+
 ## Project Integration
 Event Stream service is provided by `tiny-event-stream` module and need to be included into project compile dependencies.
 

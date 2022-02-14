@@ -1,23 +1,6 @@
 W3C Server-Sent Events implementation.
 
-## Deployment Descriptor
-Declare the event stream event and map it to an URL path. In example we use fix `server.event` that should be used by client to open the events stream.
-
-```xml
-<web-app>
-	<servlet>
-		<servlet-name>event-stream</servlet-name>
-		<servlet-class>js.tiny.container.net.EventStreamServlet</servlet-class>
-	</servlet>
-
-	<servlet-mapping>
-		<servlet-name>event-stream</servlet-name>
-		<url-pattern>/server.event</url-pattern>
-	</servlet-mapping>
-</web-app>
-```
-
-## Working Example
+## Back-end Service
 Here is an echo service that can have one or multiple clients connected. When a client publish a message using REST request, it is pushed to all clients, including the sender.
 
 Events stream manager is injected on service instance and takes care to push events to all connected clients.
@@ -105,6 +88,23 @@ Event Stream service is provided by `tiny-event-stream` module and need to be in
 	<version>1.3.2</version>
 	<scope>provided</scope>
 </dependency>
+```
+
+## Deployment Descriptor
+Declare the event stream event and map it to an URL path. In example we use fix `server.event` that should be used by client to open the events stream.
+
+```xml
+<web-app>
+	<servlet>
+		<servlet-name>event-stream</servlet-name>
+		<servlet-class>js.tiny.container.net.EventStreamServlet</servlet-class>
+	</servlet>
+
+	<servlet-mapping>
+		<servlet-name>event-stream</servlet-name>
+		<url-pattern>/server.event</url-pattern>
+	</servlet-mapping>
+</web-app>
 ```
 
 [Server-Sent Events Protocol](Server-Sent-Events-Protocol)

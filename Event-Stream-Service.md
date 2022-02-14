@@ -1,7 +1,7 @@
 W3C Server-Sent Events implementation.
 
 ## Deployment Descriptor
-Declare the event stream event and map it to an URL path. In example we use fix `server.event` that should be used by client to open events stream.
+Declare the event stream event and map it to an URL path. In example we use fix `server.event` that should be used by client to open the events stream.
 
 ```xml
 <web-app>

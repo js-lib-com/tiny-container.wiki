@@ -46,6 +46,8 @@ public class EchoService {
 }
 ```
 
+Sent event has a single field, `text` used to convey event formatted text. This field is also known on client side.
+
 ```java
 import js.lang.Event;
 
@@ -64,7 +66,7 @@ A Javascript client opens event source and display to console event message.
 ```javascript
 document.addEventListener("DOMContentLoaded", () => {
 	const ServerEvents = new EventSource("server.event");
-	ServerEvents.addEventListener("ConsoleMessageEvent", event => console.log(JSON.parse(event.data)));
+	ServerEvents.addEventListener("ConsoleMessageEvent", event => console.log(JSON.parse(event.data).text));
 });
 ```
 

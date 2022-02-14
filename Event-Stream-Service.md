@@ -18,7 +18,7 @@ Declare the event stream event and map it to an URL path. In example we use fix 
 ```
 
 ## Working Example
-Here is an echo service that has multiple clients connected. When a client publish a message it is pushed to all, including sender.
+Here is an echo service that can have one or multiple clients connected. When a client publish a message using REST request, it is pushed to all clients, including the sender.
 
 ```java
 import jakarta.annotation.security.PermitAll;

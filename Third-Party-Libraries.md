@@ -83,3 +83,13 @@ EclipseLink Implementation of j(s)-lib Transaction API.
 	<scope>runtime</scope>
 </dependency>
 ```
+
+Client for services provided by Tiny Container via HTTP-RMI protocol and for W3C events stream.
+```xml
+<dependency>
+	<groupId>com.js-lib</groupId>
+	<artifactId>js-net-client</artifactId>
+	<version>1.3.0</version>
+	<scope>compile</scope>
+</dependency>
+```

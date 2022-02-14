@@ -46,6 +46,19 @@ public class EchoService {
 }
 ```
 
+```java
+import js.lang.Event;
+
+public class ConsoleMessageEvent implements Event {
+	private String text;
+
+	public ConsoleMessageEvent(String text, Object... args) {
+		this.text = String.format(text, args);
+	}
+}
+
+```
+
 A Javascript client opens event source and display to console event message.
 
 ```javascript

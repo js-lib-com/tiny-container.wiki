@@ -11,7 +11,7 @@ W3C Server-Sent Events implementation.
 
 	<servlet-mapping>
 		<servlet-name>event-stream</servlet-name>
-		<url-pattern>*.event</url-pattern>
+		<url-pattern>/server.event</url-pattern>
 	</servlet-mapping>
 </web-app>
 ```

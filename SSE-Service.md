@@ -1,4 +1,4 @@
-
+Implementation for JAX-RS SSE API, both server and client.
 
 ## Back-end Service
 

@@ -84,31 +84,19 @@ SSE service is provided by `tiny-sse` module and need to be included into projec
 ```
 
 ## Deployment Descriptor
-WRONG: here is about tiny container sse not jersey implementation.
-
-Declare Jersey servlet and its request mapping. Also declare business logic packages to scan for JAX-RS and CDI annotations - in our case demo package `com.jslib.demo`.
+## Deployment Descriptor
+Declare the event stream event and map it to an URL path. In example we use the fix `server.event` request path, that should be used by clients to open the events stream.
 
 ```xml
 <web-app>
 	<servlet>
-		<servlet-name>jersey-servlet</servlet-name>
-		<servlet-class>org.glassfish.jersey.servlet.ServletContainer</servlet-class>
-		<init-param>
-			<param-name>jersey.config.server.provider.packages</param-name>
-			<param-value>com.jslib.demo</param-value>
-		</init-param>
-		<load-on-startup>0</load-on-startup>
-		<async-supported>true</async-supported>
+		<servlet-name>event-stream</servlet-name>
+		<servlet-class>js.tiny.container.net.EventStreamServlet</servlet-class>
 	</servlet>
 
 	<servlet-mapping>
-		<servlet-name>jersey-servlet</servlet-name>
-		<url-pattern>/*</url-pattern>
+		<servlet-name>event-stream</servlet-name>
+		<url-pattern>/server.event</url-pattern>
 	</servlet-mapping>
 </web-app>
-```
-It is critical to enable asynchronous support to Jersey servlet using `async-supported`, otherwise servlet start fails with exception.
-
-```
-jakarta.ws.rs.ProcessingException: Attempt to suspend a connection of an asynchronous request failed in the underlying container.
 ```

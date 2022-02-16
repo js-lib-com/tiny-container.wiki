@@ -3,7 +3,6 @@ Implementation for JAX-RS SSE API, both server and client. This is the normative
 ## Back-end Service
 
 ```java
-import jakarta.inject.Inject;
 import jakarta.inject.Singleton;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.POST;
@@ -11,6 +10,8 @@ import jakarta.ws.rs.Path;
 import jakarta.ws.rs.PathParam;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.Context;
+import jakarta.ws.rs.core.MediaType;
+import jakarta.ws.rs.sse.OutboundSseEvent;
 import jakarta.ws.rs.sse.Sse;
 import jakarta.ws.rs.sse.SseBroadcaster;
 import jakarta.ws.rs.sse.SseEventSink;
@@ -18,19 +19,23 @@ import jakarta.ws.rs.sse.SseEventSink;
 @Singleton
 @Path("events")
 public class EventsService {
-	private Sse sse;
 	private SseBroadcaster broadcaster;
+	private OutboundSseEvent.Builder builder;
 
 	@Context
 	public void setContext(Sse sse) {
-		this.sse = sse;
 		this.broadcaster = sse.newBroadcaster();
+		this.builder = sse.newEventBuilder();
 	}
 
 	@POST
 	@Path("publish/{message}")
 	public void publishMessage(@PathParam("message") String message) {
-		broadcaster.broadcast(sse.newEvent(message));
+		OutboundSseEvent event = builder
+				.mediaType(MediaType.APPLICATION_JSON_TYPE)
+				.data(ConsoleMessageEvent.class, new ConsoleMessageEvent(message)).
+				build();
+		broadcaster.broadcast(event);
 	}
 
 	@GET

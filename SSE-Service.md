@@ -40,5 +40,34 @@ public class EventsService {
 		broadcaster.register(eventSink);
 	}
 }
-
 ```
+
+## Java Client
+
+```java
+import jakarta.ws.rs.client.Client;
+import jakarta.ws.rs.client.ClientBuilder;
+import jakarta.ws.rs.client.WebTarget;
+import jakarta.ws.rs.sse.SseEventSource;
+
+public class Main {
+	public static void main(String... args) throws InterruptedException {
+		Client client = ClientBuilder.newClient();
+		WebTarget target = client.target("http://localhost:8080/jersey/events/subscribe");
+
+		try (SseEventSource source = SseEventSource.target(target).build()) {
+			source.register(
+					// events consumer
+					event -> System.out.println(event),
+					// error
+					error -> error.printStackTrace(),
+					// done
+					() -> System.out.println("Event stream closed."));
+
+			source.open();
+			Thread.sleep(3600000); // consume events for one hour
+		}
+	}
+}
+```
+

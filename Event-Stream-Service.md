@@ -91,7 +91,7 @@ Event Stream service is provided by `tiny-event-stream` module and need to be in
 ```
 
 ## Deployment Descriptor
-Declare the event stream event and map it to an URL path. In example we use fix `server.event` that should be used by client to open the events stream.
+Declare the event stream event and map it to an URL path. In example we use the fix `server.event` request path, that should be used by clients to open the events stream.
 
 ```xml
 <web-app>

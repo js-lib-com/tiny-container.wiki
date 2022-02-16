@@ -1,4 +1,4 @@
-Implementation for JAX-RS SSE API, both server and client. This is the normative, but a little verbose, alternative for the proprietary [Event Stream](Event-Stream-Service) implementation. It extends [REST Service](REST-Service).
+Implementation for JAX-RS SSE API, both server and client. This is the normative, but a little verbose, alternative for the proprietary [Event Stream](Event-Stream-Service) implementation. SSE service extends the [REST Service](REST-Service).
 
 ## Back-end Service
 

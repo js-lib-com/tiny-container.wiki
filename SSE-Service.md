@@ -74,6 +74,7 @@ public class Main {
 ## Project Integration
 
 ## Deployment Descriptor
+Declare Jersey servlet and its request mapping. Also declare business logic packages to scan for JAX-RS and CDI annotations - in our case demo package `com.jslib.demo`.
 
 ```xml
 <web-app>

@@ -53,6 +53,7 @@ public class EventsService {
 import jakarta.ws.rs.client.Client;
 import jakarta.ws.rs.client.ClientBuilder;
 import jakarta.ws.rs.client.WebTarget;
+import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.sse.SseEventSource;
 
 public class Main {
@@ -62,13 +63,14 @@ public class Main {
 
 		try (SseEventSource source = SseEventSource.target(target).build()) {
 			source.register(
-					// events consumer
-					event -> System.out.println(event),
-					// error
-					error -> error.printStackTrace(),
-					// done
-					() -> System.out.println("Event stream closed."));
-
+				// events consumer
+				event -> System.out.println(event.readData(ConsoleMessageEvent.class, MediaType.APPLICATION_JSON_TYPE)),
+				// error handling
+				error -> error.printStackTrace(),
+				// events stream closed
+				() -> System.out.println("Event stream closed.")
+			);
+			
 			source.open();
 			Thread.sleep(3600000); // consume events for one hour
 		}

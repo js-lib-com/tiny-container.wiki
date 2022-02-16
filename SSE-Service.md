@@ -2,6 +2,8 @@ Implementation for JAX-RS SSE API, both server and client. This is the normative
 
 ## Back-end Service
 
+When send outbound events the default media type is `javax.ws.rs.core.MediaType#TEXT_PLAIN` so builder should explicitly use `javax.ws.rs.sse.OutboundSseEvent.Builder#mediaType(MediaType)`.
+
 ```java
 import jakarta.inject.Singleton;
 import jakarta.ws.rs.GET;

@@ -1,4 +1,4 @@
-Implementation for JAX-RS SSE API, both server and client. This is the normative alternative for proprietary [Event Stream](Event-Stream-Service) implementation.
+Implementation for JAX-RS SSE API, both server and client. This is the normative alternative for proprietary the [Event Stream](Event-Stream-Service) implementation.
 
 ## Back-end Service
 

@@ -85,6 +85,7 @@ SSE service is provided by `tiny-sse` module and need to be included into projec
 
 ## Deployment Descriptor
 WRONG: here is about tiny container sse not jersey implementation.
+
 Declare Jersey servlet and its request mapping. Also declare business logic packages to scan for JAX-RS and CDI annotations - in our case demo package `com.jslib.demo`.
 
 ```xml

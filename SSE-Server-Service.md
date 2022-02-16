@@ -23,7 +23,6 @@ public class EventsService {
 
 	@Inject
 	public EventsService(@Context Sse sse) {
-		System.out.println("EventService(Sse)");
 		this.sse = sse;
 		this.broadcaster = sse.newBroadcaster();
 	}

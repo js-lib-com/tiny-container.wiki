@@ -18,7 +18,7 @@ Here are all services provided by Tiny Container, built-in and extension modules
 | [Life Cycle](Life-Cycle-Service) | Managed instances scope and life cycle callbacks. |
 | [Performance Monitor](Performance-Monitor-Service) | Managed method meters that updates internal counters about execution time, invocation and exceptions count. |
 | [Resource](Resource-Injection-Service) | JNDI resource injection on managed instance, both both resource adapters (aka connectors) and simple environment entries. |
-| [REST](REST-Service) | REST access to business services based on JAX-RS annotations. |
+| [REST](REST-Service) | REST access to business services based on JAX-RS API. |
 | [Security](Security-Service) | Declarative, roles based, access authorization to application resources. |
 | [SSE Service](SSE-Service) | Implementation for JAX-RS SSE API, both server and client. |
 | [Timer](Timer-Service) | Timer services, both declarative calendar based and fixed period or timeout values. |

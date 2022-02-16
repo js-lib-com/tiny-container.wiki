@@ -33,8 +33,8 @@ public class EventsService {
 	public void publishMessage(@PathParam("message") String message) {
 		OutboundSseEvent event = builder
 				.mediaType(MediaType.APPLICATION_JSON_TYPE)
-				.data(ConsoleMessageEvent.class, new ConsoleMessageEvent(message)).
-				build();
+				.data(ConsoleMessageEvent.class, new ConsoleMessageEvent(message))
+				.build();
 		broadcaster.broadcast(event);
 	}
 

@@ -76,7 +76,7 @@ public class Main {
 		try (SseEventSource source = SseEventSource.target(target).build()) {
 			source.register(
 				// events consumer
-				event -> System.out.println(event.readData(ConsoleMessageEvent.class, MediaType.APPLICATION_JSON_TYPE)),
+				event -> System.out.println(event.readData(ConsoleMessageEvent.class)),
 				// error handling
 				error -> error.printStackTrace(),
 				// events stream closed

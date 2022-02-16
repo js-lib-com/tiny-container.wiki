@@ -45,8 +45,8 @@ public class ConsoleMessageEvent implements Event {
 		this.text = String.format(text, args);
 	}
 }
-
 ```
+
 As one can note server logic has two not standard dependencies: `js.tiny.container.net.EventStreamManager` and `js.lang.Event`. They both are resolved by including `tiny-event-stream` module into project, see [project integration](#Project-Integration).
 
 ## JavaScript Client

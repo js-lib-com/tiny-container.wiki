@@ -72,6 +72,16 @@ public class Main {
 ```
 
 ## Project Integration
+SSE service is provided by `tiny-sse` module and need to be included into project runtime dependencies.
+
+```xml
+<dependency>
+	<groupId>com.js-lib</groupId>
+	<artifactId>tiny-event-stream</artifactId>
+	<version>1.3.2</version>
+	<scope>runtime</scope>
+</dependency>
+```
 
 ## Deployment Descriptor
 Declare Jersey servlet and its request mapping. Also declare business logic packages to scan for JAX-RS and CDI annotations - in our case demo package `com.jslib.demo`.

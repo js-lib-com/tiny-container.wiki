@@ -84,7 +84,6 @@ SSE service is provided by `tiny-sse` module and need to be included into projec
 ```
 
 ## Deployment Descriptor
-## Deployment Descriptor
 Declare the event stream event and map it to an URL path. In example we use the fix `server.event` request path, that should be used by clients to open the events stream.
 
 ```xml

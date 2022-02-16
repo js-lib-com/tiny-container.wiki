@@ -47,6 +47,18 @@ public class EventsService {
 }
 ```
 
+Sent event has a single field, `text` used to convey event formatted text. This field is also known on client side.
+
+```java
+public class ConsoleMessageEvent {
+	private String text;
+
+	public ConsoleMessageEvent(String text, Object... args) {
+		this.text = String.format(text, args);
+	}
+}
+```
+
 ## Java Client
 
 ```java

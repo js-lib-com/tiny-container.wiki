@@ -131,7 +131,6 @@ public class EventsService {
 	private final SseBroadcaster broadcaster;
 	private final OutboundSseEvent.Builder builder;
 
-	@Context
 	public EventService(@Context Sse sse) {
 		this.broadcaster = sse.newBroadcaster();
 		this.builder = sse.newEventBuilder();

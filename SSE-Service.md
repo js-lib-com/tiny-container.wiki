@@ -122,3 +122,6 @@ Declare the event stream event and map it to an URL path. In example we use the 
 	</servlet-mapping>
 </web-app>
 ```
+
+## Known Limitations
+- Constructor `@Context` injection is not supported.

@@ -33,7 +33,7 @@ public class EventsService {
 	public void publishMessage(@PathParam("message") String message) {
 		OutboundSseEvent event = builder
 				.mediaType(MediaType.APPLICATION_JSON_TYPE)
-				.data(ConsoleMessageEvent.class, new ConsoleMessageEvent(message))
+				.data(new ConsoleMessageEvent(message))
 				.build();
 		broadcaster.broadcast(event);
 	}
@@ -60,7 +60,8 @@ public class ConsoleMessageEvent {
 ```
 
 ## Java Client
-Not very clear on `javax.ws.rs.sse.InboundSseEvent#readData(Class)` class documentation but it seems that JSON is default media type.
+Not very clear on `javax.ws.rs.sse.InboundSseEvent#readData(Class)` class documentation but it seems there is a media type discovery heuristic or maybe 
+JSON is the default media type.
 
 ```java
 import jakarta.ws.rs.client.Client;

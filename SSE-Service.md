@@ -124,4 +124,17 @@ Declare the event stream event and map it to an URL path. In example we use the 
 ```
 
 ## Known Limitations
-- Constructor `@Context` injection is not supported.
+Constructor `@Context` injection is not supported. So next piece of code will end in exception since `sse` argument is not injected and remains null.
+
+```java
+public class EventsService {
+	private final SseBroadcaster broadcaster;
+	private final OutboundSseEvent.Builder builder;
+
+	@Context
+	public EventService(@Context Sse sse) {
+		this.broadcaster = sse.newBroadcaster();
+		this.builder = sse.newEventBuilder();
+	}
+}
+```

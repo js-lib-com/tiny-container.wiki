@@ -71,3 +71,31 @@ public class Main {
 }
 ```
 
+## Project Integration
+
+## Deployment Descriptor
+
+```xml
+<web-app>
+	<servlet>
+		<servlet-name>jersey-servlet</servlet-name>
+		<servlet-class>org.glassfish.jersey.servlet.ServletContainer</servlet-class>
+		<init-param>
+			<param-name>jersey.config.server.provider.packages</param-name>
+			<param-value>com.jslib.demo</param-value>
+		</init-param>
+		<load-on-startup>0</load-on-startup>
+		<async-supported>true</async-supported>
+	</servlet>
+
+	<servlet-mapping>
+		<servlet-name>jersey-servlet</servlet-name>
+		<url-pattern>/*</url-pattern>
+	</servlet-mapping>
+</web-app>
+```
+It is critical to enable asynchronous support to Jersey servlet using `async-supported`. Otherwise there is `jakarta.ws.rs.ProcessingException` when start the servlet.
+
+```
+jakarta.ws.rs.ProcessingException: Attempt to suspend a connection of an asynchronous request failed in the underlying container.
+```

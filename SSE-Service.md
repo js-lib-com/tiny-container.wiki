@@ -60,7 +60,7 @@ public class ConsoleMessageEvent {
 ```
 
 ## Java Client
-Not very clear on `javax.ws.rs.sse.InboundSseEvent#read(Class)` class documentation but it seems that JSON is default media type.
+Not very clear on `javax.ws.rs.sse.InboundSseEvent#readData(Class)` class documentation but it seems that JSON is default media type.
 
 ```java
 import jakarta.ws.rs.client.Client;

@@ -94,7 +94,7 @@ public class Main {
 	</servlet-mapping>
 </web-app>
 ```
-It is critical to enable asynchronous support to Jersey servlet using `async-supported`. Otherwise there is `jakarta.ws.rs.ProcessingException` when start the servlet.
+It is critical to enable asynchronous support to Jersey servlet using `async-supported`. Otherwise `jakarta.ws.rs.ProcessingException` is thrown when servlet is started.
 
 ```
 jakarta.ws.rs.ProcessingException: Attempt to suspend a connection of an asynchronous request failed in the underlying container.

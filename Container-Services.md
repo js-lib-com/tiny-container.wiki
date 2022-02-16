@@ -20,8 +20,9 @@ Here are all services provided by Tiny Container, built-in and extension modules
 | [Resource](Resource-Injection-Service) | JNDI resource injection on managed instance, both both resource adapters (aka connectors) and simple environment entries. |
 | [REST](REST-Service) | REST access to business services based on JAX-RS annotations. |
 | [Security](Security-Service) | Declarative, roles based, access authorization to application resources. |
+| [SSE Service](SSE-Service) | Implementation for JAX-RS SSE API, both server and client. |
 | [Timer](Timer-Service) | Timer services, both declarative calendar based and fixed period or timeout values. |
 | [Transaction](Transaction-Service) | Declarative transactions, both mutable and immutable. |
 | [Servlet](Servlet-Service) | Java Servlet integration with Tiny Container services. |
 
-Last updated 1/10/2022.
+Last updated 2/16/2022.

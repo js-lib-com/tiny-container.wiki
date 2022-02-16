@@ -61,7 +61,7 @@ public class ConsoleMessageEvent {
 
 ## Java Client
 Not very clear on `javax.ws.rs.sse.InboundSseEvent#readData(Class)` class documentation but it seems there is a media type discovery heuristic or maybe 
-JSON is the default media type. If wants to be sure one can use `#readData(Class, MediaType)` alternative.
+JSON is the default media type. If wants to be sure one can use `#readData(Class, MediaType)` overload.
 
 ```java
 import jakarta.ws.rs.client.Client;

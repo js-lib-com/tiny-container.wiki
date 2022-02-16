@@ -18,11 +18,11 @@ import jakarta.ws.rs.sse.SseEventSink;
 @Singleton
 @Path("events")
 public class EventsService {
-	private final Sse sse;
-	private final SseBroadcaster broadcaster;
+	private Sse sse;
+	private SseBroadcaster broadcaster;
 
-	@Inject
-	public EventsService(@Context Sse sse) {
+	@Context
+	public void setContext(Sse sse) {
 		this.sse = sse;
 		this.broadcaster = sse.newBroadcaster();
 	}

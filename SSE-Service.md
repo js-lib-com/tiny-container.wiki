@@ -34,6 +34,7 @@ public class EventsService {
 	@Path("publish/{message}")
 	public void publishMessage(@PathParam("message") String message) {
 		OutboundSseEvent event = builder
+				.name(ConsoleMessageEvent.class.getSimpleName())
 				.mediaType(MediaType.APPLICATION_JSON_TYPE)
 				.data(new ConsoleMessageEvent(message))
 				.build();
@@ -59,6 +60,22 @@ public class ConsoleMessageEvent {
 		this.text = String.format(text, args);
 	}
 }
+```
+
+## JavaScript Client
+A Javascript client opens event source and displays to console the event message. After JSON deserialization we have an object with the fields sent from server, see above `ConsoleMessageEvent`. Event source is connected to server on `server.event` resource that is mapped by web deployment descriptor.
+
+```javascript
+document.addEventListener("DOMContentLoaded", () => {
+	const events = new EventSource("server.event");
+	events.addEventListener("ConsoleMessageEvent", event => console.log(JSON.parse(event.data).text));
+});
+```
+
+When register event listener we need to know event name set by server, in out case `ConsoleMessageEvent` - see `name` setter on outbound event builder from server code. If server does not send an explicit event name JavaScript client should use generic `message` event name.
+
+```javascript
+events.addEventListener("message", event => console.log(JSON.parse(event.data).text));
 ```
 
 ## Java Client

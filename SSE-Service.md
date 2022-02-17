@@ -63,7 +63,7 @@ public class ConsoleMessageEvent {
 ```
 
 ## JavaScript Client
-A Javascript client opens event source and displays to console the event message. After JSON deserialization we have an object with the fields sent from server, see above `ConsoleMessageEvent`. Event source is connected to server on `server.event` resource that is mapped by web deployment descriptor.
+A Javascript client that opens the event source and displays the event messages to console. After JSON deserialization we have an object with the fields sent from server, see above `ConsoleMessageEvent`. Event source is connected to server on `server.event` resource that is mapped by web deployment descriptor.
 
 ```javascript
 document.addEventListener("DOMContentLoaded", () => {

@@ -15,7 +15,7 @@ import jakarta.ws.rs.POST;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.PathParam;
 
-import js.tiny.container.net.EventStreamManager;
+import js.tiny.container.net.IEventStreamManager;
 
 @ApplicationScoped
 @Startup
@@ -23,7 +23,7 @@ import js.tiny.container.net.EventStreamManager;
 @PermitAll
 public class EchoService {
 	@Inject
-	private EventStreamManager eventStream;
+	private IEventStreamManager eventStream;
 
 	@POST
 	@Path("publish/{message}")

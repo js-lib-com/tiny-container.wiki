@@ -141,7 +141,7 @@ Declare the event stream event and map it to an URL path. In example we use the 
 ```
 
 ## Known Limitations
-Constructor `@Context` injection is not supported. So next piece of code will end in exception since `sse` argument is not injected and remains null.
+1. Constructor `@Context` injection is not supported. So next piece of code will end in exception since `sse` argument is not injected and remains null.
 
 ```java
 public class EventsService {
@@ -154,3 +154,5 @@ public class EventsService {
 	}
 }
 ```
+
+2. Outbound event builder supports only `application/json` media type, see `OutboundSseEvent.Builder#mediaType(MediaType)`. Current REST SSE implementation throws `UnsupportedOperationException` if attempt to use another media type.

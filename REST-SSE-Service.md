@@ -5,7 +5,7 @@ Tiny Container implementation for Server-Sent Events - SSE is highly efficient a
 ## Back-end Service
 Client obtain an event stream using a REST request to `subscribe` resource. Event sink interface is responsible for client interaction and is created by container, but is business logic responsibility to register it to the broadcaster. SSE broadcaster life cycle is controlled by business logic: is created on post-construct and closed on pre-destroy. It is critical to close broadcaster.
  
-When send outbound events the default media type is `javax.ws.rs.core.MediaType#TEXT_PLAIN` so builder should explicitly use `javax.ws.rs.sse.OutboundSseEvent.Builder#mediaType(MediaType)`.
+Tiny Container SSE implementation supports only `application/json` media type. Anyway, when send outbound events the default media type is `MediaType#TEXT_PLAIN_TYPE` so, for portable code, builder should explicitly set it to `MediaType.APPLICATION_JSON_TYPE`.
 
 ```java
 import jakarta.annotation.PostConstruct;
@@ -32,7 +32,6 @@ public class EventService {
 
 	@PostConstruct
 	private void postConstruct() {
-		log.trace("postConstruct()");
 		broadcaster = sse.newBroadcaster();
 		broadcaster.onClose(this::onEventSinkClose);
 		broadcaster.onError(this::onEventSinkError);

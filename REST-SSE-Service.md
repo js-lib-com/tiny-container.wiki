@@ -24,7 +24,7 @@ import jakarta.ws.rs.sse.SseBroadcaster;
 import jakarta.ws.rs.sse.SseEventSink;
 
 @Singleton
-public class Service {
+public class EventService {
 	@Context
 	private Sse sse;
 

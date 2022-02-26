@@ -173,7 +173,7 @@ public class EventsService {
 }
 ```
 
-2. Outbound event builder supports only `application/json` media type, see `OutboundSseEvent.Builder#mediaType(MediaType)`. Current REST SSE implementation throws `UnsupportedOperationException` if attempt to use another media type.
+2. Outbound event builder supports only `application/json` media type; current REST SSE service implementation throws `UnsupportedOperationException` if attempt to use another media type. See `OutboundSseEvent.Builder#mediaType(MediaType)`.
 
 Also not all outbound event properties are supported; current version supports only `name`, `mediaType` and `data`. Attempt to use any other property will rise `UnsupportedOperationException`.
 

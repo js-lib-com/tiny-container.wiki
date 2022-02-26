@@ -25,6 +25,8 @@ import jakarta.ws.rs.sse.SseEventSink;
 
 @Singleton
 public class EventService {
+	private static final AtomicInteger eventID = new AtomicInteger();
+
 	@Context
 	private Sse sse;
 
@@ -61,6 +63,7 @@ public class EventService {
 	@Path("publish/{message}")
 	public void publishMessage(@PathParam("message") String message) {
 		OutboundSseEvent event = sse.newEventBuilder()
+			.id(Integer.toString(eventID.getAndIncrement()))
 			.name(ConsoleMessageEvent.class.getSimpleName())
 			.mediaType(MediaType.APPLICATION_JSON_TYPE)
 			.data(new ConsoleMessageEvent(message))
@@ -183,12 +186,13 @@ public class EventsService {
 }
 ```
 
-2. Outbound event builder supports only `application/json` media type; current REST SSE service implementation throws `UnsupportedOperationException` if attempt to use another media type. Also not all outbound event properties are supported; only `name`, `mediaType` and `data`. Attempt to use any other property will rise `UnsupportedOperationException`.
+2. Outbound event builder supports only `application/json` media type; current REST SSE service implementation throws `UnsupportedOperationException` if attempt to use another media type. Although Tiny Container always uses JSON event data serialization, for portable code is recommended to explicitly invoke `mediaType(MediaType.APPLICATION_JSON_TYPE)`.
 
 ```java
 OutboundSseEvent event = sse.newEventBuilder()
-	.name(ConsoleMessageEvent.class.getSimpleName())
 	.mediaType(MediaType.APPLICATION_JSON_TYPE)
 	.data(new ConsoleMessageEvent(message))
 	.build();
 ```
+
+3. Outbound event builder does not support typed data setters: `OutboundSseEvent.Builder#data(Class type, Object data)` and `OutboundSseEvent.Builder#data(GenericType type, Object data)`. Attempt to use any of them will rise `UnsupportedOperationException`.

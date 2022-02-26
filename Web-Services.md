@@ -2,8 +2,8 @@ Tiny Container is primarily designed for back end business services consumed by 
 - [HTTP-RMI](HTTP-RMI-Service)
 - JSON-RPC
 - [REST](REST-Service)
-- Web Sockets
 - [REST SSE](REST-SSE-Service)
+- Web Sockets
 
 By far the most common data format is JSON but by no means is limited to; there is support for all common web formats...
 

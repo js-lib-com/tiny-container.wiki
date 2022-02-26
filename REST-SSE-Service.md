@@ -83,11 +83,11 @@ public class ConsoleMessageEvent {
 ```
 
 ## JavaScript Client
-A Javascript client that opens the event source and displays the event messages to console. After JSON deserialization we have an object with the fields sent from server, see above `ConsoleMessageEvent`. Event source is connected to server on `server.event` resource that is mapped by web deployment descriptor.
+A Javascript client that opens the event source and displays the event messages to console. After JSON deserialization we have an object with the fields sent from server, see above `ConsoleMessageEvent`. Event source is connected to server on `/rest/subscribe` resource that is mapped by web deployment descriptor.
 
 ```javascript
 document.addEventListener("DOMContentLoaded", () => {
-	const events = new EventSource("server.event");
+	const events = new EventSource("/rest/subscribe");
 	events.addEventListener("ConsoleMessageEvent", event => console.log(JSON.parse(event.data).text));
 });
 ```
@@ -112,7 +112,7 @@ import jakarta.ws.rs.sse.SseEventSource;
 public class Main {
 	public static void main(String... args) throws InterruptedException {
 		Client client = ClientBuilder.newClient();
-		WebTarget target = client.target("http://localhost:8080/jersey/events/subscribe");
+		WebTarget target = client.target("http://localhost:8080/rest/subscribe");
 
 		try (SseEventSource source = SseEventSource.target(target).build()) {
 			source.register(

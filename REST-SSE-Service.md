@@ -82,6 +82,13 @@ public class ConsoleMessageEvent {
 }
 ```
 
+For completeness here is how event looks like on wire: 
+```
+event:ConsoleMessageEvent\r\n
+data:{"text":"message..."}\r\n
+\r\n
+```
+
 ## JavaScript Client
 A Javascript client that opens the event source and displays the event messages to console. After JSON deserialization we have an object with the fields sent from server, see above `ConsoleMessageEvent`. Event source is connected to server on `/rest/subscribe` resource that is mapped by web deployment descriptor.
 

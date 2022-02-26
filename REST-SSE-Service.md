@@ -1,7 +1,10 @@
-Implementation for JAX-RS SSE API, both server and client. This is the normative, but a little verbose, alternative for the proprietary [Event Stream](Event-Stream-Service) implementation. SSE service extends the [REST Service](REST-Service).
+Implementation for JAX-RS SSE API, both server and client. This is the normative alternative for the proprietary [Event Stream](Event-Stream-Service) implementation. REST SSE service is part of the [REST Service](REST-Service) module.
+
+Tiny Container implementation for Server-Sent Events - SSE is highly efficient and requires container servlet with asynchronous mode. When client opens an event stream, serving servlet is finished immediately and client socket is kept opened using servlet asynchronous context. Client event stream, abstracted by SseEventSink interface, is registered to a broadcaster that have a processing loop running in an worker thread. Note that there is a single worker thread for all event streams registered to broadcaster.
 
 ## Back-end Service
-
+Client obtain an event stream using a REST request to `subscribe` resource. Event sink interface is responsible client interaction and is created by container, but is business logic responsibility to register it to the broadcaster. SSE broadcaster life cycle is controlled by business logic: is created on post-construct and closed on pre-destroy. It is critical to close broadcaster.
+ 
 When send outbound events the default media type is `javax.ws.rs.core.MediaType#TEXT_PLAIN` so builder should explicitly use `javax.ws.rs.sse.OutboundSseEvent.Builder#mediaType(MediaType)`.
 
 ```java

@@ -132,30 +132,31 @@ public class Main {
 ```
 
 ## Project Integration
-SSE service is provided by `tiny-sse` module and need to be included into project runtime dependencies.
+SSE service is provided by `tiny-rest` module and need to be included into project runtime dependencies. Compile dependencies are provided by standard JEE API.
 
 ```xml
 <dependency>
 	<groupId>com.js-lib</groupId>
-	<artifactId>tiny-sse</artifactId>
+	<artifactId>tiny-rest</artifactId>
 	<version>1.3.2</version>
 	<scope>runtime</scope>
 </dependency>
 ```
 
 ## Deployment Descriptor
-Declare the event stream event and map it to an URL path. In example we use the fix `server.event` request path, that should be used by clients to open the events stream.
+Deployment descriptor for REST SSE Service is identical with [REST Service](REST-Service#Deployment-Descriptor) only need to enable asynchronous mode. In our example we use `/rest/subscribe` request path to open the events stream that is resolved by configured URL pattern.
 
 ```xml
 <web-app>
 	<servlet>
-		<servlet-name>event-stream</servlet-name>
-		<servlet-class>js.tiny.container.net.EventStreamServlet</servlet-class>
+		<servlet-name>rest-sse</servlet-name>
+		<servlet-class>js.tiny.container.rest.RestServlet</servlet-class>
+		<async-supported>true</async-supported>
 	</servlet>
 
 	<servlet-mapping>
-		<servlet-name>event-stream</servlet-name>
-		<url-pattern>/server.event</url-pattern>
+		<servlet-name>rest-sse</servlet-name>
+		<url-pattern>/rest/*</url-pattern>
 	</servlet-mapping>
 </web-app>
 ```

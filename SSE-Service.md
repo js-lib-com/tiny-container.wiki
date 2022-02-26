@@ -5,6 +5,8 @@ Implementation for JAX-RS SSE API, both server and client. This is the normative
 When send outbound events the default media type is `javax.ws.rs.core.MediaType#TEXT_PLAIN` so builder should explicitly use `javax.ws.rs.sse.OutboundSseEvent.Builder#mediaType(MediaType)`.
 
 ```java
+import jakarta.annotation.PostConstruct;
+import jakarta.annotation.PreDestroy;
 import jakarta.inject.Singleton;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.POST;
@@ -19,26 +21,31 @@ import jakarta.ws.rs.sse.SseBroadcaster;
 import jakarta.ws.rs.sse.SseEventSink;
 
 @Singleton
-@Path("events")
-public class EventsService {
-	private SseBroadcaster broadcaster;
-	private OutboundSseEvent.Builder builder;
-
+public class Service {
 	@Context
-	public void setContext(Sse sse) {
-		this.broadcaster = sse.newBroadcaster();
-		this.builder = sse.newEventBuilder();
+	private Sse sse;
+
+	private SseBroadcaster broadcaster;
+
+	@PostConstruct
+	private void postConstruct() {
+		log.trace("postConstruct()");
+		broadcaster = sse.newBroadcaster();
+		broadcaster.onClose(this::onEventSinkClose);
+		broadcaster.onError(this::onEventSinkError);
 	}
 
-	@POST
-	@Path("publish/{message}")
-	public void publishMessage(@PathParam("message") String message) {
-		OutboundSseEvent event = builder
-				.name(ConsoleMessageEvent.class.getSimpleName())
-				.mediaType(MediaType.APPLICATION_JSON_TYPE)
-				.data(new ConsoleMessageEvent(message))
-				.build();
-		broadcaster.broadcast(event);
+	@PreDestroy
+	private void preDestroy() {
+		broadcaster.close();
+	}
+
+	private void onEventSinkClose(SseEventSink eventSink) {
+		...
+	}
+
+	private void onEventSinkError(SseEventSink eventSink, Throwable throwable) {
+		...
 	}
 
 	@GET
@@ -46,6 +53,17 @@ public class EventsService {
 	@Produces("text/event-stream")
 	public void subscribe(@Context SseEventSink eventSink) {
 		broadcaster.register(eventSink);
+	}
+
+	@POST
+	@Path("publish/{message}")
+	public void publishMessage(@PathParam("message") String message) {
+		OutboundSseEvent event = sse.newEventBuilder()
+			.name(ConsoleMessageEvent.class.getSimpleName())
+			.mediaType(MediaType.APPLICATION_JSON_TYPE)
+			.data(new ConsoleMessageEvent(message))
+			.build();
+		broadcaster.broadcast(event);
 	}
 }
 ```
@@ -156,3 +174,13 @@ public class EventsService {
 ```
 
 2. Outbound event builder supports only `application/json` media type, see `OutboundSseEvent.Builder#mediaType(MediaType)`. Current REST SSE implementation throws `UnsupportedOperationException` if attempt to use another media type.
+
+Also not all outbound event properties are supported; current version supports only `name`, `mediaType` and `data`. Attempt to use any other property will rise `UnsupportedOperationException`.
+
+```java
+OutboundSseEvent event = sse.newEventBuilder()
+	.name(ConsoleMessageEvent.class.getSimpleName())
+	.mediaType(MediaType.APPLICATION_JSON_TYPE)
+	.data(new ConsoleMessageEvent(message))
+	.build();
+```

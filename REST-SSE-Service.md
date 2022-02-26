@@ -3,7 +3,7 @@ Implementation for JAX-RS SSE API, both server and client. This is the normative
 Tiny Container implementation for Server-Sent Events - SSE is highly efficient and requires container servlet with asynchronous mode. When client opens an event stream, serving servlet is released immediately and client socket is kept opened using servlet asynchronous context. Client event stream, abstracted by SseEventSink interface, is registered to a broadcaster that have a processing loop running in an worker thread. Note that there is a single worker thread for all event streams registered to broadcaster.
 
 ## Back-end Service
-Client obtain an event stream using a REST request to `subscribe` resource. Event sink interface is responsible for client interaction and is created by container, but is business logic responsibility to register it to the broadcaster. SSE broadcaster life cycle is controlled by business logic: is created on post-construct and closed on pre-destroy. It is critical to close broadcaster.
+Client obtain an event stream using a REST request to `subscribe` resource. Event sink interface is responsible for client interaction and is created by container, but is business logic responsibility to register it to the broadcaster. SSE broadcaster life cycle is also controlled by business logic: is created on post-construct and closed on pre-destroy. It is critical to close broadcaster.
  
 Tiny Container SSE implementation supports only `application/json` media type. Anyway, when send outbound events the default media type is `MediaType#TEXT_PLAIN_TYPE` so, for portable code, builder should explicitly set it to `MediaType.APPLICATION_JSON_TYPE`.
 

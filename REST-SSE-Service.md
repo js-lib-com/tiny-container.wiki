@@ -88,6 +88,7 @@ public class ConsoleMessageEvent {
 For completeness here is how event looks on wire: 
 ```
 event:ConsoleMessageEvent\r\n
+id:123\r\n
 data:{"text":"message..."}\r\n
 \r\n
 ```

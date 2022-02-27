@@ -21,6 +21,16 @@ For REST servlet mapping we cannot use extension like `*.rmi` because REST proto
 
 ## Request Routing
 
+## Path Parameters
+Most common way to send parameters are via request path variables. Request path is declared using `@Path` annotation and a variable has a name declared inside brackets. Variable name should match parameter name declared with `@PathParam` annotation.
+```java
+@POST
+@Path("hello/{name}/{age}")
+public String hello(@PathParam("name") String name, @PathParam("age") int age) {
+	return String.format("Hello %s, of %d years old!", name, age);
+}
+```
+
 ## Consume JSON
 JSON serialized objects can be sent by client using entity-body and content type of `application/json`. In this case there is no annotation for resource method parameter and is known as entity parameter; note that there can be at most one entity parameter per resource method.
 

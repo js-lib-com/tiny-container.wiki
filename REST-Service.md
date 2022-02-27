@@ -22,7 +22,9 @@ For REST servlet mapping we cannot use extension like `*.rmi` because REST proto
 ## Request Routing
 
 ## Consume JSON
-JSON serialized objects can be sent by client using entity-body and content type of `application/json`. In this case there is no annotation for resource method parameter; anyway, note that there can be a single parameter without annotation per resource method.
+JSON serialized objects can be sent by client using entity-body and content type of `application/json`. In this case there is no annotation for resource method parameter; note that there can be a single parameter without annotation per resource method.
+
+`@Consumes` annotation is not strictly necessary since container detects from entity-headers that request contains a JSON serialized object. Anyway, for code portability between containers is recommended to declare it explicitly.
 
 ```java
 	@POST

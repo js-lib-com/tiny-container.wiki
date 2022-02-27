@@ -1,4 +1,4 @@
-W3C Server-Sent Events implementation. This is a proprietary implementation that uses long-running HTTP connections which each tied up a servlet thread, which is inefficient. Anyway, it still can be used for simple projects with up to one hundreds concurrent clients and does not require asynchronous support from servlet container. For serious production use [REST SSE](REST-SSE-Service) which takes advantage of asynchronous mode.
+W3C Server-Sent Events implementation. This is a proprietary implementation that uses long-running HTTP connections which each tied up a servlet thread, which is inefficient. Anyway, it still can be used for simple projects with up to one hundred concurrent clients and does not require asynchronous support from servlet container. For serious production use [REST SSE](REST-SSE-Service) which takes advantage of asynchronous mode.
 
 ## Back-end Service
 Here is an echo service that can have one or multiple clients connected. When a client publish a message using REST request, it is pushed to all clients, including the sender.

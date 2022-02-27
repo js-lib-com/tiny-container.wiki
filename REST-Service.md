@@ -45,7 +45,7 @@ public String hello(Person person, @PathParam("profession") String profession) {
 ```
 
 ## Produce JSON
-When produce objects serialized JSON back to client is mandatory to declare media type using `@Produces` annotation. Resource method parameters can be of any type, including entity parameter of JSON content type.
+When produce objects serialized JSON is mandatory to declare media type `application/json` using `@Produces` annotation. Resource method parameters can be of any type and in any order, including entity parameter of JSON content type. Limitation for at most one entity parameter applies in this case too.
 ```java
 @GET
 @Path("person/{name}/{age}")

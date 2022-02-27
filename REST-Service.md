@@ -21,6 +21,18 @@ For REST servlet mapping we cannot use extension like `*.rmi` because REST proto
 
 ## Request Routing
 
+## Consume JSON
+JSON serialized objects can be sent by client using entity-body and content type of `application/json`. In this case there is no annotation for resource method parameter; anyway, note that there can be a single parameter without annotation per resource method.
+
+```java
+	@POST
+	@Path("hello/person")
+	@Consumes(MediaType.APPLICATION_JSON)
+	public String hello(Person person) {
+		return String.format("Hello %s, of %d years old!", person.getName(), person.getAge());
+	}
+```
+
 ## Project Integration
 REST service is provided by `tiny-rest` module that need to be included into project runtime dependencies.
 

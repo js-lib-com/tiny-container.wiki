@@ -26,22 +26,22 @@ JSON serialized objects can be sent by client using entity-body and content type
 
 `@Consumes` annotation is not strictly necessary since container detects from entity-headers that request contains a JSON serialized object. Anyway, for code portability between containers is recommended to declare it explicitly.
 ```java
-	@POST
-	@Path("hello/person")
-	@Consumes(MediaType.APPLICATION_JSON)
-	public String hello(Person person) {
-		return String.format("Hello %s, of %d years old!", person.getName(), person.getAge());
-	}
+@POST
+@Path("hello/person")
+@Consumes(MediaType.APPLICATION_JSON)
+public String hello(Person person) {
+	return String.format("Hello %s, of %d years old!", person.getName(), person.getAge());
+}
 ```
 
 Is possible to combine entity parameter with any other parameter types and in any order but limitation for at most one entity parameter holds still true.
 ```java
-	@POST
-	@Path("hello/person/{profession}")
-	@Consumes(MediaType.APPLICATION_JSON)
-	public String hello(Person person, @PathParam("profession") String profession) {
-		return String.format("Hello %s - %s, of %d years old!", person.getName(), profession, person.getAge());
-	}
+@POST
+@Path("hello/person/{profession}")
+@Consumes(MediaType.APPLICATION_JSON)
+public String hello(Person person, @PathParam("profession") String profession) {
+	return String.format("Hello %s - %s, of %d years old!", person.getName(), profession, person.getAge());
+}
 ```
 
 ## Project Integration

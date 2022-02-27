@@ -44,6 +44,17 @@ public String hello(Person person, @PathParam("profession") String profession) {
 }
 ```
 
+## Produce JSON
+When produce objects serialized JSON back to client is mandatory to declare media type using `@Produces` annotation. Resource method parameters can be of any type, including entity parameter of JSON content type.
+```java
+@GET
+@Path("person/{name}/{age}")
+@Produces(MediaType.APPLICATION_JSON)
+public Person person(@PathParam("name") String name, @PathParam("age") int age) {
+	return new Person(name, age);
+}
+```
+
 ## Project Integration
 REST service is provided by `tiny-rest` module that need to be included into project runtime dependencies.
 

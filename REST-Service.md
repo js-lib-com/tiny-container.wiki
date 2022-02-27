@@ -24,7 +24,7 @@ For REST servlet mapping we cannot use extension like `*.rmi` because REST proto
 ## Path Parameters
 Most common way to send parameters are via request path variables. Request path is declared on resource method using `@Path` annotation and a variable has a name declared inside brackets. Variable name should match parameter name declared with `@PathParam` annotation.
 
-To invoke resource method one should use an URL like this: `http://server.com/rest/hello/Iulian%20Rotaru/58`
+To invoke resource method one should use an URL like this: `http://server.com/rest/hello/Iulian%20Rotaru/58` . Returned string will be `Hello Iulian Rotaru, of 58 years old!`.
 ```java
 @POST
 @Path("hello/{name}/{age}")

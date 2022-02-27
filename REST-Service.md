@@ -33,6 +33,27 @@ public String hello(@PathParam("name") String name, @PathParam("age") int age) {
 }
 ```
 
+## Query Parameters
+
+To invoke resource method one should use an URL like this: `http://server.com/rest/hello?name=Iulian Rotaru&age=58`
+```java
+@POST
+@Path("hello")
+public String hello(@QueryParam("name") String name, @QueryParam("age") int age) {
+	return String.format("Hello %s, of %d years old!", name, age);
+}
+```
+
+## Matrix Parameters
+
+To invoke resource method one should use an URL like this: `http://server.com/rest/hello;name=Iulian Rotaru;age=58`
+```java
+@POST
+@Path("hello")
+public String helloMatrix(@MatrixParam("name") String name, @MatrixParam("age") int age) {
+	return String.format("Hello %s, of %d years old!", name, age);
+}
+```
 ## Consume JSON
 JSON serialized objects can be sent by client using entity-body and content type of `application/json`. In this case there is no annotation for resource method parameter and is known as entity parameter; note that there can be at most one entity parameter per resource method.
 

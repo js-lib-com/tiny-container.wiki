@@ -16,7 +16,7 @@
 
 - [Extensions](Extensions)
   - [SPI](SPI-Module)
-  - [Extension Point](Extension-Point)
+  - [Custom Service](Custom-Service)
   - [Connector](Extension-Connector)
 
 - [Implementation Details](Implementation-Details)

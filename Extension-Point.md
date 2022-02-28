@@ -1,1 +1,0 @@
-Extension point is where container service is inserted.

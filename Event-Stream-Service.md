@@ -1,23 +1,9 @@
-W3C Server-Sent Events implementation.
+W3C Server-Sent Events implementation. This is a proprietary implementation that uses long-running HTTP connections which each tied up a servlet thread, which is inefficient. Anyway, it still can be used for simple projects with up to one hundred concurrent clients and does not require asynchronous support from servlet container. For serious production use [REST SSE](REST-SSE-Service) which takes advantage of asynchronous mode.
 
-## Deployment Descriptor
+## Back-end Service
+Here is an echo service that can have one or multiple clients connected. When a client publish a message using REST request, it is pushed to all clients, including the sender.
 
-```xml
-<web-app>
-	<servlet>
-		<servlet-name>event-stream</servlet-name>
-		<servlet-class>js.tiny.container.net.EventStreamServlet</servlet-class>
-	</servlet>
-
-	<servlet-mapping>
-		<servlet-name>event-stream</servlet-name>
-		<url-pattern>*.event</url-pattern>
-	</servlet-mapping>
-</web-app>
-```
-
-## Working Example
-Here is an echo service that has multiple clients connected. When a client publish a message it is pushed to all, including sender.
+Events stream manager is injected on service instance and takes care to push events to all connected clients.
 
 ```java
 import jakarta.annotation.security.PermitAll;
@@ -28,7 +14,8 @@ import jakarta.inject.Inject;
 import jakarta.ws.rs.POST;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.PathParam;
-import js.tiny.container.net.EventStreamManager;
+
+import js.tiny.container.net.IEventStreamManager;
 
 @ApplicationScoped
 @Startup
@@ -36,7 +23,7 @@ import js.tiny.container.net.EventStreamManager;
 @PermitAll
 public class EchoService {
 	@Inject
-	private EventStreamManager eventStream;
+	private IEventStreamManager eventStream;
 
 	@POST
 	@Path("publish/{message}")
@@ -46,12 +33,49 @@ public class EchoService {
 }
 ```
 
-A Javascript client opens event source and display to console event message.
+Sent event has a single field, `text` used to convey event formatted text. This field is also known on client side. Sent event class should implement `js.lang.Event` to be accepted by events stream manager.
+
+```java
+import js.lang.Event;
+
+public class ConsoleMessageEvent implements Event {
+	private String text;
+
+	public ConsoleMessageEvent(String text, Object... args) {
+		this.text = String.format(text, args);
+	}
+}
+```
+
+As one can note server logic has two not standard dependencies: `js.tiny.container.net.EventStreamManager` and `js.lang.Event`. They both are resolved by including `tiny-event-stream` module into project, see [project integration](#Project-Integration).
+
+## JavaScript Client
+A Javascript client opens event source and displays to console the event message. After JSON deserialization we have an object with the fields sent from server, see above `ConsoleMessageEvent`. Event source is connected to server on `server.event` resource that is mapped by web deployment descriptor.
 
 ```javascript
-ServerEvents = new EventSource("server.event");
+document.addEventListener("DOMContentLoaded", () => {
+	const ServerEvents = new EventSource("server.event");
+	ServerEvents.addEventListener("ConsoleMessageEvent", event => console.log(JSON.parse(event.data).text));
+});
+```
 
-ServerEvents.addEventListener("ConsoleMessageEvent", event => console.log(JSON.parse(event.data)));
+## Java Client
+
+```java
+import java.io.IOException;
+import java.net.URL;
+
+import js.net.client.EventStreamClient;
+
+public class Main {
+	public static void main(String... args) throws IOException {
+		URL eventStreamURL = new URL("http://localhost:8080/echo/server.event");
+		try (EventStreamClient client = new EventStreamClient(eventStreamURL)) {
+			client.addMapping(ConsoleMessageEvent.class);
+			client.await(event -> System.out.println(event));
+		}
+	}
+}
 ```
 
 ## Project Integration
@@ -64,6 +88,23 @@ Event Stream service is provided by `tiny-event-stream` module and need to be in
 	<version>1.3.2</version>
 	<scope>provided</scope>
 </dependency>
+```
+
+## Deployment Descriptor
+Declare the event stream event and map it to an URL path. In example we use the fix `server.event` request path, that should be used by clients to open the events stream.
+
+```xml
+<web-app>
+	<servlet>
+		<servlet-name>event-stream</servlet-name>
+		<servlet-class>js.tiny.container.net.EventStreamServlet</servlet-class>
+	</servlet>
+
+	<servlet-mapping>
+		<servlet-name>event-stream</servlet-name>
+		<url-pattern>/server.event</url-pattern>
+	</servlet-mapping>
+</web-app>
 ```
 
 [Server-Sent Events Protocol](Server-Sent-Events-Protocol)

@@ -21,6 +21,73 @@ For REST servlet mapping we cannot use extension like `*.rmi` because REST proto
 
 ## Request Routing
 
+## Path Parameters
+Most common way to send parameters are via request path variables. Request path is declared on resource method using `@Path` annotation and a variable has a name declared inside brackets. Variable name should match parameter name declared with `@PathParam` annotation.
+
+To invoke resource method one should use an URL like this: `http://server.com/rest/hello/Iulian%20Rotaru/58` . Returned string will be `Hello Iulian Rotaru, of 58 years old!`.
+```java
+@POST
+@Path("hello/{name}/{age}")
+public String hello(@PathParam("name") String name, @PathParam("age") int age) {
+	return String.format("Hello %s, of %d years old!", name, age);
+}
+```
+
+## Query Parameters
+
+URL to invoke this resource method: `http://server.com/rest/hello?name=Iulian Rotaru&age=58`
+```java
+@POST
+@Path("hello")
+public String hello(@QueryParam("name") String name, @QueryParam("age") int age) {
+	return String.format("Hello %s, of %d years old!", name, age);
+}
+```
+
+## Matrix Parameters
+
+URL to invoke this resource method: `http://server.com/rest/hello;name=Iulian Rotaru;age=58`
+```java
+@POST
+@Path("hello")
+public String hello(@MatrixParam("name") String name, @MatrixParam("age") int age) {
+	return String.format("Hello %s, of %d years old!", name, age);
+}
+```
+## Consume JSON
+JSON serialized objects can be sent by client using entity-body and content type of `application/json`. In this case there is no annotation for resource method parameter and is known as entity parameter; note that there can be at most one entity parameter per resource method.
+
+`@Consumes` annotation is not strictly necessary since container detects from entity-headers that request contains a JSON serialized object. Anyway, for code portability between containers is recommended to declare it explicitly.
+```java
+@POST
+@Path("hello/person")
+@Consumes(MediaType.APPLICATION_JSON)
+public String hello(Person person) {
+	return String.format("Hello %s, of %d years old!", person.getName(), person.getAge());
+}
+```
+
+Is possible to combine entity parameter with any other parameter types and in any order but limitation for at most one entity parameter holds still true.
+```java
+@POST
+@Path("hello/person/{profession}")
+@Consumes(MediaType.APPLICATION_JSON)
+public String hello(Person person, @PathParam("profession") String profession) {
+	return String.format("Hello %s - %s, of %d years old!", person.getName(), profession, person.getAge());
+}
+```
+
+## Produce JSON
+When produce objects serialized JSON is mandatory to declare media type `application/json` using `@Produces` annotation. Resource method parameters can be of any type and in any order, including entity parameter of JSON content type. Limitation for at most one entity parameter applies in this case too.
+```java
+@GET
+@Path("person/{name}/{age}")
+@Produces(MediaType.APPLICATION_JSON)
+public Person person(@PathParam("name") String name, @PathParam("age") int age) {
+	return new Person(name, age);
+}
+```
+
 ## Project Integration
 REST service is provided by `tiny-rest` module that need to be included into project runtime dependencies.
 

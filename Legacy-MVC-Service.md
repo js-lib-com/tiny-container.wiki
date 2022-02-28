@@ -8,6 +8,10 @@ MVC requests are processed by `js.tiny.container.mvc.ResourceServlet` that shoul
 	<servlet>
 		<servlet-name>mvc-servlet</servlet-name>
 		<servlet-class>js.tiny.container.mvc.ResourceServlet</servlet-class>
+		<init-param>
+			<param-name>js.tiny.container.mvc.login</param-name>
+			<param-value>login.htm</param-value>
+		</init-param>
 		<load-on-startup>1</load-on-startup>
 	</servlet>
 

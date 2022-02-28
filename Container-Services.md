@@ -1,4 +1,10 @@
-Tiny Container is highly modular, its architecture resembling micro-kernel pattern. It has a minimal core of couple classes and container service modules loaded at runtime with standard Java service loader.
+Tiny Container is highly modular, its architecture resembling micro-kernel pattern. It has a minimal core of couple classes -responsible for container life cycle and extension points handling, and container service modules loaded at runtime with standard Java service loader.
+
+![](images/container-architecture.svg)
+
+On business logic, container [services](Container-Services) are declared using standard JEE [annotations](Annotations). Anyway, there are couple proprietary services provided by Tiny Container and custom container services are supported. In fact is a good practice to add [custom container services](Custom-Service) when there is functionality common to multiple business modules.
+
+Here are all services provided by Tiny Container, built-in and extension modules, standard and proprietary.
 
 | Container Service | Description |
 |-------------------|-------------|
@@ -12,10 +18,11 @@ Tiny Container is highly modular, its architecture resembling micro-kernel patte
 | [Life Cycle](Life-Cycle-Service) | Managed instances scope and life cycle callbacks. |
 | [Performance Monitor](Performance-Monitor-Service) | Managed method meters that updates internal counters about execution time, invocation and exceptions count. |
 | [Resource](Resource-Injection-Service) | JNDI resource injection on managed instance, both both resource adapters (aka connectors) and simple environment entries. |
-| [REST](REST-Service) | REST access to business services based on JAX-RS annotations. |
+| [REST](REST-Service) | REST access to business services based on JAX-RS API. |
 | [Security](Security-Service) | Declarative, roles based, access authorization to application resources. |
+| [SSE Service](SSE-Service) | Implementation for JAX-RS SSE API, both server and client. |
 | [Timer](Timer-Service) | Timer services, both declarative calendar based and fixed period or timeout values. |
 | [Transaction](Transaction-Service) | Declarative transactions, both mutable and immutable. |
 | [Servlet](Servlet-Service) | Java Servlet integration with Tiny Container services. |
 
-Last updated 1/10/2022.
+Last updated 2/16/2022.

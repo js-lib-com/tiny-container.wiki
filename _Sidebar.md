@@ -1,6 +1,7 @@
 - [Home](Home)
 
 - [User's Guide](User-Guide)
+  - [Business Code Portability](Business-Code-Portability)
   - [Overview](Container-Overview)
     - [Dependency Injection](Container-Overview#Dependency-Injection)
     - [Managed Instances](Container-Overview#Managed-Instances)

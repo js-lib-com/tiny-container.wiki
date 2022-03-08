@@ -5,6 +5,10 @@ REST requests must be routed to `js.tiny.container.rest.RestServlet` servlet. Fo
 
 ```xml
 <web-app>
+	<listener>
+		<listener-class>js.tiny.container.servlet.TinyContainer</listener-class>
+	</listener>
+
 	<servlet>
 		<servlet-name>rest-servlet</servlet-name>
 		<servlet-class>js.tiny.container.rest.RestServlet</servlet-class>

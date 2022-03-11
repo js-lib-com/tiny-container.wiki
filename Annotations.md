@@ -17,6 +17,8 @@ Almost all annotations are provided by JEE. There are couple of extension annota
 | [@GET](GET-Annotation) | Indicates that the annotated method responds to HTTP GET requests. |
 | [@HttpMethod](HttpMethod-Annotation) | Associates the name of a HTTP method with an annotation. A Java method annotated with a runtime annotation that is itself annotated with this annotation will be used to handle HTTP requests of the indicated HTTP method. |
 | [@Inject](Inject-Annotation) | Identifies injectable constructors, methods, and fields. May apply to static as well as instance members. |
+| [@Local](Local-Annotation) | Managed class visible on running context or inside virtual private cloud. |
+| [@LocalBean](Local-Bean) | Managed class visible only on application. |
 | [@ManagedBean](ManagedBean-Annotation) | Current implementation uses @ManagedBean annotation only to enable [managed proxy](Managed-Proxy). |
 | [@Named](Named-Annotation) | Injection qualifier annotation for named instances. |
 | [@Path](Path-Annotation) | Identifies the URI path that a resource class or class method will serve requests for. |
@@ -28,7 +30,7 @@ Almost all annotations are provided by JEE. There are couple of extension annota
 | [@Priority](Priority-Annotation) | The @Priority annotation can be applied to classes or parameters to indicate in what order they should be used. |
 | [@Produces](Produces-Annotation) |  Defines the media type(s) that the methods of a resource class can produce. If not specified then a container will assume that any type can be produced. |
 | [@PUT](PUT-Annotation) | Indicates that the annotated method responds to HTTP PUT requests. |
-| [@Remote](Remote-Annotation) | Declares the remote business interface(s) for a session bean. |
+| [@Remote](Remote-Annotation) | Managed class visible on remote clients hosted on different running context. |
 | [@RequestScoped](RequestScoped-Annotation) | Scope annotation to mark instances with HTTP request scope. Once created, request instances are kept on Servlet HTTP request and reused till HTTP request processing end. |
 | [@Resource](Resource-Annotation) | The Resource annotation marks a resource that is needed by the application.  |
 | [@RolesAllowed](RolesAllowed-Annotation) | Specifies the list of roles permitted to access method(s) in an application. |

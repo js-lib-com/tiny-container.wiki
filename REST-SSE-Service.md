@@ -159,6 +159,10 @@ Deployment descriptor for REST SSE Service is identical with [REST Service](REST
 
 ```xml
 <web-app>
+	<listener>
+		<listener-class>js.tiny.container.servlet.TinyContainer</listener-class>
+	</listener>
+
 	<servlet>
 		<servlet-name>rest-sse</servlet-name>
 		<servlet-class>js.tiny.container.rest.RestServlet</servlet-class>

@@ -52,6 +52,8 @@ public class AppService {
 }
 ```
 
+See [Business Code Portability](Business-Code-Portability) case study.
+
 ## Embedded
 Tiny Container is designed to be embedded into standalone applications that run in Java SE environment. 
 

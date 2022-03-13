@@ -1,0 +1,1 @@
+Managed class visible on running context or inside virtual private cloud.

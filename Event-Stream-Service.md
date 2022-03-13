@@ -95,6 +95,10 @@ Declare the event stream event and map it to an URL path. In example we use the 
 
 ```xml
 <web-app>
+	<listener>
+		<listener-class>js.tiny.container.servlet.TinyContainer</listener-class>
+	</listener>
+
 	<servlet>
 		<servlet-name>event-stream</servlet-name>
 		<servlet-class>js.tiny.container.net.EventStreamServlet</servlet-class>

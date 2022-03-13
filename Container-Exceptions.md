@@ -1,6 +1,7 @@
 Exceptions thrown by Tiny Container, core or service modules.
 
 - [Authorization Exception](#Authorization-Exception)
+- [Illegal State Exception](#Illegal-State-Exception)
 - [No Context Param Exception](#NoContextParamException)
 - [Service Configuration Exception](#Service-Configuration-Exception)
 
@@ -10,6 +11,9 @@ Attempt to access private resource without proper authorization.
 Checked exception `js.tiny.container.spi.AuthorizationException` is thrown by [security service](Security-Service) when there is an attempt to access a private resource but requester is not authenticated or does not have authorization for that particular resource.
 
 In the most generic use case one can access private resources only after authentication. It is reasonable to consider normal flow when access private resources after authentication and breaking this normal flow as exception.
+
+## Illegal State Exception
+An object is not in the right state, e.g. managed class with multiple post-construct methods or with overloaded methods.
 
 ## No Context Param Exception
 Missing mandatory context parameter.

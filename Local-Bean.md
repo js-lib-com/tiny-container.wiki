@@ -1,0 +1,1 @@
+Managed class visible only on application.

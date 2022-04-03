@@ -16,8 +16,8 @@
 
 
 ```
-Benchmark                      Mode  Cnt  Score    Error  Units
-TinyServerVsTomcat.jetty       avgt   20  0.039 ▒  0.001   s/op
-TinyServerVsTomcat.tinyServer  avgt   20  0.039 ▒  0.001   s/op
-TinyServerVsTomcat.tomcat      avgt   20  0.039 ▒  0.001   s/op
+Benchmark                         Mode  Cnt   Score   Error  Units
+RequestProcessingTime.jetty       avgt   20  38.491 ▒ 0.057  ms/op
+RequestProcessingTime.tinyServer  avgt   20  38.940 ▒ 1.140  ms/op
+RequestProcessingTime.tomcat      avgt   20  38.445 ▒ 0.090  ms/op
 ```

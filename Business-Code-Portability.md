@@ -13,3 +13,11 @@
 
 ## Standalone Applications
 ![](images/business-code-portability-standalone-app.svg)
+
+
+```
+Benchmark                      Mode  Cnt  Score    Error  Units
+TinyServerVsTomcat.jetty       avgt   20  0.039 ▒  0.001   s/op
+TinyServerVsTomcat.tinyServer  avgt   20  0.039 ▒  0.001   s/op
+TinyServerVsTomcat.tomcat      avgt   20  0.039 ▒  0.001   s/op
+```

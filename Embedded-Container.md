@@ -140,6 +140,7 @@ respective,
 
 Bootstrap and injector configuration modules depends for compilation on [j(s) Embedded Container](https://github.com/js-lib-com/api/wiki/Embedded-Container-API), respective [j(s) Injector](https://github.com/js-lib-com/api/wiki/Injector-API) APIs, both included by container core.
 
-Compile dependencies for business classes are resolved by [j(s) JEE API](https://github.com/js-lib-com/api/wiki/JEE-API) library that is also included by container core. Business classes may have third party dependencies.
+Compile dependencies for business classes are resolved by [j(s) EE API](https://github.com/js-lib-com/api/wiki/JEE-API) library that is also included by container core. Business classes may have third party dependencies.
 
+---
 Last updated 1/16/2022.

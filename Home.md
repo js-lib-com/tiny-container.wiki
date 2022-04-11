@@ -105,4 +105,5 @@ Server side logic should deal only with business logic and persistence, exposed 
 
 Tiny Server is aware of this trend and focus itself on backend server logic.
 
+---
 Last updated 4/11/2022.

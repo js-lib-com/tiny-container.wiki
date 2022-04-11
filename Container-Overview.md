@@ -1,10 +1,15 @@
-The ultimate goal of code writing is to provide customers with business services. In the abstract, there will always be a customer who consumes some services and in many cases cross-cutting services are needed; otherwise [AOP](https://en.wikipedia.org/wiki/Aspect-oriented_programming) would not have been invented ;-).
+The ultimate goal of writing an application is to provide some sort of services. In the abstract, there will always be a client who consumes some services fulfilling concrete business needs and in many cases cross-cutting services are needed.
 
 Tiny Container services allow developer to focus strictly on business concerns, whereas additional, cross-cutting concerns are handled by container. Application developer is not required to be an expert at system-level programming; usually does not program transactions, security, remote access, or other services into the business logic but relies on container for these.
 
 ![](images/container-overview.svg)
 
-Tiny Container services are declared on business code using standard JEE annotations. This ensure code independence on container implementation and promote code reuse; business code can be moved into any running context supporting JEE annotations.
+In the end services are provided by business methods deployed on container. Client sends its request to a connector that route the request to container; container applies invocation services and only after that route the request to the business method. Invocation services can be executed before, after or around business method logic. For example security services are executed before whereas transaction services are executed around the business method.
+
+Business method is defined in a business class with life cycle controller by container, for which reason the class implemented the business logic is known as managed class. There are container services enacted when managed class is loaded or managed instance is created, namely class and instance services.
+
+## Service Annotations
+Tiny Container services are declared on business code using standard Jakarta EE annotations. This ensure code independence on container implementation and promote code reuse; business code can be moved into any running context supporting Jakarta EE annotations.
 
 This code snippet is functional and has no dependency on Tiny Container. It can be moved without changes into another applications server.
 
@@ -24,7 +29,7 @@ import jakarta.inject.Inject;
 @Startup
 @Remote
 @RolesAllowed("admin")
-public class AppService {
+public class BusinessService {
 	@Resource(name = "service.name")
 	private String name;
 
@@ -42,25 +47,6 @@ public class AppService {
 
 	@Schedule(minute = "30", hour = "4")
 	private void timer() { }
-}
-```
-
-Anyway, for special use cases, where programmatic control is needed one can sacrifice business code reuse and directly access Tiny Container APIs.
-
-In next hypothetical example one may want to access current HTTP request details, but need to import Tiny Container packages.
-
-```java
-import js.tiny.container.spi.IContainer;
-import js.tiny.container.servlet.RequestContext;
-
-public class AppService {
-	@Inject
-	private IContainer container;
-	
-	public void process() {
-		RequestContext request = container.getInstance(RequestContext.class);
-		// do something with current request
-	}
 }
 ```
 
@@ -131,10 +117,3 @@ public class AppService {
 	}
 }
 ```
-
-## Distributed MVC
-MVC architecture refactored for smart clients:
-- Active model on back end,
-- View / Controller on front end.
-
-Client devices are not dumb anymore, for a decade or more now. There is no need to load presentation from server; load content and create presentation customized for device, on client.

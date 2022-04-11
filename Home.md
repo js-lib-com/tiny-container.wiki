@@ -94,7 +94,7 @@ Tiny Container can also integrate external services using service adapters. For 
 
 ![](images/container-services.svg)
 
-For modules description see [container services](Container-Services)
+For Tiny Container modules description see [container services](Container-Services).
 
 ## Server MVC is Dead
 All technologies that generates dynamic HTML content on server side, using the well known MVC design, are no more suitable for current client devices - both computers and mobile devices.
@@ -105,3 +105,4 @@ Server side logic should deal only with business logic and persistence, exposed 
 
 Tiny Server is aware of this trend and focus itself on backend server logic.
 
+Last updated 4/11/2022.

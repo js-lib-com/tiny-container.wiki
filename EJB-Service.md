@@ -23,6 +23,20 @@ public class HumanResources implements IHumanResourcesRemote {
 }
 ```
 
+## Project Integration
+Server application has a compile time dependency on [@Remote](Remote-Annotation) annotation that is provided by [j(s) EE API](https://github.com/js-lib-com/api/wiki/EE-API), that is included in every Tiny Container application.
+
+On runtime depends on `http-rmi` module that should be included.
+
+```xml
+<dependency>
+	<groupId>com.js-lib</groupId>
+	<artifactId>tiny-event-stream</artifactId>
+	<version>1.3.2</version>
+	<scope>runtime</scope>
+</dependency>
+```
+
 ## Client Application
 On local application - acting as a client for remote application, inject remote interface.
 
@@ -38,8 +52,6 @@ public class CustomerService {
 ```
 
 ## Project Integration
-On server application there is nothing to do since [@Remote](Remote-Annotation) annotation is provided by [j(s) EE API](https://github.com/js-lib-com/api/wiki/EE-API) that is included in every Tiny Container application.
-
 Event Stream service is provided by `tiny-event-stream` module and need to be included into project compile dependencies.
 
 ```xml

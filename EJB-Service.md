@@ -36,3 +36,17 @@ public class CustomerService {
 	}
 }
 ```
+
+## Project Integration
+On server application there is nothing to do since [@Remote](Remote-Annotation) is provided by [j(s) EE API](https://github.com/js-lib-com/api/tree/master/jee-api) that is included in every Tiny Container application.
+
+Event Stream service is provided by `tiny-event-stream` module and need to be included into project compile dependencies.
+
+```xml
+<dependency>
+	<groupId>com.js-lib</groupId>
+	<artifactId>tiny-event-stream</artifactId>
+	<version>1.3.2</version>
+	<scope>provided</scope>
+</dependency>
+```

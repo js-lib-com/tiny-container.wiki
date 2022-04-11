@@ -1,0 +1,1 @@
+Inject remote managed class via Java dynamic proxy.

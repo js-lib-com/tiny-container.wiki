@@ -31,7 +31,7 @@ import jakarta.inject.Inject;
 @Startup
 @Remote
 @RolesAllowed("admin")
-public class AppService {
+public class BusinessService {
 	@Resource(name = "service.name")
 	private String name;
 
@@ -49,6 +49,8 @@ public class AppService {
 
 	@Schedule(minute = "30", hour = "4")
 	private void timer() { }
+
+	public void businessLogic() {}
 }
 ```
 

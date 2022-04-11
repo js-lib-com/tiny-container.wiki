@@ -9,7 +9,7 @@ In the end services are provided by business methods deployed on container. Clie
 Business method is defined in a business class with life cycle controller by container, for which reason the class implemented the business logic is known as managed class. There are container services enacted when managed class is loaded or managed instance is created, namely class and instance services.
 
 ## Service Annotations
-Tiny Container services are declared on business code using standard Jakarta EE annotations. This ensure code independence on container implementation and promote code reuse; business code can be moved into any running context supporting Jakarta EE annotations.
+All Tiny Container services are declared on business code using annotations, usually standard Jakarta EE annotations. This ensure code independence on container implementation and promote code reuse; business code can be moved into any running context supporting Jakarta EE annotations.
 
 This code snippet is functional and has no dependency on Tiny Container. It can be moved without changes into another applications server.
 

@@ -9,7 +9,7 @@ Being so small and modular Tiny Container is well suited for embedded systems wi
 Tiny Container is highly modular, its architecture resembling micro-kernel pattern. It has a core from couple classes and container service modules loaded at runtime with standard Java service loader.
 
 ## Business Code Reuse
-Business code reuse is promoted by reducing business services dependencies; in fact one can create a functional service using only Java SE and Tiny Container services exposed by standard JEE annotations. Of course for complex applications third party dependencies are required.
+Business code reuse is promoted by reducing business services dependencies; in fact one can create a functional backend using only Java SE and Tiny Container services exposed by standard Jakarta EE annotations. Of course for complex applications third party dependencies are required.
 
 ![](images/app-dependencies.svg)
 
@@ -31,7 +31,7 @@ import jakarta.inject.Inject;
 @Startup
 @Remote
 @RolesAllowed("admin")
-public class AppService {
+public class BusinessService {
 	@Resource(name = "service.name")
 	private String name;
 
@@ -49,6 +49,8 @@ public class AppService {
 
 	@Schedule(minute = "30", hour = "4")
 	private void timer() { }
+
+	public void businessLogic() {}
 }
 ```
 
@@ -57,7 +59,7 @@ See [Business Code Portability](Business-Code-Portability) case study.
 ## Embedded
 Tiny Container is designed to be embedded into standalone applications that run in Java SE environment. 
 
-Because it is so small it can be distributed in application archive. Business logic from backend can migrate to standalone application with no changes and vice versa. `AppService` from above code sample is copied as it is into a console application.
+Because it is so small it can be distributed in application archive. Business logic from backend can migrate to standalone application with no changes and vice versa. `BusinessService` from above code sample is copied as it is into a console application.
 
 ```java
 import js.embedded.container.EmbeddedContainer;
@@ -70,10 +72,10 @@ public class Main {
 		}
 	}
 
-	private final AppService service;
+	private final BusinessService service;
 
 	@Inject
-	private Main(AppService service) {
+	private Main(BusinessService service) {
 		this.service = service;
 	}
 

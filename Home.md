@@ -94,5 +94,12 @@ Tiny Container can also integrate external services using service adapters. For 
 
 For modules description see [container services](Container-Services)
 
-## Distributed MVC
-Client devices are not dumb anymore, for a decade or more now. There is no need to load presentation from server; load content and create presentation customized for device, on client.
+## Server MVC is Dead
+All technologies that generates dynamic HTML content on server side, using the well known MVC design, are no more suitable for current client devices - both computers and mobile devices.
+
+Client devices are not dumb anymore, for more than a decade. There is no need to load presentation from server; load content and create presentation customized for device, on the client.
+
+Server side logic should deal only with business logic and persistence, exposed to client devices through API gateways. By far the most suitable protocol for client-server communication is HTTP with data encoded as JSON. 
+
+Tiny Server is aware of this trend and focus itself on back-end server logic.
+

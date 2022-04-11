@@ -4,7 +4,7 @@ Tiny Container services allow developer to focus strictly on business concerns, 
 
 ![](images/container-overview.svg)
 
-In the end services are provided by business methods deployed on container. Client sends its request to a connector that route the request to container; container applies configured invocation services and only after that route the request to the business method.
+In the end services are provided by business methods deployed on container. Client sends its request to a connector that route the request to container; container applies configured invocation services and only after that route the request to the business method. Invocation services can be executed before, after or around business method logic.
 
 Business method is defined in a business class with life cycle controller by container, for which reason the class implemented the business logic is known as managed class. There are container services enacted when managed class is loaded or managed instance is created, namely class and instance services.
 

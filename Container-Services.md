@@ -11,6 +11,7 @@ Here are all services provided by Tiny Container, built-in and extension modules
 | [Asynchronous](Asynchronous-Service) | Declarative asynchronous mode for long running logic, executed in separated thread. |
 | [Context Parameter](Context-Parameter-Service) | Class and instance fields initialization from runtime context parameters. |
 | [Eager Startup](Startup-Service) | Create application scoped instances eagerly, at container startup. |
+| [EJB](EJB-Service) | Inject remote managed class via Java dynamic proxy. |
 | [Event Stream](Event-Stream-Service) | W3C Server-Sent Events implementation. |
 | [HTTP-RMI](HTTP-RMI-Service) | Remote access to business methods via HTTP-RMI protocol. |
 | [Interceptor](Interceptor-Service) | Execute custom made interceptor logic before, after or around the business methods. |

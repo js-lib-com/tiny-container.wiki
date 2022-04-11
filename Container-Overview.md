@@ -4,9 +4,9 @@ Tiny Container services allow developer to focus strictly on business concerns, 
 
 ![](images/container-overview.svg)
 
-In the end services are provided by business methods deployed on container. Client sends its request to a connector that route the request to container; container applies configured container services and only after that route the request to the business method.
+In the end services are provided by business methods deployed on container. Client sends its request to a connector that route the request to container; container applies configured container `invocation services` and only after that route the request to the business method.
 
-Business method is defined in a business class with life cycle controller by container, for which reason the class implemented the business logic is known as managed class. There are container services enacted when managed class is loaded or managed instance is created.
+Business method is defined in a business class with life cycle controller by container, for which reason the class implemented the business logic is known as managed class. There are container services enacted when managed class is loaded or managed instance is created, namely `class services` and `instance services`.
 
 ## Service Annotations
 Tiny Container services are declared on business code using standard Jakarta EE annotations. This ensure code independence on container implementation and promote code reuse; business code can be moved into any running context supporting Jakarta EE annotations.

@@ -1,0 +1,1 @@
+Invoke remote managed instance via [HTTP-RMI](HTTP-RMI-Service) protocol.

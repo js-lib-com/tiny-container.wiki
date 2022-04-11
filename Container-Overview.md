@@ -18,6 +18,8 @@ See [Custom Service](Custom-Service) for an example of container service extensi
 ## Service Annotations
 All Tiny Container services are declared on business code using annotations, usually standard Jakarta EE annotations. This ensure code independence on container implementation and promote code reuse; business code can be moved into any running context supporting Jakarta EE annotations.
 
+Annotations can be applied to types, both classes and interfaces, fields and methods for all container service types: class, instance and invocation services.
+
 This code snippet is functional and has no dependency on Tiny Container. It can be moved without changes into another applications server.
 
 ```java

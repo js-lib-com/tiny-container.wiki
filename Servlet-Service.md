@@ -6,7 +6,7 @@ Servlet service is provided by `tiny-servlet` module that need to be included in
 ```xml
 <dependency>
 	<groupId>com.js-lib</groupId>
-	<artifactId>tiny-web</artifactId>
+	<artifactId>tiny-servlet</artifactId>
 	<version>1.3.2</version>
 	<scope>provided</scope>
 </dependency>

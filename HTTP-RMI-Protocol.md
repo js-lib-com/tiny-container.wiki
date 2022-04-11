@@ -358,4 +358,5 @@ Note that this solution is subject to same origin constrain and is usable with s
  xhr.send(JSON.stringify([ 47.1569, 27.5903 ]));
 ```
 
+---
 Last updated 1/16/2022.

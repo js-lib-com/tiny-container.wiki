@@ -114,7 +114,9 @@ public class Module extends AbstractModule {
 Package declaration and imports was omitted for brevity. See [Injector Bindings](Injector-Bindings) for details.
 
 ## Managed Instances
-In order to benefit from container provided services, class instances should be created via injection, usually using annotation. We can see injection as Java `new` operator. Also, the same as with Java, there is the option to create instance `reflectively` using Tiny Container APIs. This may be the only option to invoke a method when we know its name at runtime, e.g. get method name from a configuration file, from user interface or from remote.
+In order to benefit from container provided services, class instances should be created via injection, usually using annotation. We can see injection as Java `new` operator. 
+
+Also, the same as with Java, there is the option to create instance `reflectively` using Tiny Container APIs. This may be the only option to invoke a method when we know its name at runtime, e.g. get method name from a configuration file, from user interface or from remote.
 
 ```java
 import js.tiny.container.spi.IContainer;
@@ -133,3 +135,7 @@ public class AppService {
 	}
 }
 ```
+
+Actually, above usage pattern is used by Tiny Container servlets implementation when dispatch requests to business methods.
+
+Last update 11/4/2022.

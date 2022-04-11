@@ -46,25 +46,6 @@ public class BusinessService {
 }
 ```
 
-Anyway, for special use cases, where programmatic control is needed one can sacrifice business code reuse and directly access Tiny Container APIs.
-
-In next hypothetical example one may want to access current HTTP request details, but need to import Tiny Container packages.
-
-```java
-import js.tiny.container.spi.IContainer;
-import js.tiny.container.servlet.RequestContext;
-
-public class AppService {
-	@Inject
-	private IContainer container;
-	
-	public void process() {
-		RequestContext request = container.getInstance(RequestContext.class);
-		// do something with current request
-	}
-}
-```
-
 ## Dependency Injection
 Dependency injection is the only mandatory service that Tiny Container provides, plus two injection related built-in services for managed instance life cycle and eager start-up.
 

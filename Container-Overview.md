@@ -8,8 +8,22 @@ In the end services are provided by business methods deployed on container. Clie
 
 Business method is defined in a business class with life cycle controller by container, for which reason the class implemented the business logic is known as managed class. There are container services enacted when managed class is loaded or managed instance is created, namely class and instance services.
 
+## Service Extension
+Container services are applied on certain container flow points. There are three kinds of container services:
+- class services applied just after managed class is loaded,
+- instance services applied just after managed instance is created,
+- invocation services applied before, after or around managed method logic.
+
+Tiny Container provides stock services sufficient for most use cases. All container services are optional and included into application runtime only if actually used.
+
+Anyway, container service extensions are supported, for third party contributors. Also, for an ecosystem formed from many related application is recommended to code common functionality as container service extensions. This simplifies ecosystem services integration on application's business code.
+
+See [Custom Service](Custom-Service) for an example of container service extension.
+
 ## Service Annotations
-Tiny Container services are declared on business code using standard Jakarta EE annotations. This ensure code independence on container implementation and promote code reuse; business code can be moved into any running context supporting Jakarta EE annotations.
+All Tiny Container services are declared on business code using annotations, usually standard Jakarta EE annotations. This ensure code independence on container implementation and promote code reuse; business code can be moved into any running context supporting Jakarta EE annotations.
+
+Annotations can be applied to types, both classes and interfaces, fields and methods for all container service types: class, instance and invocation services.
 
 This code snippet is functional and has no dependency on Tiny Container. It can be moved without changes into another applications server.
 
@@ -50,12 +64,14 @@ public class BusinessService {
 }
 ```
 
+Anyway, non standard Jakarta EE annotations are supported but should be used only if business code portability is not an issue.
+
 ## Dependency Injection
 Dependency injection is the only mandatory service that Tiny Container provides, plus two injection related built-in services for managed instance life cycle and eager start-up.
 
 Tiny Container does not provide dependency injection by itself; instead it relies on external injector, that must implement `javax.inject` API. Injector implementation is loaded as Java service.
 
-On the other hand Java does specifies how injection should be used, that is, how to create and inject instances but leaves injector bindings declaration to implementation will.
+On the other hand Jakarta EE does specifies how injection should be used, that is, how to create and inject instances but leaves injector bindings declaration to implementation will.
 
 Anyway, there is an excellent solution implemented by [Google Guice](https://javadoc.io/doc/com.google.inject/guice/latest/com/google/inject/Binder.html) for bindings declaration, that uses a domain specific language - [DSL](https://en.wikipedia.org/wiki/Domain-specific_language).
 
@@ -98,7 +114,9 @@ public class Module extends AbstractModule {
 Package declaration and imports was omitted for brevity. See [Injector Bindings](Injector-Bindings) for details.
 
 ## Managed Instances
-In order to benefit from container provided services, class instances should be created via injection, usually using annotation. We can see injection as Java `new` operator. Also, the same as with Java, there is the option to create instance `reflectively` using Tiny Container APIs. This may be the only option to invoke a method when we know its name at runtime, e.g. get method name from a configuration file, from user interface or from remote.
+In order to benefit from container provided services, class instances should be created via injection, usually using annotation. We can see injection as Java `new` operator. 
+
+Also, the same as with Java, there is the option to create instance `reflectively` using Tiny Container APIs. This may be the only option to invoke a method when we know its name at runtime, e.g. get method name from a configuration file, from user interface or from remote.
 
 ```java
 import js.tiny.container.spi.IContainer;
@@ -117,3 +135,8 @@ public class AppService {
 	}
 }
 ```
+
+Actually, above usage pattern is used by Tiny Container servlets implementation when dispatch requests to business methods.
+
+---
+Last updated 4/11/2022.

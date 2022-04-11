@@ -267,8 +267,8 @@ Compile dependencies are resolved by [j(s) JEE API](https://github.com/js-lib-co
 </dependency>
 ```
 
----
-
+## References
 - [Injector Bindings DSL](Injector-Bindings-DSL)
 
+---
 Last updated 1/16/2022.

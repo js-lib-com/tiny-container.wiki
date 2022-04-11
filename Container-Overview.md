@@ -9,6 +9,11 @@ In the end services are provided by business methods deployed on container. Clie
 Business method is defined in a business class with life cycle controller by container, for which reason the class implemented the business logic is known as managed class. There are container services enacted when managed class is loaded or managed instance is created, namely class and instance services.
 
 ## Service Extension
+Container services are applied on certain container flow points. There are three kinds of container services:
+- class services applied just after managed class is loaded,
+- instance services applied just after managed instance is created,
+- invocation services applied before, after or around managed method logic.
+
 Tiny Container provides stock services sufficient for most use cases. All container services are optional and included into application runtime only if actually used.
 
 Anyway, container service extensions are supported, for third party contributors. Also, for an ecosystem formed from many related application is recommended to code common functionality as container service extensions. This simplifies ecosystem services integration on application's business code.

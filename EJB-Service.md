@@ -1,10 +1,18 @@
 Invoke a remote managed instance via [HTTP-RMI](HTTP-RMI-Service) protocol. Remote managed class should be declared as [@Remote](Remote-Annotation).
 
+On remote application implement a service with an interface declared as remote.
+
 ```java
-@Stateless
 @Remote
 @PermitAll
-public class HumanResources {
+public interface IHumanResources {
+	Employee getEmployee(int employeeID);
+}
+```
+
+```java
+@Stateless
+public class HumanResources implements IHumanResources {
 	public Employee getEmployee(int employeeID) {
 		...
 		return employee;
@@ -12,10 +20,12 @@ public class HumanResources {
 }
 ```
 
+On local application - acting as a client for remote application, inject remote interface.
+
 ```java
 public class CustomerService {
 	@EJB
-	private HumanResources humanResources;
+	private IHumanResources humanResources;
 
 	public void getContract(int employeeID) {
 		Employee employee = humanResources.getEmployee(empoyeeID);

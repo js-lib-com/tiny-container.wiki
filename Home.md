@@ -101,5 +101,5 @@ Client devices are not dumb anymore, for more than a decade. There is no need to
 
 Server side logic should deal only with business logic and persistence, exposed to client devices through API gateways. By far the most suitable protocol for client-server communication is HTTP with data encoded as JSON. 
 
-Tiny Server is aware of this trend and focus itself on back-end server logic.
+Tiny Server is aware of this trend and focus itself on backend server logic.
 

@@ -50,6 +50,8 @@ public class BusinessService {
 }
 ```
 
+Anyway, non standard Jakarta EE annotations are supported but should be used only if business code portability is not an issue.
+
 ## Dependency Injection
 Dependency injection is the only mandatory service that Tiny Container provides, plus two injection related built-in services for managed instance life cycle and eager start-up.
 

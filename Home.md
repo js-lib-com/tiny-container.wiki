@@ -1,8 +1,8 @@
-Tiny Container is a lightweight JEE compliant, modular container for solutions where size and code reuse matters. It is designed for backend business services consumed by smart clients like mobile and [PWA](https://en.wikipedia.org/wiki/Progressive_web_application) applications. Tiny Container intercepts calls for business services and add cross-cutting services; one can see it as an alternative to [AOP](https://en.wikipedia.org/wiki/Aspect-oriented_programming).
+Tiny Container is a lightweight Jakarta EE compliant, modular container for solutions where size and code reuse matters. It is designed for backend business services consumed by smart clients like mobile and [PWA](https://en.wikipedia.org/wiki/Progressive_web_application) applications. Tiny Container intercepts calls for business services and add cross-cutting services; one can see it as an alternative to [AOP](https://en.wikipedia.org/wiki/Aspect-oriented_programming).
 
 ![](images/container-concept.svg)
 
-Usually business services are consumed by remote clients. For this, business services are exposed for remote access via built-in connectors for [HTTP-RMI](HTTP-RMI) and REST. Adding a new protocol is a matter to write a more or less simple connector.
+Usually business services are consumed by remote clients. For this, business services are exposed for remote access via built-in connectors for [HTTP-RMI](HTTP-RMI-Service) and [REST](REST-Service). Adding a new protocol is a matter to write a more or less simple connector.
 
 Being so small Tiny Container is well suited for embedded systems with limited resources like [Raspberry Pi](https://www.raspberrypi.org/), micro-services or as wrapper to isolate business code from deployment runtimes: applications servers, servlet servers, cloud services or even embed into standalone applications.
 
@@ -94,5 +94,12 @@ Tiny Container can also integrate external services using service adapters. For 
 
 For modules description see [container services](Container-Services)
 
-## Distributed MVC
-Client devices are not dumb anymore, for a decade or more now. There is no need to load presentation from server; load content and create presentation customized for device, on client.
+## Server MVC is Dead
+All technologies that generates dynamic HTML content on server side, using the well known MVC design, are no more suitable for current client devices - both computers and mobile devices.
+
+Client devices are not dumb anymore, for more than a decade. There is no need to load presentation from server; load content and create presentation customized for device, on the client.
+
+Server side logic should deal only with business logic and persistence, exposed to client devices through API gateways. By far the most suitable protocol for client-server communication is HTTP with data encoded as JSON. 
+
+Tiny Server is aware of this trend and focus itself on backend server logic.
+

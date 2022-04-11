@@ -4,6 +4,8 @@ Tiny Container services allow developer to focus strictly on business concerns, 
 
 ![](images/container-overview.svg)
 
+In the end services are provided by business methods deployed on container. Client sends its request to a connector that route request to container that applies configured container services and only after that route request to the business method.
+
 ## Service Annotations
 Tiny Container services are declared on business code using standard Jakarta EE annotations. This ensure code independence on container implementation and promote code reuse; business code can be moved into any running context supporting Jakarta EE annotations.
 

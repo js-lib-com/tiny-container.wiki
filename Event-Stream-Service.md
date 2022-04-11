@@ -6,17 +6,6 @@ Here is an echo service that can have one or multiple clients connected. When a 
 Events stream manager is injected on service instance and takes care to push events to all connected clients.
 
 ```java
-import jakarta.annotation.security.PermitAll;
-import jakarta.ejb.Remote;
-import jakarta.ejb.Startup;
-import jakarta.enterprise.context.ApplicationScoped;
-import jakarta.inject.Inject;
-import jakarta.ws.rs.POST;
-import jakarta.ws.rs.Path;
-import jakarta.ws.rs.PathParam;
-
-import js.tiny.container.net.IEventStreamManager;
-
 @ApplicationScoped
 @Startup
 @Remote
@@ -36,8 +25,6 @@ public class EchoService {
 Sent event has a single field, `text` used to convey event formatted text. This field is also known on client side. Sent event class should implement `js.lang.Event` to be accepted by events stream manager.
 
 ```java
-import js.lang.Event;
-
 public class ConsoleMessageEvent implements Event {
 	private String text;
 

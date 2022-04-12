@@ -97,6 +97,15 @@ REST service is provided by [REST](REST-Service) module that need to be included
 </dependency>
 ```
 
+## Binding Descriptor
+
+```xml
+<app package="com.business.service">
+	<binding bind="Application" />
+	<binding bind="IBusinessServiceRemote" to="BusinessService" />
+</app>
+```
+
 ## Deployment Descriptor
 
 ```xml

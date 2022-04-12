@@ -109,7 +109,7 @@ REST service is provided by [REST](REST-Service) module that need to be included
 ## Deployment Descriptor
 Deployment descriptor - standard WEB-INF/web.xml file, should declare servlet context listener, used to integrate Tiny Container life cycle, and desired connector servlets with their respective URL mappings.
 
-All web services, no mater which connector choose to use, should declare Tiny Container listener. This is true even if web service is a timer processor that does not exposes any service interface. Otherwise Tiny Container is not started and no business class is instantiated.
+All web services, no mater which connector choose to use, should declare Tiny Container listener. This is true even if web service is a timer processor that does not exposes any service interface - therefore has no connector declared. Otherwise Tiny Container is not started and no business class is instantiated.
 
 ```xml
 <web-app>

@@ -22,6 +22,10 @@ public interface IBusinessServiceRemote {
 }
 ```
 
+An here a singleton implementation configured for eager startup. We can note an environment variable injected into `name` field and an AppWorker instance injected into `worker` field. Implementation instance is configured for managed construct and destroy and a has local method - not exposed remotely, executed asynchronously. 
+
+Also there is a timer method configured with a calendar schedule. Because of this time method instance should have eager startup. 
+
 ```java
 @ApplicationScoped
 @Startup

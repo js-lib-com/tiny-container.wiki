@@ -8,7 +8,9 @@ Tiny Container is primarily designed for backend business services consumed by s
 Web services should be deployed in a Java servlet container like Tomcat or Jetty; a lightweight alternative exists - see [Tiny Server](Tiny-Server) especially useful for micro-services deployed on Docker (or alternatives) container. Supporting Jakarta EE services provided by Tiny Container are included into servlet container libraries.
  
 ## Business Logic
-Creating business logic is as simple as creating POJO classes and interfaces annotated with Jakarta EE [annotations](Annotations).
+Creating business logic is as simple as creating POJO classes and interfaces annotated with, usually Jakarta EE, annotations. For business code portability is recommended to always stick with standard Jakarta EE annotations. Anyway, custom annotations are supported. See [annotations](Annotations) for a list off all annotations supported by Tiny Container.
+
+Tiny Container discovers the annotations on runtime and enact them at specific container flow points.
 
 ```java
 @ApplicationScoped

@@ -7,34 +7,45 @@ Tiny Container is primarily designed for backend business services consumed by s
 
 Web services should be deployed in a Java servlet container like Tomcat or Jetty; a lightweight alternative exists - see [Tiny Server](Tiny-Server) especially useful for micro-services deployed on Docker (or alternative) container. Supporting Jakarta EE services provided by Tiny Container are included into servlet container libraries.
  
-## Web Descriptor
+## Business Logic
 
-```xml
-<web-app>
-	<listener>
-		<listener-class>js.tiny.container.servlet.TinyContainer</listener-class>
-	</listener>
+```java
+import jakarta.annotation.PostConstruct;
+import jakarta.annotation.PreDestroy;
+import jakarta.annotation.Resource;
+import jakarta.annotation.security.RolesAllowed;
+import jakarta.ejb.Asynchronous;
+import jakarta.ejb.Remote;
+import jakarta.ejb.Schedule;
+import jakarta.ejb.Startup;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
 
-	<servlet>
-		<servlet-name>rmi-servlet</servlet-name>
-		<servlet-class>js.tiny.container.rmi.HttpRmiServlet</servlet-class>
-		<load-on-startup>0</load-on-startup>
-	</servlet>
-	<servlet>
-		<servlet-name>rest-servlet</servlet-name>
-		<servlet-class>js.tiny.container.rest.RestServlet</servlet-class>
-		<load-on-startup>1</load-on-startup>
-	</servlet>
+@ApplicationScoped
+@Startup
+@Remote
+@RolesAllowed("admin")
+public class BusinessService {
+	@Resource(name = "service.name")
+	private String name;
 
-	<servlet-mapping>
-		<servlet-name>rmi-servlet</servlet-name>
-		<url-pattern>*.rmi</url-pattern>
-	</servlet-mapping>
-	<servlet-mapping>
-		<servlet-name>rest-servlet</servlet-name>
-		<url-pattern>/rest/*</url-pattern>
-	</servlet-mapping>
-</web-app>
+	@Inject
+	private AppWorker worker;
+	
+	@PostConstruct
+	private void postConstruct() { }
+
+	@PreDestroy
+	private void preDestroy() { }
+
+	@Asynchronous
+	public void process() { }
+
+	@Schedule(minute = "30", hour = "4")
+	private void timer() { }
+
+	public void businessLogic() {}
+}
 ```
 
 ## Application
@@ -65,3 +76,55 @@ Of course injector binding should be defined into injector configuration module.
 </app>
 ```
 
+## Web Descriptor
+
+```xml
+<web-app>
+	<listener>
+		<listener-class>js.tiny.container.servlet.TinyContainer</listener-class>
+	</listener>
+
+	<servlet>
+		<servlet-name>rmi-servlet</servlet-name>
+		<servlet-class>js.tiny.container.rmi.HttpRmiServlet</servlet-class>
+		<load-on-startup>0</load-on-startup>
+	</servlet>
+	<servlet>
+		<servlet-name>rest-servlet</servlet-name>
+		<servlet-class>js.tiny.container.rest.RestServlet</servlet-class>
+		<load-on-startup>1</load-on-startup>
+	</servlet>
+
+	<servlet-mapping>
+		<servlet-name>rmi-servlet</servlet-name>
+		<url-pattern>*.rmi</url-pattern>
+	</servlet-mapping>
+	<servlet-mapping>
+		<servlet-name>rest-servlet</servlet-name>
+		<url-pattern>/rest/*</url-pattern>
+	</servlet-mapping>
+</web-app>
+```
+
+## Project Integration
+HTTP-RMI service is provided by `tiny-http-rmi` module and need to be included into project runtime dependencies.
+
+```xml
+<dependency>
+	<groupId>com.js-lib</groupId>
+	<artifactId>tiny-http-rmi</artifactId>
+	<version>1.3.2</version>
+	<scope>runtime</scope>
+</dependency>
+```
+
+REST service is provided by `tiny-rest` module that need to be included into project runtime dependencies.
+
+```xml
+<dependency>
+	<groupId>com.js-lib</groupId>
+	<artifactId>tiny-rest</artifactId>
+	<version>1.3.2</version>
+	<scope>runtime</scope>
+</dependency>
+```

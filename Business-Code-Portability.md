@@ -39,7 +39,7 @@ Tiny Container is running in web server mode and needs a servlet container - in 
 
 ![](images/business-code-portability-micro-services.svg)
 
-User interface is running in its own Docker container and can use any technology. Also note that every container loads only services actually used by its business logic.
+User interface is running in its own Docker container and can use any technology. Also note that every business container loads only services actually used by its business logic.
 
 ## Applications Server
 To deploy business logic on an application server need to create an application archive .ear file that contains business logic .jar file and user interface servlets plus application descriptor - application.xml.

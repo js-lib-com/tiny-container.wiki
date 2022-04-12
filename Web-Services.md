@@ -119,7 +119,7 @@ All web services, no mater which connector choose to use, should declare Tiny Co
 </web-app>
 ```
 
-If [HTTP-RMI](HTTP-RMI-Service) connector is used declare HttpRmiServlet servlet and its URL mapping.
+If [HTTP-RMI](HTTP-RMI-Service) connector is used declare HttpRmiServlet servlet and its URL mapping. Usually requests for HTTP-RMI servlet has `.rmi` extension.
 
 ```xml
 	<servlet>

@@ -4,7 +4,7 @@ For execution context lacking Jakarta EE implementation we can wrap business log
 
 In our case study we have some business logic noted BLi and container services CSi provided by a Jakarta EE implementation. It is not required to have a full Jakarta EE implementation but only for services actually needed by business logic.
 
-Note that in all deployment scenarios business logic is exactly the same; no change on code base.
+Note that in all deployment scenarios business logic is exactly the same. No change on code base but only different build tools.
 
 ## Web Applications
 Web applications use a browser to run user interface and access backend services using HTTP and JSON. Backend logic is deployed on web servers like Tomcat or Jetty with Tiny Container libraries included.

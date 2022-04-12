@@ -107,18 +107,34 @@ REST service is provided by [REST](REST-Service) module that need to be included
 ```
 
 ## Deployment Descriptor
+Deployment descriptor - standard WEB-INF/web.xml file, should declare servlet context listener, used to integrate Tiny Container life cycle, and desired connector servlets with their respective URL mappings.
 
 ```xml
 <web-app>
 	<listener>
 		<listener-class>js.tiny.container.servlet.TinyContainer</listener-class>
 	</listener>
+</web-app>
+```
 
+If [HTTP-RMI](HTTP-RMI-Service) connector is used declare HttpRmiServlet servlet and its URL mapping.
+
+```xml
 	<servlet>
 		<servlet-name>rmi-servlet</servlet-name>
 		<servlet-class>js.tiny.container.rmi.HttpRmiServlet</servlet-class>
 		<load-on-startup>0</load-on-startup>
 	</servlet>
+
+	<servlet-mapping>
+		<servlet-name>rmi-servlet</servlet-name>
+		<url-pattern>*.rmi</url-pattern>
+	</servlet-mapping>
+```
+
+If [REST](REST-Service) connector is used declare RestServlet servlet and its URL mapping. Usually all requests starting with `/rest/` are routed to REST servlet.
+
+```xml
 	<servlet>
 		<servlet-name>rest-servlet</servlet-name>
 		<servlet-class>js.tiny.container.rest.RestServlet</servlet-class>
@@ -126,12 +142,7 @@ REST service is provided by [REST](REST-Service) module that need to be included
 	</servlet>
 
 	<servlet-mapping>
-		<servlet-name>rmi-servlet</servlet-name>
-		<url-pattern>*.rmi</url-pattern>
-	</servlet-mapping>
-	<servlet-mapping>
 		<servlet-name>rest-servlet</servlet-name>
 		<url-pattern>/rest/*</url-pattern>
 	</servlet-mapping>
-</web-app>
 ```

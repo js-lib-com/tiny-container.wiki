@@ -9,7 +9,15 @@ Note that in all deployment scenarios business logic is exactly the same. No cha
 ## Web Applications
 Web applications use a browser to run user interface and access backend services using HTTP and JSON. Backend logic is deployed on web servers like Tomcat or Jetty with Tiny Container libraries included.
 
-Business logic uses Tiny Container services via Jakarta EE annotations and is not aware it is running on a web server.
+Business logic uses Tiny Container services via Jakarta EE annotations and is not aware it is running on a web server. Tiny Container life cycle is controlled by the web server by means of standard servlet context listener interface. For that every web application should declare the listener on web descriptor file.
+
+```xml
+<web-app>
+	<listener>
+		<listener-class>js.tiny.container.servlet.TinyContainer</listener-class>
+	</listener>
+</web-app>
+```
 
 ![](images/business-code-portability-web-app.svg)
 

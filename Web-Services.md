@@ -20,7 +20,7 @@ Server-Sent Events
 
 	<servlet>
 		<servlet-name>rmi-servlet</servlet-name>
-		<servlet-class>js.tiny.container.net.HttpRmiServlet</servlet-class>
+		<servlet-class>js.tiny.container.rmi.HttpRmiServlet</servlet-class>
 		<load-on-startup>0</load-on-startup>
 	</servlet>
 	<servlet>
@@ -34,8 +34,8 @@ Server-Sent Events
 		<url-pattern>*.rmi</url-pattern>
 	</servlet-mapping>
 	<servlet-mapping>
-		<servlet-name>rmi-servlet</servlet-name>
-		<url-pattern>*.rmi</url-pattern>
+		<servlet-name>rest-servlet</servlet-name>
+		<url-pattern>/rest/*</url-pattern>
 	</servlet-mapping>
 </web-app>
 ```

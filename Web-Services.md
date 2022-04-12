@@ -155,3 +155,6 @@ If [REST](REST-Service) connector is used declare RestServlet servlet and its UR
 		<url-pattern>/rest/*</url-pattern>
 	</servlet-mapping>
 ```
+
+---
+Last updated 4/12/2022

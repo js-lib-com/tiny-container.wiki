@@ -10,7 +10,35 @@ By far the most common data format is JSON but by no means is limited to; there 
 Server-Sent Events
 
  
+## Web Descriptor
 
+```xml
+<web-app>
+	<listener>
+		<listener-class>js.tiny.container.servlet.TinyContainer</listener-class>
+	</listener>
+
+	<servlet>
+		<servlet-name>rmi-servlet</servlet-name>
+		<servlet-class>js.tiny.container.net.HttpRmiServlet</servlet-class>
+		<load-on-startup>0</load-on-startup>
+	</servlet>
+	<servlet>
+		<servlet-name>rest-servlet</servlet-name>
+		<servlet-class>js.tiny.container.rest.RestServlet</servlet-class>
+		<load-on-startup>1</load-on-startup>
+	</servlet>
+
+	<servlet-mapping>
+		<servlet-name>rmi-servlet</servlet-name>
+		<url-pattern>*.rmi</url-pattern>
+	</servlet-mapping>
+	<servlet-mapping>
+		<servlet-name>rmi-servlet</servlet-name>
+		<url-pattern>*.rmi</url-pattern>
+	</servlet-mapping>
+</web-app>
+```
 
 ## Application
 If need a place to store global state one can create an `Application` class and configure to start first using [@ApplicationScoped](ApplicationScoped-Annotation) and zero [@Priority](Priority-Annotation) annotations. And, since Tiny Container ensure reversed destruction order it will be destroyed last.

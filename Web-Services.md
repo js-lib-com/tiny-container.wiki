@@ -100,6 +100,7 @@ REST service is provided by [REST](REST-Service) module that need to be included
 ```
 
 ## Binding Descriptor
+All classes managed by injector should be declared on bindings descriptor file. Tiny Container searches first for `WEB-INF/app.xml` file and if fail tries to load `app/xml' from Java resources. If no binding descriptor found Tiny Container is started empty - not very useful, isn't it?!
 
 ```xml
 <app package="com.business.service">
@@ -111,7 +112,7 @@ REST service is provided by [REST](REST-Service) module that need to be included
 See [injector bindings](Container-Injector#Bindings-Configuration) for details.
 
 ## Deployment Descriptor
-Deployment descriptor - standard WEB-INF/web.xml file, should declare servlet context listener, used to integrate Tiny Container life cycle, and desired connector servlets with their respective URL mappings.
+Deployment descriptor - standard `WEB-INF/web.xml` file, should declare servlet context listener, used to integrate Tiny Container life cycle, and desired connector servlets with their respective URL mappings.
 
 All web services, no mater which connector choose to use, should declare Tiny Container listener. This is true even if web service is a timer processor that does not exposes any service interface - therefore has no connector declared. Otherwise Tiny Container is not started and no business class is instantiated.
 

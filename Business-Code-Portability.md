@@ -26,9 +26,9 @@ Business logic uses Tiny Container services via Jakarta EE annotations and is no
 ## Android Applications
 The same business logic - with unchanged code base, can be executed on Android devices using Tiny Container in embedded mode, see [Embedded Container](Embedded-Container). On Android project only need to add business logic .jar on module dependencies and Gradle will take care to include Tiny Container services on which business logic depends.
 
-In this case user interface is also Java bytecode and can invoke business logic interfaces via member access (dot) operator. Since Tiny Container is running in embedded mode business logic is wrapped in Java dynamic proxy that takes care to enact container services.
-
 ![](images/business-code-portability-android.svg)
+
+In this case user interface is also Java bytecode and can invoke business logic interfaces via member access (dot) operator. Since Tiny Container is running in embedded mode business logic is wrapped in Java dynamic proxy that takes care to enact container services.
 
 Tiny Container being so small and modular its overhead is acceptable event for an Android application.
 

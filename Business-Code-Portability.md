@@ -45,4 +45,11 @@ Note that business logic .jar file is the same used in the other use cases.
 In this case container services are provided by application service implementation and Tiny Container is not used at all.
 
 ## Standalone Applications
+Business logic .jar file with Tiny Container running in embedded mode can be also deployed in an Eclipse Rich Client Platform application.
+
 ![](images/business-code-portability-standalone-app.svg)
+
+In this case business code is invoked using Java member access operator.
+
+---
+Last updated 4/12/2022

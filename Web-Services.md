@@ -5,7 +5,7 @@ Tiny Container is primarily designed for backend business services consumed by s
 - [REST SSE](REST-SSE-Service)
 - Web Sockets
 
-Web services should be deployed in a Java servlet container like Tomcat or Jetty; a lightweight alternative exists - see [Tiny Server](Tiny-Server) especially useful for micro-services deployed on Docker container. Supporting Jakarta EE services provided by Tiny Container are included into servlet container libraries.
+Web services should be deployed in a Java servlet container like Tomcat or Jetty; a lightweight alternative exists - see [Tiny Server](Tiny-Server) especially useful for micro-services deployed on Docker (or alternative) container. Supporting Jakarta EE services provided by Tiny Container are included into servlet container libraries.
  
 ## Web Descriptor
 

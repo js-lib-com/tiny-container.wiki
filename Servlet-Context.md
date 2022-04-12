@@ -1,6 +1,10 @@
 
 Anyway, for special use cases, where programmatic control is needed one can sacrifice business code reuse and directly access Tiny Container APIs.
 
+- jakarta.ws.rs.core.SecurityContext
+- javax.servlet.ServletContext
+- javax.servlet.http.HttpServletRequest
+
 In next hypothetical example one may want to access current HTTP request details, but need to import Tiny Container packages.
 
 ```java

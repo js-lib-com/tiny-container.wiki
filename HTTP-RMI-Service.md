@@ -31,7 +31,7 @@ HTTP-RMI service is provided by `tiny-http-rmi` module and need to be included i
 	<groupId>com.js-lib</groupId>
 	<artifactId>tiny-http-rmi</artifactId>
 	<version>1.3.2</version>
-	<scope>provided</scope>
+	<scope>runtime</scope>
 </dependency>
 ```
 

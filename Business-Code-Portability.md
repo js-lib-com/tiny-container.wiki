@@ -3,6 +3,8 @@ Business code reuse is promoted by reducing business services dependencies; in f
 For execution context lacking Jakarta EE implementation we can wrap business logic into Tiny Container and deploy resulting bundle; for non trivial applications Tiny Container overhead is absolutely acceptable.
 
 ## Web Applications
+Web applications use a browser to run user interface and access backend services using HTTP and JSON.
+
 ![](images/business-code-portability-web-app.svg)
 
 ## Mobile Applications

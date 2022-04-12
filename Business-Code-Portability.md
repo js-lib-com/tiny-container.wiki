@@ -2,6 +2,8 @@ Business code reuse is promoted by reducing business services dependencies; in f
 
 For execution context lacking Jakarta EE implementation we can wrap business logic into Tiny Container and deploy resulting bundle; for non trivial applications Tiny Container overhead is absolutely acceptable.
 
+In our case study we have some business logic noted BLi and container services CSi provided by a Jakarta EE implementation. It is not required to have a full Jakarta EE implementation but only for services actually needed by business logic.
+
 ## Web Applications
 Web applications use a browser to run user interface and access backend services using HTTP and JSON. Backend logic is deployed on web servers like Tomcat or Jetty with Tiny Container libraries included.
 

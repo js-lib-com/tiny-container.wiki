@@ -12,6 +12,8 @@ Creating business logic is as simple as creating POJO classes and interfaces ann
 
 Tiny Container discovers the annotations on the runtime and enact them at specific points from container logic flow.
 
+Here is a sample business interface configured for remote access. This interface could be injected using [@EJB](EJB-Annotation) annotation into a client business class from a different container.
+
 ```java
 @Remote
 @RolesAllowed("admin")
@@ -49,7 +51,7 @@ public class BusinessService implements IBusinessServiceRemote {
 All business classes should be declared on injection [binding descriptor](#Binding-Descriptor).
 
 ## Application
-If need a place to store global state one can create an `Application` class and configure to start first using [@ApplicationScoped](ApplicationScoped-Annotation) and zero [@Priority](Priority-Annotation) annotations. And, since Tiny Container ensure reversed destruction order it will be destroyed last.
+If need a place to store global state one can create an `Application` class and configure it to start first using [@ApplicationScoped](ApplicationScoped-Annotation) and zero [@Priority](Priority-Annotation) annotations. And, since Tiny Container ensure reversed destruction order it will be destroyed last.
 
 ```java
 @ApplicationScoped

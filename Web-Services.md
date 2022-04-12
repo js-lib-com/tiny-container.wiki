@@ -10,17 +10,6 @@ Web services should be deployed in a Java servlet container like Tomcat or Jetty
 ## Business Logic
 
 ```java
-import jakarta.annotation.PostConstruct;
-import jakarta.annotation.PreDestroy;
-import jakarta.annotation.Resource;
-import jakarta.annotation.security.RolesAllowed;
-import jakarta.ejb.Asynchronous;
-import jakarta.ejb.Remote;
-import jakarta.ejb.Schedule;
-import jakarta.ejb.Startup;
-import jakarta.enterprise.context.ApplicationScoped;
-import jakarta.inject.Inject;
-
 @ApplicationScoped
 @Startup
 @Remote
@@ -76,6 +65,29 @@ Of course injector binding should be defined into injector configuration module.
 </app>
 ```
 
+## Project Integration
+HTTP-RMI service is provided by [HTTP-RMI](HTTP-RMI-Service) module and need to be included into project runtime dependencies.
+
+```xml
+<dependency>
+	<groupId>com.js-lib</groupId>
+	<artifactId>tiny-http-rmi</artifactId>
+	<version>1.3.2</version>
+	<scope>runtime</scope>
+</dependency>
+```
+
+REST service is provided by [REST](REST-Service) module that need to be included into project runtime dependencies.
+
+```xml
+<dependency>
+	<groupId>com.js-lib</groupId>
+	<artifactId>tiny-rest</artifactId>
+	<version>1.3.2</version>
+	<scope>runtime</scope>
+</dependency>
+```
+
 ## Deployment Descriptor
 
 ```xml
@@ -104,27 +116,4 @@ Of course injector binding should be defined into injector configuration module.
 		<url-pattern>/rest/*</url-pattern>
 	</servlet-mapping>
 </web-app>
-```
-
-## Project Integration
-HTTP-RMI service is provided by [HTTP-RMI](HTTP-RMI-Service) module and need to be included into project runtime dependencies.
-
-```xml
-<dependency>
-	<groupId>com.js-lib</groupId>
-	<artifactId>tiny-http-rmi</artifactId>
-	<version>1.3.2</version>
-	<scope>runtime</scope>
-</dependency>
-```
-
-REST service is provided by [REST](REST-Service) module that need to be included into project runtime dependencies.
-
-```xml
-<dependency>
-	<groupId>com.js-lib</groupId>
-	<artifactId>tiny-rest</artifactId>
-	<version>1.3.2</version>
-	<scope>runtime</scope>
-</dependency>
 ```

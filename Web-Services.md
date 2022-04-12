@@ -76,7 +76,7 @@ Of course injector binding should be defined into injector configuration module.
 </app>
 ```
 
-## Web Descriptor
+## Deployment Descriptor
 
 ```xml
 <web-app>
@@ -107,7 +107,7 @@ Of course injector binding should be defined into injector configuration module.
 ```
 
 ## Project Integration
-HTTP-RMI service is provided by `tiny-http-rmi` module and need to be included into project runtime dependencies.
+HTTP-RMI service is provided by [HTTP-RMI](HTTP-RMI-Service) module and need to be included into project runtime dependencies.
 
 ```xml
 <dependency>
@@ -118,7 +118,7 @@ HTTP-RMI service is provided by `tiny-http-rmi` module and need to be included i
 </dependency>
 ```
 
-REST service is provided by `tiny-rest` module that need to be included into project runtime dependencies.
+REST service is provided by [REST](REST-Service) module that need to be included into project runtime dependencies.
 
 ```xml
 <dependency>

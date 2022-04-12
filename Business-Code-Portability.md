@@ -7,6 +7,8 @@ In our case study we have some business logic noted BLi and container services C
 ## Web Applications
 Web applications use a browser to run user interface and access backend services using HTTP and JSON. Backend logic is deployed on web servers like Tomcat or Jetty with Tiny Container libraries included.
 
+Business logic uses Tiny Container services via Jakarta EE annotations and is not aware it is running on a web server.
+
 ![](images/business-code-portability-web-app.svg)
 
 ## Mobile Applications

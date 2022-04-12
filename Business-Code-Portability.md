@@ -35,11 +35,11 @@ Tiny Container being so small and modular its overhead is acceptable event for a
 ## Micro-Services
 When running as micro-services business logic can be split across multiple Docker containers, every container with its own Tiny Container instance and container service modules.
 
-Tiny Container is running in web server mode and needs a servlet container - in this case Tiny Server, a minimal servlet implementation optimized for limited resources consumption.
+Tiny Container is running in web server mode and needs a servlet container - in this case Tiny Server, a minimal servlet server implementation optimized for limited resources consumption.
 
 ![](images/business-code-portability-micro-services.svg)
 
-Note that every container loads only services actually used by its business logic.
+User interface is running in its own Docker container and can use any technology. Also note that every container loads only services actually used by its business logic.
 
 ## Applications Server
 To deploy business logic on an application server need to create an application archive .ear file that contains business logic .jar file and user interface servlets plus application descriptor - application.xml.

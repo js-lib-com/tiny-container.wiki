@@ -40,5 +40,7 @@ To deploy business logic on an application server need to create an application 
 
 ![](images/business-code-portability-app-server.svg)
 
+In this case container services are provided by application service implementation and Tiny Container is not used at all.
+
 ## Standalone Applications
 ![](images/business-code-portability-standalone-app.svg)

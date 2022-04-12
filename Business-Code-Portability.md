@@ -30,6 +30,8 @@ In this case user interface is also Java bytecode and can invoke business logic 
 
 ![](images/business-code-portability-android.svg)
 
+Tiny Container being so small and modular its overhead is acceptable event for an Android application.
+
 ## Micro-Services
 ![](images/business-code-portability-micro-services.svg)
 

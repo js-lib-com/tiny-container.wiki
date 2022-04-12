@@ -108,6 +108,8 @@ REST service is provided by [REST](REST-Service) module that need to be included
 </app>
 ```
 
+See [injector bindings](Container-Injector#Bindings-Configuration) for details.
+
 ## Deployment Descriptor
 Deployment descriptor - standard WEB-INF/web.xml file, should declare servlet context listener, used to integrate Tiny Container life cycle, and desired connector servlets with their respective URL mappings.
 

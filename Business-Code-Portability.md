@@ -24,7 +24,7 @@ Business logic uses Tiny Container services via Jakarta EE annotations and is no
 ```
 
 ## Android Applications
-The same business logic can be executed on Android devices using Tiny Container in embedded mode, see [Embedded Container](Embedded-Container).
+The same business logic - with unchanged code base, can be executed on Android devices using Tiny Container in embedded mode, see [Embedded Container](Embedded-Container).
 
 In this case user interface is also Java bytecode and can invoke business logic interfaces via member access (dot) operator. Since Tiny Container is running in embedded mode business logic is wrapped in Java dynamic proxy that takes care to enact container services.
 

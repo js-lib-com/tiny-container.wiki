@@ -99,8 +99,10 @@ REST service is provided by [REST](REST-Service) module that need to be included
 </dependency>
 ```
 
-## Binding Descriptor
-All classes managed by injector should be declared on bindings descriptor file. Tiny Container searches first for `WEB-INF/app.xml` file and if fail tries to load `app/xml' from Java resources. If no binding descriptor found Tiny Container is started empty - not very useful, isn't it?!
+## Bindings Descriptor
+All classes managed by injector should be declared on bindings descriptor file. Tiny Container searches first for `WEB-INF/app.xml` file and if fail tries to load `app/xml` from Java resources. If no binding descriptor found Tiny Container is started empty - not very useful, isn't it?!
+
+For our example bindings descriptor looks like below. Both binding has scope annotation and there is no need to use `in` attribute for scope declaration.
 
 ```xml
 <app package="com.business.service">

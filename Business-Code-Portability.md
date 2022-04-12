@@ -7,7 +7,9 @@ In our case study we have some business logic noted BLi and container services C
 Note that in all deployment scenarios business logic is exactly the same. No change on code base but only different build tools.
 
 ## Web Applications
-Web applications use a browser to run user interface and access backend services using HTTP and JSON. Backend logic is deployed on Java web servers like Tomcat or Jetty with Tiny Container libraries included. Frontend is loaded by browser from a HTTP server like Apache or NGINX that acts also as an API gateway proxying UI requests to web servers.
+Web applications use a browser to run user interface and access backend services using HTTP and JSON. Both [HTTP-RMI](HTTP-RMI-Service) and [REST](REST-Service) protocols are supported.
+
+Backend logic is deployed on Java web servers like Tomcat or Jetty with Tiny Container libraries included. Frontend is loaded by browser from a HTTP server like Apache or NGINX that acts also as an API gateway proxying UI requests to web servers.
 
 ![](images/business-code-portability-web-app.svg)
 

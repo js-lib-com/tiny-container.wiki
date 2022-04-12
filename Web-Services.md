@@ -13,11 +13,17 @@ Creating business logic is as simple as creating POJO classes and interfaces ann
 Tiny Container discovers the annotations on the runtime and enact them at specific points from container logic flow.
 
 ```java
-@ApplicationScoped
-@Startup
 @Remote
 @RolesAllowed("admin")
-public class BusinessService {
+public interface IBusinessServiceRemote {
+	void businessLogic();
+}
+```
+
+```java
+@ApplicationScoped
+@Startup
+public class BusinessService implements IBusinessServiceRemote {
 	@Resource(name = "service.name")
 	private String name;
 

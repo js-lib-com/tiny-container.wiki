@@ -1,23 +1,20 @@
-
-Anyway, for special use cases, where programmatic control is needed one can sacrifice business code reuse and directly access Tiny Container APIs.
-
+Low level access is granted to next interfaces:
 - jakarta.ws.rs.core.SecurityContext
 - javax.servlet.ServletContext
 - javax.servlet.http.HttpServletRequest
 
-In next hypothetical example one may want to access current HTTP request details, but need to import Tiny Container packages.
-
 ```java
-import js.tiny.container.spi.IContainer;
-import js.tiny.container.servlet.RequestContext;
+import javax.servlet.http.HttpServletRequest;
+import jakarta.inject.Inject;
+import jakarta.inject.Provider;
 
-public class AppService {
+public class BusinessService {
 	@Inject
-	private IContainer container;
+	private Provider<HttpServletRequest> request;
 	
 	public void process() {
-		RequestContext request = container.getInstance(RequestContext.class);
-		// do something with current request
+		String remoteAddr = request.get().getRemoteAddr();
+		// do something with remote address
 	}
 }
 ```

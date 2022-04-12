@@ -10,7 +10,7 @@ Web services should be deployed in a Java servlet container like Tomcat or Jetty
 ## Business Logic
 Creating business logic is as simple as creating POJO classes and interfaces annotated with, usually Jakarta EE, annotations. For business code portability is recommended to always stick with standard Jakarta EE annotations. Anyway, custom annotations are supported. See [annotations](Annotations) for a list off all annotations supported by Tiny Container.
 
-Tiny Container discovers the annotations on runtime and enact them at specific container flow points.
+Tiny Container discovers the annotations on the runtime and enact them at specific points from container logic flow.
 
 ```java
 @ApplicationScoped

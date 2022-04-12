@@ -35,6 +35,8 @@ Tiny Container being so small and modular its overhead is acceptable event for a
 ## Micro-Services
 When running as micro-services business logic can be split across multiple Docker containers, every container with its own Tiny Container instance.
 
+Tiny Container is running in web server mode and needs a servlet container - in this case Tiny Server, a minimal servlet implementation optimized for limited resources consumption.
+
 ![](images/business-code-portability-micro-services.svg)
 
 ## Applications Server

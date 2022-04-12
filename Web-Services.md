@@ -1,14 +1,11 @@
 Tiny Container is primarily designed for backend business services consumed by smart clients like mobile and PWA applications. Clients connect to business services via agreed protocols. Current container version has connector modules for next protocols:
 - [HTTP-RMI](HTTP-RMI-Service)
-- JSON-RPC
 - [REST](REST-Service)
+- JSON-RPC
 - [REST SSE](REST-SSE-Service)
 - Web Sockets
 
-By far the most common data format is JSON but by no means is limited to; there is support for all common web formats...
-
-Server-Sent Events
-
+Web services should be deployed in a Java servlet container like Tomcat or Jetty; a lightweight alternative exists - see [Tiny Server](Tiny-Server) especially useful for micro-services deployed on Docker container. Supporting Jakarta EE services provided by Tiny Container are included into servlet container libraries.
  
 ## Web Descriptor
 

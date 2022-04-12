@@ -36,6 +36,8 @@ Tiny Container being so small and modular its overhead is acceptable event for a
 ![](images/business-code-portability-micro-services.svg)
 
 ## Applications Server
+To deploy business logic on an application server need to create an application archive .ear file that contains business logic .jar file and user interface servlets plus application descriptor - application.xml.
+
 ![](images/business-code-portability-app-server.svg)
 
 ## Standalone Applications

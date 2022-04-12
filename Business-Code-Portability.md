@@ -33,6 +33,8 @@ In this case user interface is also Java bytecode and can invoke business logic 
 Tiny Container being so small and modular its overhead is acceptable event for an Android application.
 
 ## Micro-Services
+When running as micro-services business logic can be split across multiple Docker containers, every container with its own Tiny Container instance.
+
 ![](images/business-code-portability-micro-services.svg)
 
 ## Applications Server

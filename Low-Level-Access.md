@@ -5,7 +5,7 @@ Anyway, there is the option to access container low level interfaces via injecti
 ## Servlet Context
 Accessing servlet related interfaces is not so bad and is a practice recognized by Jakarta EE specifications. Anyway, this still ties business logic on specific technology, in this case servlets.
 
-Low level access is granted to next interfaces:
+Current Tiny Container implementation allows low level access for next interfaces:
 - jakarta.ws.rs.core.SecurityContext
 - javax.servlet.ServletContext
 - javax.servlet.http.HttpServletRequest

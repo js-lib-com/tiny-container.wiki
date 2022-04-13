@@ -8,11 +8,10 @@ Low level access is granted to next interfaces:
 - javax.servlet.ServletContext
 - javax.servlet.http.HttpServletRequest
 
-```java
-import javax.servlet.http.HttpServletRequest;
-import jakarta.inject.Inject;
-import jakarta.inject.Provider;
+In sample code we access current HTTP request to obtain remote client IP address. Note that, because business class life time is greater that the life time of the HTTP request we use a provider for injection.
 
+```java
+@ApplicationScoped
 public class BusinessService {
 	@Inject
 	private Provider<HttpServletRequest> request;

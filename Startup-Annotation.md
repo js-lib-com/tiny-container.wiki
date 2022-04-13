@@ -2,8 +2,6 @@ Mark annotation `jakarta.ejb.Startup` accompanies [@ApplicationScoped](Applicati
 
 Using `@Startup` annotation without `@ApplicationScoped` is silently ignored. Also [@Singleton](Singleton-Annotation) annotation is treated the same as `@ApplicationScoped`.
 
-Deprecated Javax annotation `javax.ejb.Startup` is also supported.
-
 ```java
 @ApplicationScoped
 @Startup

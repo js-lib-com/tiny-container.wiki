@@ -26,3 +26,10 @@ public class BusinessService {
 ```
 
 ## Tiny Container
+Tiny Container low level access is allowed for completeness and should be used with care. It breaks code portability.
+
+Here are Tiny Container interfaces currently exposed for low level access:
+
+| Interface | Scope |
+|-----------|-------|
+| js.tiny.container.spi.IContainer | ApplicationScoped |

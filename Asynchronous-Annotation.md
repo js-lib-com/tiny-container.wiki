@@ -1,10 +1,8 @@
-Marker annotation to declare a business method as asynchronous. An asynchronous method is executed in a separated thread and returns to caller immediately, after thread start. Both `jakarta.ejb.Asynchronous` and deprecated `javax.ejb.Asynchronous` are supported.
+Marker annotation `jakarta.ejb.Asynchronous` is used to declare a business method as asynchronous. An asynchronous method is executed in a separated thread and returns to caller immediately, after thread start.
 
 Asynchronous methods can have any access modifier and can be final but cannot be static. Usually is void, in which case should not throw any checked exception. 
 
 ```java
-import jakarta.ejb.Asynchronous;
-
 public class Service {
 	@Asynchronous
 	public void process() { }
@@ -14,8 +12,6 @@ public class Service {
 Also, an asynchronous method can return `java.util.concurrent.Future`. If this is the case, asynchronous method is allowed to throw checked exception.
 
 ```java
-import jakarta.ejb.Asynchronous;
-
 public class BookService {
 	@Asynchronous
 	public Future<File> createBookPDF(String ISBN) throws BookNotFoundException { }
@@ -30,9 +26,9 @@ Tiny Container enforces Jakarta EE specification constrains and throws [Service 
 - void method throws checked exception,
 - non void method return other type than `java.util.concurrent.Future<T>`.
 
----
-
+## References
 - [Asynchronous Service](Asynchronous-Service)
 - [Annotations](Annotations)
 
+---
 Last updated 1/12/2022.

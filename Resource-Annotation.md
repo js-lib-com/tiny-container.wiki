@@ -1,4 +1,4 @@
-Annotation `jakarta.annotation.Resource` is used to inject resources into instances fields; static fields injection is not supported. Deprecated `javax.annotation.Resource` annotation is also supported.
+Annotation `jakarta.annotation.Resource` is used to inject resources into instances fields; static fields injection is not supported.
 
 Remember that a resource is a service external to container for which there is an adapter. Adapter API is the only mean to access resource services. Also term `resource` refers to simple environment entries, as defined by EJB specification. `@Resource` annotation injects both resource adapters and simple environment entries.
 

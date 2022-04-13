@@ -18,7 +18,7 @@ public class BusinessService {
 	
 	public void process() {
 		String remoteAddr = request.get().getRemoteAddr();
-		// do something with remote address
+		...
 	}
 }
 ```

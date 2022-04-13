@@ -106,11 +106,11 @@ public void buyBook(@PathParam("isbn") String ISBN) {
 
 Above asynchronous method will throw `jakarta.enterprise.context.ContextNotActiveException` on runtime because of attempting to access HTTP session outside HTTP request thread.
 
----
-
+## Reference
 - [Annotations](Annotations)
 - [@Singleton](Singleton-Annotation)
 - [@ApplicationScoped](ApplicationScoped-Annotation)
 - [@RequestScoped](RequestScoped-Annotation)
 
+---
 Last updated 1/9/2022.

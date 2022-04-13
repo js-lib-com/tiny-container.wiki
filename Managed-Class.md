@@ -4,7 +4,7 @@ A managed class is created by a parent container and is a this wrapper for Java 
 
 Container services are provided at relevant extension points and are grouped into:
 - [Class Post-Loaded](#Class-Post-Loaded-Processors): services executed after managed class creation,
-- [Instance Post-Construct](#Instance-Post-Processors): services executed after instances creation,
+- [Instance Post-Construct](#Instance-Post-Construct-Processors): services executed after instances creation,
 - [Instance Pre-Destroy](#Instance-Pre-Destroy-Processors): services executed before instances destruction,
 - [Method Invocation](Managed-Method#Method-Invocation-Chain): services executed before, after or around business method logic.
 

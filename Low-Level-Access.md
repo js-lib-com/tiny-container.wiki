@@ -10,8 +10,8 @@ Current Tiny Container implementation allows low level access for next interface
 | Interface | Scope |
 |-----------|-------|
 | jakarta.ws.rs.core.SecurityContext | ApplicationScoped |
-| javax.servlet.ServletContext | ApplicationScoped |
-| javax.servlet.http.HttpServletRequest | RequestScoped |
+| jakarta.servlet.ServletContext | ApplicationScoped |
+| jakarta.servlet.http.HttpServletRequest | RequestScoped |
 
 In sample code we access current HTTP request to obtain remote client IP address. Note that, because business class life time is greater that the life time of the HTTP request we use a provider for injection.
 

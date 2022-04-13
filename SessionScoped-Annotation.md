@@ -1,7 +1,5 @@
 Mark annotation `jakarta.enterprise.context.SessionScoped` is used to create instances with HTTP session scope. It is declared on types, interface or implementation classes. Once created, session instances are kept on Servlet HTTP session and reused as long as HTTP session is active.
 
-Deprecated Javax annotation `javax.enterprise.context.SessionScoped` is also supported.
-
 ```java
 import jakarta.enterprise.context.SessionScoped;
 

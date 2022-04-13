@@ -1,6 +1,6 @@
 This article is a guideline for writing custom container services.
 
-On business logic, container [services](Container-Services) are declared using standard Jakarta EE [annotations](Annotations) and these services are demned to be standard. This is because business logic depending only on [j(s) EE API](https://github.com/js-lib-com/api/tree/master/jee-api) are portable on any Jakarta EE container. 
+On business logic, container [services](Container-Services) are declared using standard Jakarta EE [annotations](Annotations) and these services are demned to be standard. This is because business logic depending only on [j(s) EE API](https://github.com/js-lib-com/api/wiki/EE-API) are portable on any Jakarta EE container. 
 
 Anyway, there are couple optional services provided by Tiny Container and custom services are supported. In fact is a good practice to add a custom container service when there is functionality common to multiple business modules.
 

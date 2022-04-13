@@ -6,7 +6,7 @@ Timeout callback methods can have any access modifier but cannot be static or fi
 Tiny Container enforces Jakarta EE specification constrains for timer service and throws [ServiceConfigurationException](Service-Configuration-Exception) on container start if timeout callback method is static or final, does return a value or throws checked exception.
 
 ## Project Integration
-Timer service is provided by `tiny-timer` module that need to be included into project runtime dependencies. Compile dependencies are resolved by [j(s) EE API](https://github.com/js-lib-com/api/wiki/JEE-API) library that is included by container core.
+Timer service is provided by `tiny-timer` module that need to be included into project runtime dependencies. Compile dependencies are resolved by [j(s) EE API](https://github.com/js-lib-com/api/wiki/EE-API) library that is included by container core.
 
 ```xml
 <dependency>

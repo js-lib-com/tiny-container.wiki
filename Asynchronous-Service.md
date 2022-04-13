@@ -114,7 +114,7 @@ Tiny Container enforces Jakarta EE specification constrains and throws [Service 
 - non void method return other type than `java.util.concurrent.Future<T>`.
 
 ## Project Integration
-Asynchronous service is provided by `tiny-async` module and need to be included into project runtime dependencies. Compile dependencies are resolved by [j(s) EE API](https://github.com/js-lib-com/api/wiki/JEE-API) library that is included by container core.
+Asynchronous service is provided by `tiny-async` module and need to be included into project runtime dependencies. Compile dependencies are resolved by [j(s) EE API](https://github.com/js-lib-com/api/wiki/EE-API) library that is included by container core.
 
 ```xml
 <dependency>

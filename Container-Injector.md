@@ -256,7 +256,7 @@ Usually, life cycle callbacks are used to initialize instance state and to acqui
 Injector implementation is loaded by container as Java service and should be provided at runtime. 
 Reference implementation is provided by [j(s) Injector](https://github.com/js-lib-com/injector/wiki) library and need to be included into project runtime dependencies. 
 
-Compile dependencies are resolved by [j(s) EE API](https://github.com/js-lib-com/api/wiki/JEE-API) library that is included by container core.
+Compile dependencies are resolved by [j(s) EE API](https://github.com/js-lib-com/api/wiki/EE-API) library that is included by container core.
 
 ```xml
 <dependency>

@@ -12,7 +12,7 @@ Here is the complete libraries list of the current Tiny Container implementation
 | Library | Version | Description |
 |---------|---------|-------------|
 | [j(s) Commons](https://github.com/js-lib-com/commons) | 1.3.1 | Common Java functionality for `j(s)-lib` ecosystem. |
-| [j(s) EE API](https://github.com/js-lib-com/api/tree/master/jee-api) | 1.0 | Reduced version of the Jakarta EE API, both Jakarta EE and legacy Java2 EE. |
+| [j(s) EE API](https://github.com/js-lib-com/api/wiki/EE-API) | 1.0 | Reduced version of the Jakarta EE API, both Jakarta EE and legacy Java2 EE. |
 | [j(s) Servlet API](https://github.com/js-lib-com/api/tree/master/servlet-api) | 1.0 | Simplified version of the Java Servlet API. |
 | [j(s) DOM API](https://github.com/js-lib-com/api/tree/master/dom-api) | 1.2 | Simplified X(HT)ML DOM Interface. |
 | [j(s) JSON API](https://github.com/js-lib-com/api/tree/master/json-api) | 2.1 | JSON Parser and Serializer. |

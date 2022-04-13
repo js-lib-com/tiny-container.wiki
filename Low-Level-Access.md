@@ -1,3 +1,4 @@
+In an ideal world business logic should deal only with business related abstractions and access container services via annotations. If business logic has a need not covered by stock or third party container services there is the option to create custom container services, specific to application.
 
 ## Servlet Context
 Low level access is granted to next interfaces:

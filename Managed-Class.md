@@ -1,6 +1,6 @@
 A managed class is created by a parent container and is a this wrapper for Java class implementing application business logic. Managed class is immutable and provides class and instance container services and facilitates remote access to business methods, via reflection. Method invocation container services are provided by [managed method](Managed-Method).
 
-![](images/class-services.png)
+![](images/class-services.svg)
 
 Container services are provided at relevant extension points and are grouped into:
 - [Class Post-Loaded Processor](Class-Post-Loaded-Processor): services executed after managed class creation,

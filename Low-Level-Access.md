@@ -3,6 +3,8 @@ In an ideal world business logic should deal only with business related abstract
 Anyway, there is the option to access container low level interfaces via injection. This facility comes in two flavors: servlet context that keeps Jakarta EE portability and low level Tiny Container access that breaks business logic portability.
 
 ## Servlet Context
+Accessing servlet context is not so bad and is a practice recognized by Jakarta EE specifications. Anyway, this still ties business logic on specific technology, in this case servlets.
+
 Low level access is granted to next interfaces:
 - jakarta.ws.rs.core.SecurityContext
 - javax.servlet.ServletContext

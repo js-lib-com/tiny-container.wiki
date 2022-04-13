@@ -6,9 +6,12 @@ Anyway, there is the option to access container low level interfaces via injecti
 Accessing servlet related interfaces is not so bad and is a practice recognized by Jakarta EE specifications. Anyway, this still ties business logic on specific technology, in this case servlets.
 
 Current Tiny Container implementation allows low level access for next interfaces:
-- jakarta.ws.rs.core.SecurityContext
-- javax.servlet.ServletContext
-- javax.servlet.http.HttpServletRequest
+
+| Interface | Scope |
+|-----------|-------|
+| jakarta.ws.rs.core.SecurityContext | ApplicationScoped |
+| javax.servlet.ServletContext | ApplicationScoped |
+| javax.servlet.http.HttpServletRequest | RequestScoped |
 
 In sample code we access current HTTP request to obtain remote client IP address. Note that, because business class life time is greater that the life time of the HTTP request we use a provider for injection.
 
@@ -33,3 +36,6 @@ Here are Tiny Container interfaces currently exposed for low level access:
 | Interface | Scope |
 |-----------|-------|
 | js.tiny.container.spi.IContainer | ApplicationScoped |
+| js.embedded.container.EmbeddedContainer | ApplicationScoped |
+| js.tiny.container.spi.ITinyContainer | ApplicationScoped |
+| js.tiny.container.servlet.RequestContext | RequestScoped |

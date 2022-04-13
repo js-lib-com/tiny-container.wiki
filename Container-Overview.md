@@ -69,7 +69,7 @@ Anyway, non standard Jakarta EE annotations are supported but should be used onl
 ## Dependency Injection
 Dependency injection is the only mandatory service that Tiny Container provides, plus two injection related built-in services for managed instance life cycle and eager start-up.
 
-Tiny Container does not provide dependency injection by itself; instead it relies on external injector, that must implement `javax.inject` API. Injector implementation is loaded as Java service.
+Tiny Container does not provide dependency injection by itself; instead it relies on external injector, that must implement `jakarta.inject` API. Injector implementation is loaded as Java service.
 
 On the other hand Jakarta EE does specifies how injection should be used, that is, how to create and inject instances but leaves injector bindings declaration to implementation will.
 
@@ -82,14 +82,14 @@ Both example declare the same injection bindings. First is a XML descriptor that
 ```xml
 <app package="js.tiny.container.console">
 	<binding bind="javax.persistence.EntityManager" to="js.transaction.eclipselink.EntityManagerImpl" />
-	<binding bind="js.tiny.container.timer.Timer" in="javax.inject.Singleton" />
+	<binding bind="js.tiny.container.timer.Timer" in="ApplicationScoped" />
 	
 	<binding bind="IGreetingsFactory" named="casual" to="CasualGreetingsFactory" />
 	<binding bind="IGreetingsFactory" named="formal" to="FormalGreetingsFactory" />
 	<binding bind="js.hera.dev.HostSystem" on="http://dht-sensor.local" />
 
-	<binding bind="IDeviceDAO" to="DeviceDAO" in="javax.inject.Singleton" />
-	<binding bind="IService" to="Service" in="javax.inject.Singleton" />
+	<binding bind="IDeviceDAO" to="DeviceDAO" in="ApplicationScoped" />
+	<binding bind="IService" to="Service" in="ApplicationScoped" />
 </app>
 ```
 

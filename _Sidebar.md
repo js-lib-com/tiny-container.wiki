@@ -6,6 +6,7 @@
   - [Injector](Container-Injector)
   - [Web Services](Web-Services)
   - [Embedded Container](Embedded-Container)
+  - [Container Services](Container-Services)
   - [Annotations](Annotations)
   - [Reflection](Managed-Class-Reflection)
   - [Low Level Access](Low-Level-Access)

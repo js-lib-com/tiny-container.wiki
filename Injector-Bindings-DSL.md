@@ -22,7 +22,7 @@ private IPerson developer;
 ```
 
 ## Bindings Syntax
-JEE specifications deals only with injection usage, that is, how to inject instances but leaves injector bindings declaration to implementation will.
+Jakarta EE specifications deals only with injection usage, that is, how to inject instances but leaves injector bindings declaration to implementation will.
 
 Anyway, there is an excellent solution implemented by [Google Guice](https://javadoc.io/doc/com.google.inject/guice/latest/com/google/inject/Binder.html) for bindings declaration, that uses a domain specific language - [DSL](https://en.wikipedia.org/wiki/Domain-specific_language).
 

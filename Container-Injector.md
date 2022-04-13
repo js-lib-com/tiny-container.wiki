@@ -86,7 +86,7 @@ Attributes with class values can use shorthand notation if `package` attribute i
 - com.bussines.impl.CasualGreetings
 - jakarta.enterprise.context.ApplicationScoped
 
-For embedded containers there is the option to declare the bindings from above XML descriptor, using a configuration module. This method has the clear advantage of types checked by compiler but it add a dependency on [j(s) Injector API](https://github.com/js-lib-com/api/wiki/Injector-API), which is not part of JEE.
+For embedded containers there is the option to declare the bindings from above XML descriptor, using a configuration module. This method has the clear advantage of types checked by compiler but it add a dependency on [j(s) Injector API](https://github.com/js-lib-com/api/wiki/Injector-API), which is not part of Jakarta EE.
 
 ```java
 import js.injector.AbstractModule; // defined by j(s) Injector API
@@ -146,7 +146,7 @@ Binding configuration overrides type level scoped annotation. If bound type has 
 ## Instance Constructor
 To create an instance, injector needs a constructor. If there is no constructor defined compiler synthesize a default one. If there are multiple constructors container injector need to decide which one to use.
 
-The rule of thumbs is to use the constructor marked with `@Inject` annotation or the default - zero parameters constructor. This is indeed the way specified by JEE.
+The rule of thumbs is to use the constructor marked with `@Inject` annotation or the default - zero parameters constructor. This is indeed the way specified by Jakarta EE.
 
 In below case, constructor marked with the `@Inject` annotation is chosen when create the instance, even if there is default constructor defined.
 
@@ -256,7 +256,7 @@ Usually, life cycle callbacks are used to initialize instance state and to acqui
 Injector implementation is loaded by container as Java service and should be provided at runtime. 
 Reference implementation is provided by [j(s) Injector](https://github.com/js-lib-com/injector/wiki) library and need to be included into project runtime dependencies. 
 
-Compile dependencies are resolved by [j(s) JEE API](https://github.com/js-lib-com/api/wiki/JEE-API) library that is included by container core.
+Compile dependencies are resolved by [j(s) EE API](https://github.com/js-lib-com/api/wiki/JEE-API) library that is included by container core.
 
 ```xml
 <dependency>

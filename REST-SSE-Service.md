@@ -143,7 +143,7 @@ public class Main {
 ```
 
 ## Project Integration
-SSE service is provided by `tiny-rest` module and need to be included into project runtime dependencies. Compile dependencies are provided by standard JEE API.
+SSE service is provided by `tiny-rest` module and need to be included into project runtime dependencies. Compile dependencies are provided by standard Jakarta EE API.
 
 ```xml
 <dependency>

@@ -25,7 +25,7 @@ public class BookService {
 If `@Asynchronous` annotation is applied to type, both class or interface supported, all instance methods are executed asynchronously. Static methods are still excluded. 
 
 ## Exceptions
-Tiny Container enforces JEE specification constrains and throws [Service Configuration Exception](Container-Exceptions#Service-Configuration-Exception) on container start, if:
+Tiny Container enforces Jakarta EE specification constrains and throws [Service Configuration Exception](Container-Exceptions#Service-Configuration-Exception) on container start, if:
 - a static method is marked asynchronous,
 - void method throws checked exception,
 - non void method return other type than `java.util.concurrent.Future<T>`.

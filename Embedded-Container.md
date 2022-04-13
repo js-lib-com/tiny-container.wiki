@@ -6,7 +6,7 @@ An application using embedded container has three major components:
 - injection configuration module(s)
 - business interfaces and implementation classes
 
-Only bootstrap and configuration module(s) have dependencies on non standard JEE APIs. A full functional application can be created with business classes depending only JEE API. 
+Only bootstrap and configuration module(s) have dependencies on non standard Jakarta EE APIs. A full functional application can be created with business classes depending only Jakarta EE API. 
 
 Bootstrap is the application starting point. It creates, configure and destroy embedded container and launch application main service. Bootstrap class depends on [j(s) Embedded Container API](https://github.com/js-lib-com/api/wiki/Embedded-Container-API).
 
@@ -41,7 +41,7 @@ public class Module extends AbstractModule {
 
 See [bindings configuration](Container-Injector#Bindings-Configuration) and [bindings DSL](Injector-Bindings-DSL) descriptions for details.
 
-Application main service implementation with dependencies injection. This class depends only on JEE API.
+Application main service implementation with dependencies injection. This class depends only on Jakarta EE API.
 
 ```java
 import jakarta.annotation.PostConstruct;

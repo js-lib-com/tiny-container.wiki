@@ -13,7 +13,7 @@ public class Service {
 
 Asynchronous methods can have any access modifier and can be final but cannot be static. Usually is void, in which case should not throw any checked exception. Anyway, if runtime exception is thrown Tiny Container dumps the stack trace to logger.
 
-Tiny Container observes JEE specification regarding asynchronous methods and supports Java `Future<T>` as return type. If this is the case, asynchronous method is allowed to throw checked exception that is re-thrown by future instance when try to get the value.
+Tiny Container observes Jakarta EE specification regarding asynchronous methods and supports Java `Future<T>` as return type. If this is the case, asynchronous method is allowed to throw checked exception that is re-thrown by future instance when try to get the value.
 
 ```java
 import jakarta.ejb.Asynchronous;
@@ -108,13 +108,13 @@ public class Service {
 Above asynchronous method will throw `jakarta.enterprise.context.ContextNotActiveException` on runtime because of attempting to access HTTP session outside HTTP request thread.
 
 ## Exceptions
-Tiny Container enforces JEE specification constrains and throws [Service Configuration Exception](Container-Exceptions#Service-Configuration-Exception) on container start, if:
+Tiny Container enforces Jakarta EE specification constrains and throws [Service Configuration Exception](Container-Exceptions#Service-Configuration-Exception) on container start, if:
 - a static method is marked asynchronous,
 - void method throws checked exception,
 - non void method return other type than `java.util.concurrent.Future<T>`.
 
 ## Project Integration
-Asynchronous service is provided by `tiny-async` module and need to be included into project runtime dependencies. Compile dependencies are resolved by [j(s) JEE API](https://github.com/js-lib-com/api/wiki/JEE-API) library that is included by container core.
+Asynchronous service is provided by `tiny-async` module and need to be included into project runtime dependencies. Compile dependencies are resolved by [j(s) EE API](https://github.com/js-lib-com/api/wiki/JEE-API) library that is included by container core.
 
 ```xml
 <dependency>

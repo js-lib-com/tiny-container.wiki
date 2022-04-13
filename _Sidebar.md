@@ -5,7 +5,6 @@
   - [Business Code Portability](Business-Code-Portability)
   - [Injector](Container-Injector)
   - [Web Services](Web-Services)
-  - [Servlet Context](Servlet-Context)
   - [Embedded Container](Embedded-Container)
   - [Annotations](Annotations)
   - [Reflection](Managed-Class-Reflection)

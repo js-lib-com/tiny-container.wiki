@@ -1,7 +1,5 @@
 Annotation `jakarta.annotation.Priority` can be applied to classes or parameters to indicate in what order they should be used. `@Priority` has an (signed) integer value that should be considered in natural order. Anyway, priority values should generally be non-negative, with negative values reserved for special meanings such as `undefined` or `not specified`.
 
-Deprecated Javax annotation `javax.annotation.Priority` is also supported.
-
 `@Priority` annotation should be used in conjunction with another annotation, as described in this page. Using `@Priority` in different contexts is silently ignored by container.
 
 ## @ApplicationScoped

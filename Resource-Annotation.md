@@ -12,9 +12,6 @@ Resources are external services, like databases and messages queues, for which c
 A resource has a relative name, into component relative environment space, `java:comp/env`. In sample code, database connector name is `jdbc/database` and JNDI lookup is performed on `java:comp/env/jdbc/database`.
 
 ```java
-import jakarta.annotation.Resource;
-import javax.sql.DataSource;
-
 public class Service {
 	@Resource(name = "jdbc/database")
 	private DataSource dataSource;

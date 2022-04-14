@@ -60,7 +60,7 @@ public class BusinessService {
 }
 ```
 
-See [Business Code Portability](Business-Code-Portability) case study.
+Code portability is achieved by using standard Jakarta EE annotations. See [Business Code Portability](Business-Code-Portability) case study.
 
 ## Embedded
 Tiny Container is designed to be embedded into standalone applications that run in Java SE environment. 

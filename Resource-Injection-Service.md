@@ -4,7 +4,7 @@ JNDI resource injection on managed instance, both both resource adapters (aka co
 <dependency>
 	<groupId>com.js-lib</groupId>
 	<artifactId>tiny-resource</artifactId>
-	<version>1.3.2</version>
+	<version>1.3.3</version>
 	<scope>provided</scope>
 </dependency>
 ```

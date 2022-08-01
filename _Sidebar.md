@@ -5,6 +5,7 @@
   - [REST Service](REST-Service-Sample)
   - [Time Scheduler](Time-Scheduler-Sample)
   - [Relational Database](Relational-Database-Sample)
+  - [EJB Remote Invocation](EJB-Remote-Invocation-Sample)
 
 - [User's Guide](User-Guide)
   - [Overview](Container-Overview)

@@ -2,7 +2,8 @@
 
 - [Service Samples](Service-Samples)
   - [REST Service](REST-Service-Sample)
-  - [Timer Service](Timer-Service-Sample)
+  - [Time Scheduler](Time-Scheduler-Sample)
+  - [Relational Database](Relational-Databse-Sample)
 
 - [User's Guide](User-Guide)
   - [Overview](Container-Overview)

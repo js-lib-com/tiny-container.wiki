@@ -100,7 +100,7 @@ Tiny Container intercepts client requests for business services adding configure
 
 Tiny Container can also integrate external services using service adapters. For external services business code depends only on adapter API and there is no direct dependency.
 
-![](images/container-services.svg)
+![](images/container-servicesx.svg)
 
 For Tiny Container modules description see [container services](Container-Services).
 

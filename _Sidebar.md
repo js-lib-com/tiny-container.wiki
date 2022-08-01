@@ -1,9 +1,10 @@
 - [Home](Home)
 
 - [Service Samples](Service-Samples)
+  - [HTTP-RMI Service](HTTP-RMI-Service-Sample)
   - [REST Service](REST-Service-Sample)
   - [Time Scheduler](Time-Scheduler-Sample)
-  - [Relational Database](Relational-Databse-Sample)
+  - [Relational Database](Relational-Database-Sample)
 
 - [User's Guide](User-Guide)
   - [Overview](Container-Overview)

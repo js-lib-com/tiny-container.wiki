@@ -15,7 +15,7 @@ Tiny Container is highly modular, its architecture resembling micro-kernel patte
 Because of Jakarta compliance Tiny Container requires at least Java 11 compatible runtime.
 
 ## Business Code Reuse
-Business code should be as abstract as possible and to deal only with business domain problems. Generally code portability increases with its abstraction degree. All other concerns not directly related to business domain should be resolved by container via Java annotations.
+As a general rule, business code should be as abstract as possible and to deal only with business domain problems. Generally code portability increases with its abstraction degree. All other concerns not directly related to business domain should be resolved by container via Java annotations.
 
 Business code reuse is promoted by reducing business services dependencies; in fact one can create a functional backend using only Java SE and Tiny Container services exposed by standard Jakarta EE annotations. Of course for complex applications third party dependencies are required.
 

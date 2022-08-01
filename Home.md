@@ -12,6 +12,8 @@ Being so small and modular Tiny Container is well suited for embedded systems wi
 
 Tiny Container is highly modular, its architecture resembling micro-kernel pattern. It has a core from couple classes and container service modules loaded at runtime with standard Java service loader.
 
+Because of Jakarta compliance Tiny Container requires at least Java 11 compatible runtime.
+
 ## Business Code Reuse
 Business code should be abstract and to deal only with business domain problems. Generally code portability increases with its abstraction degree. All other concerns not directly related to business domain should be resolved by container via Java annotations.
 

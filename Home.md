@@ -1,14 +1,20 @@
-Tiny Container is a lightweight Jakarta EE compliant, modular container for solutions where size and code reuse matters. It is designed for backend business services consumed by smart clients like mobile and [PWA](https://en.wikipedia.org/wiki/Progressive_web_application) applications. Tiny Container intercepts calls for business services and add cross-cutting services; one can see it as an alternative to [AOP](https://en.wikipedia.org/wiki/Aspect-oriented_programming).
+Tiny Container is a lightweight Jakarta EE compliant, modular container for solutions where size and code reuse matters. 
+
+Tiny Container is not a full Jakarta EE application server; it implements only a subset of the specifications but that covers practical use cases. Applications written for Tiny Container can migrate without changes to other application servers but vice versa is not necessarily true.
+
+It is designed for backend business services consumed by smart clients like mobile and [PWA](https://en.wikipedia.org/wiki/Progressive_web_application) applications. Tiny Container intercepts calls for business services and add cross-cutting services; one can see it as an alternative to [AOP](https://en.wikipedia.org/wiki/Aspect-oriented_programming).
 
 ![](images/container-concept.svg)
 
-Usually business services are consumed by remote clients. For this, business services are exposed for remote access via built-in connectors for [HTTP-RMI](HTTP-RMI-Service) and [REST](REST-Service). Adding a new protocol is a matter to write a more or less simple connector.
+Usually business services are consumed by remote clients. For this, business services are exposed for remote access via built-in connectors using [HTTP-RMI](HTTP-RMI-Service) and [REST](REST-Service) protocols. Adding a new protocol is a matter to write a more or less simple connector.
 
 Being so small and modular Tiny Container is well suited for embedded systems with limited resources like [Raspberry Pi](https://www.raspberrypi.org/), micro-services or as wrapper to isolate business code from deployment runtimes: applications servers, servlet servers, cloud services or even embed into standalone applications.
 
 Tiny Container is highly modular, its architecture resembling micro-kernel pattern. It has a core from couple classes and container service modules loaded at runtime with standard Java service loader.
 
 ## Business Code Reuse
+Business code should be abstract and to deal only with business domain problems. Generally code portability increases with its abstraction degree. All other concerns not directly related to business domain should be resolved by container via Java annotations.
+
 Business code reuse is promoted by reducing business services dependencies; in fact one can create a functional backend using only Java SE and Tiny Container services exposed by standard Jakarta EE annotations. Of course for complex applications third party dependencies are required.
 
 ![](images/app-dependencies.svg)
@@ -54,7 +60,7 @@ public class BusinessService {
 }
 ```
 
-See [Business Code Portability](Business-Code-Portability) case study.
+Code portability is achieved by using standard Jakarta EE annotations. See [Business Code Portability](Business-Code-Portability) case study.
 
 ## Embedded
 Tiny Container is designed to be embedded into standalone applications that run in Java SE environment. 

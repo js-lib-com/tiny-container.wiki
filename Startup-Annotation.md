@@ -13,11 +13,11 @@ Note that without `@Startup` annotation, application scoped classes obey the gen
 
 Container does not guarantee any initialization order, if there are more application scoped classes marked with `@Startup`. Use [@Priority](Priority-Annotation) to ensure a particular order.
 
----
-
+## Reference
 - [Annotations](Annotations)
 - [@ApplicationScoped](ApplicationScoped-Annotation)
 - [@Singleton](Singleton-Annotation)
 - [@Priority](Priority-Annotation)
 
+---
 Last updated 1/9/2022.

@@ -78,7 +78,7 @@ REST service is provided by `tiny-rest` module that need to be included into pro
 <dependency>
 	<groupId>com.js-lib</groupId>
 	<artifactId>tiny-rest</artifactId>
-	<version>1.3.2</version>
+	<version>1.3.3</version>
 	<scope>provided</scope>
 </dependency>
 ```

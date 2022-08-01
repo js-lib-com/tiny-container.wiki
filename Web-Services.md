@@ -83,8 +83,8 @@ HTTP-RMI service is provided by [HTTP-RMI](HTTP-RMI-Service) module and need to 
 <dependency>
 	<groupId>com.js-lib</groupId>
 	<artifactId>tiny-http-rmi</artifactId>
-	<version>1.3.2</version>
-	<scope>runtime</scope>
+	<version>1.3.3</version>
+	<scope>provided</scope>
 </dependency>
 ```
 
@@ -94,8 +94,8 @@ REST service is provided by [REST](REST-Service) module that need to be included
 <dependency>
 	<groupId>com.js-lib</groupId>
 	<artifactId>tiny-rest</artifactId>
-	<version>1.3.2</version>
-	<scope>runtime</scope>
+	<version>1.3.3</version>
+	<scope>provided</scope>
 </dependency>
 ```
 

@@ -1,6 +1,8 @@
 - [Home](Home)
 
-- [REST Service Sample](REST-Service-Project)
+- [Service Samples](Service-Samples)
+  - [REST Service](REST-Service-Sample)
+  - [Timer Service](Timer-Service-Sample)
 
 - [User's Guide](User-Guide)
   - [Overview](Container-Overview)

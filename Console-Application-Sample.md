@@ -22,6 +22,7 @@ import jakarta.annotation.PreDestroy;
 import jakarta.ejb.Startup;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
+
 import js.log.Log;
 import js.log.LogFactory;
 import js.util.Strings;

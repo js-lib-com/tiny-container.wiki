@@ -1,6 +1,7 @@
 - [Home](Home)
 
 - [Sample Projects](Sample-Projects)
+  - [Console Application](Console-Application-Sample)
   - [HTTP-RMI Service](HTTP-RMI-Service-Sample)
   - [REST Service](REST-Service-Sample)
   - [Time Scheduler](Time-Scheduler-Sample)

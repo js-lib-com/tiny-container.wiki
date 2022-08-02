@@ -1,5 +1,73 @@
 Console application...
 
+```java
+package com.jslib.console;
+
+import js.embedded.container.EmbeddedContainer;
+
+public class Bootstrap {
+	public static void main(String... args) throws Exception {
+		try (EmbeddedContainer container = EmbeddedContainer.create()) {
+			container.getInstance(MainService.class).exec(args);
+		}
+	}
+}
+```
+
+```java
+package com.jslib.console;
+
+import jakarta.annotation.PostConstruct;
+import jakarta.annotation.PreDestroy;
+import jakarta.ejb.Startup;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
+import js.log.Log;
+import js.log.LogFactory;
+import js.util.Strings;
+
+@ApplicationScoped
+@Startup
+public class MainService {
+	private static final Log log = LogFactory.getLog(MainService.class);
+
+	private Process process;
+
+	@Inject
+	public MainService(Process process) {
+		log.trace("MainService(Process)");
+		this.process = process;
+	}
+
+	@PostConstruct
+	private void postConstruct() {
+		log.trace("postConstruct()");
+		log.debug("process: %s", process);
+	}
+
+	@PreDestroy
+	private void preDestroy() {
+		log.trace("preDestroy()");
+	}
+
+	public void exec(String... args) {
+		log.trace("exec(String...)");
+		log.info(Strings.concat('[', Strings.join(args, ", "), ']'));
+	}
+}
+```
+
+```java
+package com.jslib.console;
+
+import jakarta.enterprise.context.ApplicationScoped;
+
+@ApplicationScoped
+public class Process {
+
+}
+```
+
 ## POM
 
 ```xml

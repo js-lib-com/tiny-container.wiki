@@ -121,7 +121,7 @@ All web services, no mater which connector choose to use, should declare Tiny Co
 ```xml
 <web-app>
 	<listener>
-		<listener-class>js.tiny.container.servlet.TinyContainer</listener-class>
+		<listener-class>com.jslib.container.servlet.TinyContainer</listener-class>
 	</listener>
 </web-app>
 ```
@@ -131,7 +131,7 @@ If [HTTP-RMI](HTTP-RMI-Service) connector is used declare HttpRmiServlet servlet
 ```xml
 	<servlet>
 		<servlet-name>rmi-servlet</servlet-name>
-		<servlet-class>js.tiny.container.rmi.HttpRmiServlet</servlet-class>
+		<servlet-class>com.jslib.container.rmi.HttpRmiServlet</servlet-class>
 		<load-on-startup>0</load-on-startup>
 	</servlet>
 
@@ -146,7 +146,7 @@ If [REST](REST-Service) connector is used declare RestServlet servlet and its UR
 ```xml
 	<servlet>
 		<servlet-name>rest-servlet</servlet-name>
-		<servlet-class>js.tiny.container.rest.RestServlet</servlet-class>
+		<servlet-class>com.jslib.container.rest.RestServlet</servlet-class>
 		<load-on-startup>1</load-on-startup>
 	</servlet>
 

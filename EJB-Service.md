@@ -60,7 +60,7 @@ On runtime depends on `ejb` module that should be included.
 <dependency>
 	<groupId>com.js-lib</groupId>
 	<artifactId>tiny-ejb</artifactId>
-	<version>1.3.2</version>
-	<scope>runtime</scope>
+	<version>1.3.3</version>
+	<scope>provided</scope>
 </dependency>
 ```

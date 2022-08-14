@@ -32,8 +32,8 @@ On runtime depends on `http-rmi` module that should be included.
 <dependency>
 	<groupId>com.js-lib</groupId>
 	<artifactId>tiny-http-rmi</artifactId>
-	<version>1.3.2</version>
-	<scope>runtime</scope>
+	<version>1.3.3</version>
+	<scope>provided</scope>
 </dependency>
 ```
 

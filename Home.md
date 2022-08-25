@@ -65,7 +65,7 @@ public class BusinessService {
 Code portability is achieved by using standard Jakarta EE annotations. See [Business Code Portability](Business-Code-Portability) case study.
 
 ## Embedded
-Tiny Container is designed to be embedded into standalone applications that run in Java SE environment. 
+Tiny Container was not crafted for server side logic only but it can indeed be used as application client container. For that Tiny Container can be embedded into standalone applications that run in Java SE environment. 
 
 Because it is so small it can be distributed in application archive. Business logic from backend can migrate to standalone application with no changes and vice versa. `BusinessService` from above code sample is copied as it is into a console application.
 

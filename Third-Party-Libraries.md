@@ -69,7 +69,7 @@ Provider implementation of j(s)-lib logger based on log4j-1.2.16.
 <dependency>
 	<groupId>com.js-lib</groupId>
 	<artifactId>js-log4j</artifactId>
-	<version>1.3.0</version>
+	<version>1.3.1</version>
 	<scope>provided</scope>
 </dependency>
 ```

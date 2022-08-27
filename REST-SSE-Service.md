@@ -10,7 +10,9 @@ Tiny Container SSE implementation supports only `application/json` media type. A
 ```java
 import jakarta.annotation.PostConstruct;
 import jakarta.annotation.PreDestroy;
-import jakarta.inject.Singleton;
+import jakarta.ejb.Remote;
+import jakarta.ejb.Startup;
+import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.POST;
 import jakarta.ws.rs.Path;
@@ -23,7 +25,9 @@ import jakarta.ws.rs.sse.Sse;
 import jakarta.ws.rs.sse.SseBroadcaster;
 import jakarta.ws.rs.sse.SseEventSink;
 
-@Singleton
+@ApplicationScoped
+@Remote
+@PermitAll
 public class EventService {
 	private static final AtomicInteger eventID = new AtomicInteger();
 

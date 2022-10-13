@@ -32,7 +32,7 @@ The same business logic - with unchanged code base, can be executed on Android d
 
 In this case user interface is also Java bytecode and can invoke business logic interfaces via member access (dot) operator. Since Tiny Container is running in embedded mode business logic is wrapped in Java dynamic proxy that takes care to enact container services.
 
-Tiny Container being so small and modular its overhead is acceptable event for an Android application.
+Tiny Container being so small and modular its overhead is acceptable even for an Android application.
 
 ## Micro-Services
 When running as micro-services business logic can be split across multiple Docker containers, every container with its own Tiny Container instance and container service modules.

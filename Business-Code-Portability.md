@@ -1,4 +1,6 @@
-Business code reuse is promoted by reducing business services dependencies; in fact one can create a backend using only Java SE and Jakarta EE annotations. This way business logic can be executed in any application server or compatible runtime. 
+Business code should focus on concrete business logic and it should be independent on specific runtime. Ideally it should depend only on other business services but not on specific infrastructure implementation.
+
+Using Tiny Container business code reuse is promoted by reducing business services dependencies; in fact one can create a backend using only Java SE and Jakarta EE annotations. This way business logic can be executed in any Jakarta EE application server or compatible runtime. 
 
 For execution context lacking Jakarta EE implementation we can wrap business logic into Tiny Container and deploy resulting bundle; for non trivial applications Tiny Container overhead is absolutely acceptable.
 

@@ -8,7 +8,7 @@ On Java clients there is a dynamic proxy that allows accessing remote methods us
 <web-app>
 	<servlet>
 		<servlet-name>rmi-servlet</servlet-name>
-		<servlet-class>js.tiny.container.net.HttpRmiServlet</servlet-class>
+		<servlet-class>com.jslib.container.rmi.HttpRmiServlet</servlet-class>
 		<load-on-startup>1</load-on-startup>
 	</servlet>
 

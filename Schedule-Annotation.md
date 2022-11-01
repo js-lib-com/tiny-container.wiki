@@ -23,7 +23,11 @@ Schedule annotation has many parameters but all are optional. If none are specif
 | year | a particular calendar year | a four-digit calendar year |
 
 ## Exceptions
-Tiny Container enforces Jakarta EE specification constrains for timer service and throws [ServiceConfigurationException](Service-Configuration-Exception) on container start if timeout callback method is static or final, does return a value or throws checked exception.
+Tiny Container enforces Jakarta EE specification constrains and throws [Service Configuration Exception](Container-Exceptions#Service-Configuration-Exception) on container start, if used `@Schedule` annotation on:
+- a static or final method,
+- a method with parameters,
+- a method that returns value,
+- a method that throws checked exception.
 
 ## References
 - [Timer-Service](Timer-Service)

@@ -1,6 +1,6 @@
 Schedule a timer for automatic creation with a timeout schedule based on a cron-like time expression. The annotated method is used as the timeout callback method.
 
-`@Schedule` annotation is declared on non-final instance methods, public or private. Method should not have parameters and should not return any value or declare checked exceptions - see [configuration exception](#configuration-exception).
+`@Schedule` annotation is declared on non-final instance methods, public or private. Method should not have parameters and should not return any value or declare checked exceptions - see [configuration exception](#exceptions).
 
 Here is an example of a loop executed every two minutes.
 
@@ -22,9 +22,8 @@ Schedule annotation has many parameters but all are optional. If none are specif
 | dayOfWeek | one or more days within a week | 0..7, {"Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"} |
 | year | a particular calendar year | a four-digit calendar year |
 
-## Configuration Exception
+## Exceptions
 Tiny Container enforces Jakarta EE specification constrains for timer service and throws [ServiceConfigurationException](Service-Configuration-Exception) on container start if timeout callback method is static or final, does return a value or throws checked exception.
 
----
-
+## References
 - [Annotations](Annotations)

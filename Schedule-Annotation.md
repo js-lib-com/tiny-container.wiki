@@ -1,4 +1,16 @@
-Schedule a timer for automatic creation with a timeout schedule based on a cron-like time expression.
+Schedule a timer for automatic creation with a timeout schedule based on a cron-like time expression. The annotated method is used as the timeout callback method.
+
+All parameters of this annotation are optional. If none are specified a persistent timer will be created with callbacks occuring every day at midnight in the container default time zone.
+
+| Parameter | Description | Values |
+|-----------|-------------|-------|
+| second | one or more seconds within a minute | 0..59 |
+| minute | one or more minutes within an hour | 0..59 |
+| hour | one or more hours within a day | 0..23 |
+| dayOfMonth | one or more days within a month | 1..31, -7..-1, "Last", {"1st", "2nd", "3rd", "4th", "5th", "Last"}, {"Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"} |
+| month | one or more months within a year | 1..12, {"Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", Dec"} |
+| dayOfWeek | one or more days within a week | 0..7, {"Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"} |
+| year | a particular calendar year | a four-digit calendar year |
 
 ## Configuration Exception
 Tiny Container enforces Jakarta EE specification constrains for timer service and throws [ServiceConfigurationException](Service-Configuration-Exception) on container start if timeout callback method is static or final, does return a value or throws checked exception.

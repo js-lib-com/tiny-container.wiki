@@ -1,6 +1,6 @@
 Schedule a timer for automatic creation with a timeout schedule based on a cron-like time expression. The annotated method is used as the timeout callback method.
 
-`@Schedule` annotation is declared on methods, public or private. Method should not have parameters and should not return any value or declare checked exceptions - see [configuration exception](#configuration-exception).
+`@Schedule` annotation is declared on non-final instance methods, public or private. Method should not have parameters and should not return any value or declare checked exceptions - see [configuration exception](#configuration-exception).
 
 Here is an example of a loop executed every two minutes.
 

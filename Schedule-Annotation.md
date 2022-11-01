@@ -12,15 +12,15 @@ private void loop() {
 
 Schedule annotation has many parameters but all are optional. If none are specified time is triggered every day at midnight, in the container default time zone.
 
-| Parameter | Description | Values |
-|-----------|-------------|-------|
-| second | one or more seconds within a minute | 0..59 |
-| minute | one or more minutes within an hour | 0..59 |
-| hour | one or more hours within a day | 0..23 |
-| dayOfMonth | one or more days within a month | 1..31, -7..-1, "Last", {"1st", "2nd", "3rd", "4th", "5th", "Last"}, {"Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"} |
-| month | one or more months within a year | 1..12, {"Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", Dec"} |
-| dayOfWeek | one or more days within a week | 0..7, {"Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"} |
-| year | a particular calendar year | a four-digit calendar year |
+| Parameter | Description | Values | Default |
+|-----------|-------------|--------|---------|
+| second | one or more seconds within a minute | 0..59 | "0" |
+| minute | one or more minutes within an hour | 0..59 | "0" |
+| hour | one or more hours within a day | 0..23 | "0" |
+| dayOfMonth | one or more days within a month | 1..31, -7..-1, "Last", {"1st", "2nd", "3rd", "4th", "5th", "Last"}, {"Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"} | "*" |
+| month | one or more months within a year | 1..12, {"Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", Dec"} | "*" |
+| dayOfWeek | one or more days within a week | 0..7, {"Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"} | "*" |
+| year | a particular calendar year | a four-digit calendar year | "*" |
 
 Value can be wildcard (\*) meaning any value from allowed ones or increment (\*/n) meaning every n-th value from range. For example _minute(\*)_ means every minute from hour and _minute(\*/5)_ is every five minutes.
 

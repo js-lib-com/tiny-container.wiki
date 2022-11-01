@@ -1,6 +1,14 @@
 Schedule a timer for automatic creation with a timeout schedule based on a cron-like time expression. The annotated method is used as the timeout callback method.
 
-All parameters of this annotation are optional. If none are specified a persistent timer will be created with callbacks occuring every day at midnight in the container default time zone.
+Here is an example of a loop executed every two minutes.
+
+```java
+@Schedule(hour = "*", minute = "*/2")
+private void loop() {
+}
+```
+
+Schedule annotation has many parameters but all are optional. If none are specified time is triggered every day at midnight, in the container default time zone.
 
 | Parameter | Description | Values |
 |-----------|-------------|-------|

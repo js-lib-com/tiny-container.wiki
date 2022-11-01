@@ -26,4 +26,5 @@ Schedule annotation has many parameters but all are optional. If none are specif
 Tiny Container enforces Jakarta EE specification constrains for timer service and throws [ServiceConfigurationException](Service-Configuration-Exception) on container start if timeout callback method is static or final, does return a value or throws checked exception.
 
 ## References
+- [Timer-Service](Timer-Service)
 - [Annotations](Annotations)

@@ -22,7 +22,7 @@ Schedule annotation has many parameters but all are optional. If none are specif
 | dayOfWeek | one or more days within a week | 0..7, {"Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"} |
 | year | a particular calendar year | a four-digit calendar year |
 
-Value can be _wildcard_ (\*) meaning any value from allowed ones or _increment_ (\*/n) meaning every n-th value from range.
+Value can be _wildcard_ (\*) meaning any value from allowed ones or _increment_ (\*/n) meaning every n-th value from range. For example _minute(\*)_ means every minute from hour and _minute(\*/5)_ is every five minutes.
 
 ## Exceptions
 Tiny Container enforces Jakarta EE specification constrains and throws [Service Configuration Exception](Container-Exceptions#Service-Configuration-Exception) on container start, if use `@Schedule` annotation on:

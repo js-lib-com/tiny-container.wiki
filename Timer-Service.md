@@ -12,7 +12,7 @@ Timer service is provided by `tiny-timer` module that need to be included into p
 <dependency>
 	<groupId>com.js-lib</groupId>
 	<artifactId>tiny-timer</artifactId>
-	<version>1.3.2</version>
-	<scope>runtime</scope>
+	<version>1.3.3</version>
+	<scope>provided</scope>
 </dependency>
 ```

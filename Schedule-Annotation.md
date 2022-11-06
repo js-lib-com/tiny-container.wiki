@@ -10,9 +10,9 @@ private void loop() {
 }
 ```
 
-Schedule annotation has many parameters but all are optional. If none are specified time is triggered every day at midnight, in the container default time zone.
+Schedule annotation has many elements but all are optional. If none are specified time is triggered every day at midnight, in the container default time zone.
 
-| Parameter | Description | Values | Default |
+| Element | Description | Values | Default |
 |-----------|-------------|--------|---------|
 | second | one or more seconds within a minute | 0..59 | "0" |
 | minute | one or more minutes within an hour | 0..59 | "0" |

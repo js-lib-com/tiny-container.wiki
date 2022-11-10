@@ -14,8 +14,12 @@ Timer method can have any access modifier but cannot be static or final. It must
 
 Usually timer methods are declared in managed classes with [application scope](ApplicationScoped-Annotation). Also managed class must be marked for [eager instantiation](Startup-Annotation); otherwise timer method is not started, less if managed class happens to be referenced in other managed classes.
 
-## Configuration Exception
-Tiny Container enforces Jakarta EE specification constrains for timer service and throws [ServiceConfigurationException](Service-Configuration-Exception) on container start if timeout callback method is static or final, does return a value or throws checked exception.
+## Exceptions
+Tiny Container enforces Jakarta EE specification constrains and throws [Service Configuration Exception](Container-Exceptions#Service-Configuration-Exception) on container start, if use `@Schedule` annotation on:
+- a static or final method,
+- a method with parameters,
+- a method that returns value,
+- a method that throws checked exception.
 
 ## Project Integration
 Timer service is provided by `tiny-timer` module that need to be included into project runtime dependencies. Compile dependencies are resolved by [JEE API](https://github.com/js-lib-com/api/wiki/EE-API) library that is included by container core.

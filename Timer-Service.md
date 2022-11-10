@@ -17,6 +17,15 @@ Usually timer methods are declared in managed classes with [application scope](A
 ## Schedule
 `@Schedule` annotation has many elements, one for every calendar component like days, hours or minutes. All elements are optional; if none are specified timer method is invoked every day at midnight.
 
+Here are couple schedule samples.
+
+| Expression | Description |
+|------------|-------------|
+| @Schedule() | Every day at midnight. |
+| @Schedule(hour = "*", minute = "*/2") | Every two minutes from every hour from every day. |
+
+For details see [@Schedule](Schedule-Annotation) annotation description.
+
 ## Exceptions
 Tiny Container enforces Jakarta EE specification constrains and throws [Service Configuration Exception](Container-Exceptions#Service-Configuration-Exception) on container start, if use `@Schedule` annotation on:
 - a static or final method,

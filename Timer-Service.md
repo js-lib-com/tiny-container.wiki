@@ -34,11 +34,13 @@ Here are couple schedule samples.
 For details see [@Schedule](Schedule-Annotation) annotation description.
 
 ## Exceptions
-Tiny Container enforces Jakarta EE specification constrains and throws [Service Configuration Exception](Container-Exceptions#Service-Configuration-Exception) on container start, if use `@Schedule` annotation on:
+Tiny Container enforces Jakarta EE specification constrains and throws [Service Configuration Exception](Container-Exceptions#service-configuration-exception) on container start, if use `@Schedule` annotation on:
 - a static or final method,
 - a method with parameters,
 - a method that returns value,
 - a method that throws checked exception.
+
+If a schedule expression is invalid container fail to start with [Illegal Argument Exception](Container-Exceptions#illegal-state-exception).
 
 ## Project Integration
 All annotations needed to use timer service are part of [j(s) JEE API](https://github.com/js-lib-com/api/wiki/EE-API) library that is included by container core.

@@ -29,6 +29,7 @@ Here are couple schedule samples.
 | @Schedule(hour = "\*", minute = "\*", second="20,40") | Same as above but using list. |
 | @Schedule(dayOfWeek = "Fri-Mon") | Midnight, from Friday to Monday, including. |
 | @Schedule(dayOfMonth = "Last") | Last day from month, adjusted for leap years. |
+| @Schedule(month = "Dec", day = "24") | Midnight on Chrissmas Eve. |
 
 For details see [@Schedule](Schedule-Annotation) annotation description.
 

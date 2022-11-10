@@ -1,4 +1,4 @@
-This container service is a declarative, calendar based timer service using the cron-like `jakarta.ejb.Schedule` annotation. Annotation is applied to a void method, that can be private; an annotated method become a timer method and is invoked periodically by this timer service.
+This container service is a declarative, calendar based timer service using the cron-like [jakarta.ejb.Schedule](Schedule-Annotation) annotation. Annotation is applied to a void method, that can be private; an annotated method become a timer method and is invoked periodically by this timer service.
 
 ```java
 @ApplicationScoped

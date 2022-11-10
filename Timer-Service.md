@@ -10,7 +10,7 @@ public class Processor {
 }
 ```
 
-Timer method can have any access modifier but cannot be static or final. It must not return any value and must not throw any checked exception. Anyway, if a timer method throws a runtime exception, timer service dumps the stack trace to logger and schedules the next time event.
+Timer method can have any access modifier but cannot be static or final. It must not have any formal parameters declared nor return any value and must not throw any checked exception. Anyway, if a timer method throws a runtime exception, timer service dumps the stack trace to logger and schedules the next time event.
 
 Usually timer methods are declared in managed instances with [application scope](ApplicationScoped-Annotation). Also managed class should be marked for [eager instantiation](Startup-Annotation); otherwise, if managed class is not referenced in other managed classes, timer method is not started.
 

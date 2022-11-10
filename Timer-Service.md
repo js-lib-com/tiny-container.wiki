@@ -14,6 +14,9 @@ Timer method can have any access modifier but cannot be static or final. It must
 
 Usually timer methods are declared in managed classes with [application scope](ApplicationScoped-Annotation). Also managed class must be marked for [eager instantiation](Startup-Annotation); otherwise timer method is not started, less if managed class happens to be referenced in other managed classes.
 
+## Schedule
+`@Schedule` annotation has many elements, one for every calendar component like days, hours or minutes. All elements are optional; if none are specified timer method is invoked every day at midnight.
+
 ## Exceptions
 Tiny Container enforces Jakarta EE specification constrains and throws [Service Configuration Exception](Container-Exceptions#Service-Configuration-Exception) on container start, if use `@Schedule` annotation on:
 - a static or final method,

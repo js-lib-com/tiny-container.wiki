@@ -22,7 +22,7 @@ Here are couple schedule samples.
 | Expression | Description |
 |------------|-------------|
 | @Schedule() | Every day at midnight. |
-| @Schedule(hour = "*", minute = "*/2") | Every two minutes from every hour from every day. |
+| @Schedule(hour = "\*", minute = "\*/2") | Every two minutes from every hour from every day. |
 
 For details see [@Schedule](Schedule-Annotation) annotation description.
 

@@ -17,12 +17,18 @@ Usually timer methods are declared in managed classes with [application scope](A
 ## Schedule
 `@Schedule` annotation has many elements, one for every calendar component like days, hours or minutes. All elements are optional; if none are specified timer method is invoked every day at midnight.
 
+An element value is an expression that can define a specific value, a range or a list of values. Wildcard character is asterisk (*). Specific labels for week day and month names are also supported.
+
 Here are couple schedule samples.
 
 | Expression | Description |
 |------------|-------------|
 | @Schedule() | Every day at midnight. |
-| @Schedule(hour = "\*", minute = "\*/2") | Every two minutes from every hour from every day. |
+| @Schedule(hour = "\*", minute = "\*/2") | Every two minutes. |
+| @Schedule(hour = "\*", minute = "\*", second="\*/20") | Every twenty seconds. |
+| @Schedule(hour = "\*", minute = "\*", second="20,40") | Same as above but using list. |
+| @Schedule(dayOfWeek = "Fri-Mon") | Midnight, from Friday to Monday, including. |
+| @Schedule(dayOfMonth = "Last") | Last day from month, adjusted for leap years. |
 
 For details see [@Schedule](Schedule-Annotation) annotation description.
 

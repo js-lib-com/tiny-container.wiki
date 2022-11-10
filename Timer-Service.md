@@ -22,7 +22,9 @@ Tiny Container enforces Jakarta EE specification constrains and throws [Service 
 - a method that throws checked exception.
 
 ## Project Integration
-Timer service is provided by `tiny-timer` module that need to be included into project runtime dependencies. Compile dependencies are resolved by [JEE API](https://github.com/js-lib-com/api/wiki/EE-API) library that is included by container core.
+All annotations needed to use timer service are part of [j(s) JEE API](https://github.com/js-lib-com/api/wiki/EE-API) library that is included by container core.
+
+Anyway, on runtime dependencies need to include `tiny-timer` module.
 
 ```xml
 <dependency>

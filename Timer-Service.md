@@ -12,7 +12,7 @@ public class Processor {
 
 Timer method can have any access modifier but cannot be static or final. It must not have any formal parameters nor return any value and must not throw any checked exception. Anyway, if a timer method throws a runtime exception, timer service dumps the stack trace to logger and schedules the next time event.
 
-Usually timer methods are declared in managed instances with [application scope](ApplicationScoped-Annotation). Also managed class should be marked for [eager instantiation](Startup-Annotation); otherwise, if managed class is not referenced in other managed classes, timer method is not started.
+Usually timer methods are declared in managed classes with [application scope](ApplicationScoped-Annotation). Also managed class should be marked for [eager instantiation](Startup-Annotation); otherwise, if managed class is not referenced in other managed classes, timer method is not started.
 
 ## Configuration Exception
 Tiny Container enforces Jakarta EE specification constrains for timer service and throws [ServiceConfigurationException](Service-Configuration-Exception) on container start if timeout callback method is static or final, does return a value or throws checked exception.

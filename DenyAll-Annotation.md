@@ -25,6 +25,7 @@ public class Service {
 For example, annotate managed class with `@DenyAll` to forbid access to all methods and use `@PermitAll` annotations on specific method to allow remote access.
 
 ```java
+@Remote
 @DenyAll
 public class Service {
 	public void privateMethod() { }
@@ -33,6 +34,8 @@ public class Service {
 	public void publicMethod() { }
 }
 ```
+
+If a remote managed class does not use any of `@DenyAll` or `@PermitAll` annotations container forbid remote access to all managed class methods.
 
 ## References
 - [REST Service](REST-Service)

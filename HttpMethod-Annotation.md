@@ -1,4 +1,4 @@
-Annotation `javax.ws.rs.HttpMethod` is used by [REST Service](REST-Service) to indicate that the annotated method responds to certain HTTP requests. It can be used only on class methods.
+Annotation `jakarta.ws.rs.HttpMethod` is used by [REST Service](REST-Service) to indicate that the annotated method responds to certain HTTP requests. It can be used only on class methods.
 
 ```java
 public class Service {

@@ -21,6 +21,9 @@ public class Service {
 
 If `@Consumes` annotation is not specified at all, container assumes that any media type is acceptable.
 
+## Exceptions
+It is developer responsibility to ensure that `@Consumes` annotation value is a valid media type. If value is invalid there is no exception and container ignores annotation all together.
+
 ## References
 - [Asynchronous Service](Asynchronous-Service)
 - [Annotations](Annotations)

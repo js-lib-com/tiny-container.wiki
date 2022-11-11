@@ -12,3 +12,13 @@ public class CustomerService {
 	}
 }
 ```
+
+## Exceptions
+Tiny Container throws [Service Configuration Exception](Container-Exceptions#Service-Configuration-Exception) on container start if `@EJB` annotation is used on a static or final field or if field type is not an interface. 
+
+## References
+- [EJB Service](EJB-Service)
+- [Annotations](Annotations)
+
+---
+Last updated 1/10/2022.

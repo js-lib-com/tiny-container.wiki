@@ -25,7 +25,7 @@ If `@Consumes` annotation is not specified at all, container assumes that any me
 It is developer responsibility to ensure that `@Consumes` annotation value is a valid media type. If value is invalid there is no exception and container ignores annotation all together.
 
 ## References
-- [Asynchronous Service](Asynchronous-Service)
+- [REST Service](REST-Service)
 - [Annotations](Annotations)
 
 ---

@@ -27,3 +27,6 @@ It is developer responsibility to ensure that `@Consumes` annotation value is a 
 ## References
 - [Asynchronous Service](Asynchronous-Service)
 - [Annotations](Annotations)
+
+---
+Last updated 1/12/2022.

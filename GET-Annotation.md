@@ -1,4 +1,4 @@
-Annotation `javax.ws.rs.GET` is used by [REST Service](REST-Service) to indicate that the annotated method responds to HTTP GET requests. It can be used only on methods.
+Annotation `jakarta.ws.rs.GET` is used by [REST Service](REST-Service) to indicate that the annotated method responds to HTTP GET requests. It can be used only on methods.
 
 ```java
 public class Service {

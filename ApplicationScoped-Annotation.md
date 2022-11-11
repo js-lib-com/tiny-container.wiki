@@ -70,10 +70,10 @@ In above sample code `DAO` class is application scoped and can be injected direc
 Classes annotated with `@ApplicationScoped` should be thread safe. Therefore they should not hold mutable state or use synchronization. Business implementation should be aware that application scoped instances are shared and that business methods are executed in a multi-threaded environment.
 
 ## References
-- [Annotations](Annotations)
 - [@Singleton](Singleton-Annotation)
 - [@SessionScoped](SessionScoped-Annotation)
 - [@RequestScoped](RequestScoped-Annotation)
+- [Annotations](Annotations)
 
 ---
 Last updated 1/9/2022.

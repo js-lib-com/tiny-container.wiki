@@ -19,5 +19,5 @@ public class Service {
 }
 ```
 
-If not specified, a container will assume that any media type is acceptable.
+If `@Consumes` annotation is not specified, container assumes that any media type is acceptable.
 

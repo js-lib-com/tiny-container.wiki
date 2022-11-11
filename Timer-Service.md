@@ -55,6 +55,8 @@ Anyway, on runtime dependencies need to include `tiny-timer` module.
 	<scope>provided</scope>
 </dependency>
 ```
+## Warning
+Managed class that declare timer method(s) must be marked for [eager instantiation](Startup-Annotation); otherwise timer method is not started, less if managed class happens to be referenced in other managed classes that are somehow instantiated.
 
 ## References
 - [Schedule Annotation](Schedule-Annotation)

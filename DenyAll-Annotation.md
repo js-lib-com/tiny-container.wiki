@@ -22,7 +22,7 @@ public class Service {
 ## Usage
 `@DenyAll` annotation is used in conjunction with the [@PermitAll](PermitAll-Annotation) annotation to selectively control access to remote methods. One annotation is applied to the managed class and the other to particular method(s) to revert the effect of the the class annotation.
 
-For example, annotate managed class with `@DenyAll` to forbid access to all methods and use `@PermitAll` annotations on specific method to allow remote access.
+For example, annotate remote managed class with `@DenyAll` to forbid access to all methods and use `@PermitAll` annotations on specific method to allow remote access.
 
 ```java
 @Remote

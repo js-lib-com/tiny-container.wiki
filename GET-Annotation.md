@@ -1,1 +1,16 @@
-Indicates that the annotated method responds to HTTP GET requests.
+Annotation `javax.ws.rs.GET` is used by [REST Service](REST-Service) to indicate that the annotated method responds to HTTP GET requests. It can be used only on methods.
+
+```java
+public class Service {
+	@GET
+	public void process() { }
+}
+```
+
+`@GET` annotation is a particular case of the [HttpMethod Annotation](HttpMethod-Annotation). It is a member of an annotations family to define HTTP method used to access the resource. If no HTTP method is defined container uses this annotation by default.
+
+## References
+- [REST Service](REST-Service)
+- [HttpMethod Annotation](HttpMethod-Annotation)
+- [GET Annotation](GET-Annotation)
+- [POST Annotation](POST-Annotation)

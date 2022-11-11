@@ -4,6 +4,7 @@ forbids access to denoted methods.
 `@DenyAll` annotation can be applied to class level, in which case all managed class methods become not accessible.
 
 ```java
+@Remote
 @DenyAll
 public class Service {
 	public void process() { }
@@ -13,11 +14,14 @@ public class Service {
 If `@DenyAll` annotation is applied at the method level, only annotated method become not accessible.
 
 ```java
+@Remote
 public class Service {
 	@DenyAll
 	public void process() { }
 }
 ```
+
+If used on a managed class not marked for remote access, `@DenyAll` annotation is ignored.
 
 ## Usage
 `@DenyAll` annotation is used in conjunction with the [@PermitAll](PermitAll-Annotation) annotation to selectively control access to remote methods. One annotation is applied to the managed class and the other to particular method(s) to revert the effect of the the class annotation.

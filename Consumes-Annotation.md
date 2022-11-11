@@ -1,4 +1,4 @@
-The `javax.ws.rs.Consumes` annotation is used by [REST Service](REST-Service) to specify which media types that a resource can accept, or consume. `@Consumes` annotation has a comma separated lists of media type, for example `{"image/jpeg", "image/gif ", " image/png"}` but is not uncommon to have a single value - `application/json`, in which case brackets are optional.
+The `javax.ws.rs.Consumes` annotation is used by [REST Service](REST-Service) to specify which media types a resource can accept, or consume. `@Consumes` annotation has a comma separated lists of media type, for example `{"image/jpeg", "image/gif ", " image/png"}` but is not uncommon to have a single value - `application/json`, in which case brackets are optional.
 
 Can be applied to class level, in which case all the methods accept the specified media types by default. 
 

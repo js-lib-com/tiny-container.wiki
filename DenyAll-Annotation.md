@@ -18,3 +18,6 @@ public class Service {
 	public void process() { }
 }
 ```
+
+`@DenyAll` annotation is used in conjunction with [@PermitAll](PermitAll-Annotation) annotation to selectively control access to remote methods. One annotation is applied to the managed class and the other to particular method(s) to revert the class annotation.
+

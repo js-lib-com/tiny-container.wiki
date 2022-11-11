@@ -12,5 +12,10 @@ public class Service {
 ## References
 - [REST Service](REST-Service)
 - [HttpMethod Annotation](HttpMethod-Annotation)
-- [GET Annotation](GET-Annotation)
+- [DELETE Annotation](DELETE-Annotation)
 - [POST Annotation](POST-Annotation)
+- [PUT Annotation](PUT-Annotation)
+- [Annotations](Annotations)
+
+---
+Last updated 1/12/2022.

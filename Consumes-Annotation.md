@@ -1,1 +1,23 @@
-Defines the media types that the methods of a resource class an accept. If not specified, a container will assume that any media type is acceptable.
+The `javax.ws.rs.Consumes` annotation is used by [REST Service](REST-Service) to specify which media types that a resource can accept, or consume. `@Consumes` annotation has a comma separated lists of media type, for example `{"image/jpeg", "image/gif ", " image/png"}` but is not uncommon to have a single value - `application/json`, in which case brackets are optional.
+
+Can be applied to class level, in which case all the methods accept the specified media types by default. 
+
+```java
+@Consumes({"image/jpeg", "image/gif ", " image/png"})
+public class Service {
+	public void process() { }
+}
+```
+
+If `@Consumes` is applied at the method level, it overrides any `@Consumes` annotations applied at the class level.
+
+```java
+@Consumes({"image/jpeg", "image/gif ", " image/png"})
+public class Service {
+	@Consumes("application/json")
+	public void process() { }
+}
+```
+
+If not specified, a container will assume that any media type is acceptable.
+

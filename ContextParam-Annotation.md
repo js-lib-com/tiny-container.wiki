@@ -40,9 +40,9 @@ Also throws [No Context Param Exception](Container-Exceptions#NoContextParamExce
 ## Warning
 This annotation is not standard and should be avoided if business code portability is desired.
 
----
-
+## References
 - [Context Parameter Service](Context-Parameter-Service)
 - [Annotations](Annotations)
 
+---
 Last updated 1/10/2022.

@@ -37,6 +37,17 @@ public String hello(@MatrixParam("name") String name, @MatrixParam("age") int ag
 	return String.format("Hello %s, of %d years old!", name, age);
 }
 ```
+
+## Header Parameters
+
+```java
+@POST
+@Path("hello")
+public String hello(@HeaderParam("name") String name, @HeaderParam("age") int age) {
+	return String.format("Hello %s, of %d years old!", name, age);
+}
+```
+
 ## Consume JSON
 JSON serialized objects can be sent by client using entity-body and content type of `application/json`. In this case there is no annotation for resource method parameter and is known as entity parameter; note that there can be at most one entity parameter per resource method.
 

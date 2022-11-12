@@ -9,6 +9,7 @@ public String hello(@PathParam("name") String name, @PathParam("age") int age) {
 ## References
 - [REST Service](REST-Service)
 - [Annotations](Annotations)
+- [QueryParam Annotation](QueryParam-Annotation)
 
 ---
 Last updated 2/8/2022.

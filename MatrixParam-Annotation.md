@@ -1,4 +1,6 @@
+Annotation `jakarta.ws.rs.MatrixParam` is used by [REST Service](REST-Service) to bind a resource method parameter to an HTTP request matrix parameter. Resource method parameter type should be compatible with HTTP request matrix value. 
 
+Remember that matrix parameters are name/value pairs separated by semicolon (;). URL to invoke this resource method is: `http://server.com/rest/hello;name=Iulian Rotaru;age=58`
 
 ```java
 public String hello(@MatrixParam("name") String name, @MatrixParam("age") int age) {

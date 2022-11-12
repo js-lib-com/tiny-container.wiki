@@ -8,7 +8,7 @@ public String hello(@HeaderParam("name") String name, @HeaderParam("age") int ag
 
 
 ## References
-- [REST Service](REST-Service)
+- [REST Service](REST-Service#header-parameters)
 - [Annotations](Annotations)
 - [MatrixParam Annotation](MatrixParam-Annotation)
 - [PathParam Annotation](PathParam-Annotation)

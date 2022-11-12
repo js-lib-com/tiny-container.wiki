@@ -6,3 +6,10 @@ Tiny Container uses `jakarta.annotation.ManagedBean` when processing dependency 
 public interface ICustomerDao {
 }
 ```
+
+```java
+public class CustomerService {
+	@Inject
+	private ICsutomerDao customerDao;
+}
+```

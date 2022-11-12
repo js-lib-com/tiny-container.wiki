@@ -39,7 +39,7 @@ public class Service {
 ## Post Contruct
 When use `@Inject` annotation on instance fields or methods, dependency injection is performed after instance creation and constructor execution. As a consequence dependency value is not initialized and is null while constructor is executed.
 
-Recommended usage pattern is to finalize instance initialization on post-construct handler, see [PostConstruct Annotation](PostConstruct-Annotation).
+Recommended usage pattern is to finalize instance initialization on post-construct handler, see [PostConstruct Annotation](PostConstruct-Annotation). In example, there is an injected field; its value is null on constructor but can be used on post-constructor. Container guarantees that post-constructor handler is invoked after dependency injection is performed.
 
 ```java
 public class Service {

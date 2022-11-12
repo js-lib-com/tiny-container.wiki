@@ -1,7 +1,7 @@
 
 
 ```java
-public String hello(@HeaderParam("name") String name, @HeaderParam("age") int age) {
+public String hello(@HeaderParam("X-Customer-Name") String name, @HeaderParam("X-Customer-Age") int age) {
 	return String.format("Hello %s, of %d years old!", name, age);
 }
 ```

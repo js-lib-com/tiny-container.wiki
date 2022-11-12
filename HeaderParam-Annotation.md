@@ -1,0 +1,18 @@
+
+
+```java
+public String hello(@HeaderParam("name") String name, @HeaderParam("age") int age) {
+	return String.format("Hello %s, of %d years old!", name, age);
+}
+```
+
+
+## References
+- [REST Service](REST-Service)
+- [Annotations](Annotations)
+- [MatricParam Annotation](MatrixParam-Annotation)
+- [PathParam Annotation](PathParam-Annotation)
+- [QueryParam Annotation](QueryParam-Annotation)
+
+---
+Last updated 2/8/2022.

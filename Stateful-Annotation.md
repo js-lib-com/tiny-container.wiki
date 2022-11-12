@@ -1,1 +1,0 @@
-Current implementation uses @Stateful annotation only to enable managed proxy.

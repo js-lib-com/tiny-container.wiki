@@ -84,11 +84,11 @@ The same holds true also for simple environment entries injection.
 ## Non Standard Alternative
 Tiny Container observes EJB specification and does not inject simple environment entries into static fields. Also supported Java types are limited to primitive types and related boxing classes. If code portability can be sacrificed there is a non standard alternative, see [@ContextParam](ContextParam-Annotation).
 
----
-
+## References
 - [Resource Module](Resource-Module)
 - [Annotations](Annotations)
 - [@PostConstruct](PostConstruct-Annotation)
 - [@ContextParam](ContextParam-Annotation)
 
+---
 Last updated 1/9/2022.

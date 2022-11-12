@@ -36,8 +36,30 @@ public class Service {
 }
 ```
 
-## Exception
-Cannot be used on final fields.
+## Post Contruct
+When use `@Inject` annotation on instance fields or methods, dependency injection is performed after instance creation and constructor execution. As a consequence dependency value is not initialized and is null while constructor is executed.
+
+Recommended usage pattern is to finalize instance initialization on `jakarta.annotation.PostConstruct`,
+
+```java
+public class Service {
+	@Inject
+	private Customer customer;
+
+	public Service() {
+		// null pointer exception
+		customer.getName();
+	}
+
+	@PostConstruct
+	private void postConstruct() {
+		// here customer instance properly injected
+		customer.getName();
+	}
+}
+```
+
+The same holds true when use `@Inject` annotation on instance method.
 
 ## Warning
 When use `@Inject` annotation on instance fields or methods, on constructor execution dependency injection is not yet performed and field value is not initialized, therefore is null.

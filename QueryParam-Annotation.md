@@ -10,6 +10,8 @@ public String hello(@QueryParam("name") String name, @QueryParam("age") int age)
 ## References
 - [REST Service](REST-Service)
 - [Annotations](Annotations)
+- [HeaderParam Annotation](HeaderParam-Annotation)
+- [MatrixParam Annotation](MatrixParam-Annotation)
 - [PathParam Annotation](PathParam-Annotation)
 
 ---

@@ -7,7 +7,7 @@ public String hello(@MatrixParam("name") String name, @MatrixParam("age") int ag
 ```
 
 ## References
-- [REST Service](REST-Service)
+- [REST Service](REST-Service#matrix-parameters)
 - [Annotations](Annotations)
 - [HeaderParam Annotation](HeaderParam-Annotation)
 - [PathParam Annotation](PathParam-Annotation)

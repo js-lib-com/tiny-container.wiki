@@ -62,7 +62,7 @@ public class Service {
 The same holds true when use `@Inject` annotation on instance method.
 
 ## Warning
-When use `@Inject` annotation on instance fields or methods, on constructor execution dependency injection is not yet performed and field value is not initialized, therefore is null.
+Field and method dependency injection is performed after constructor execution. As a consequence dependency value is null while constructor is executed.
 
 ## References
 - [Annotations](Annotations)

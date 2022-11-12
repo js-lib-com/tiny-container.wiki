@@ -1,4 +1,4 @@
-Annotation `jakarta.ws.rs.CookieParam` is used by [REST Service](REST-Service) to bind a resource method parameter to a HTTP cookie value. Resource method parameter type should be compatible with HTTP cookie value. 
+Annotation `jakarta.ws.rs.CookieParam` is used by [REST Service](REST-Service) to bind a resource method parameter to a HTTP cookie value. Named cookie should exist and its value to be convertible to the parameter type.
 
 ```java
 public String hello(@CookieParam("customer-name") String name, @CookieParam("customer-age") int age) {

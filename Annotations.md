@@ -17,6 +17,7 @@ Almost all annotations are provided by Jakarta EE. There are couple of extension
 | [@HttpMethod](HttpMethod-Annotation) | Associates the name of a HTTP method with an annotation. A Java method annotated with a runtime annotation that is itself annotated with this annotation will be used to handle HTTP requests of the indicated HTTP method. |
 | [@Inject](Inject-Annotation) | Identifies injectable constructors, methods, and fields. May apply to static as well as instance members. |
 | [@ManagedBean](ManagedBean-Annotation) | Current implementation uses @ManagedBean annotation only to enable [managed proxy](Managed-Proxy). |
+| [@MatrixParam](MatrixParam-Annotation) | |
 | [@Named](Named-Annotation) | Injection qualifier annotation for named instances. |
 | [@Path](Path-Annotation) | Identifies the URI path that a resource class or class method will serve requests for. |
 | [@PathParam](PathParam-Annotation) | Binds the value of a URI template parameter or a path segment containing the template parameter to a resource method parameter, resource class field, or resource class bean property. |

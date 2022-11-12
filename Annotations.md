@@ -27,6 +27,7 @@ Almost all annotations are provided by Jakarta EE. There are couple of extension
 | [@Priority](Priority-Annotation) | The @Priority annotation can be applied to classes or parameters to indicate in what order they should be used. |
 | [@Produces](Produces-Annotation) |  Defines the media type(s) that the methods of a resource class can produce. If not specified then a container will assume that any type can be produced. |
 | [@PUT](PUT-Annotation) | Indicates that the annotated method responds to HTTP PUT requests. |
+| [@QueryParam](QueryParam-Annotation) | |
 | [@Remote](Remote-Annotation) | Managed class visible on remote clients hosted on different running context. |
 | [@RequestScoped](RequestScoped-Annotation) | Scope annotation to mark instances with HTTP request scope. Once created, request instances are kept on Servlet HTTP request and reused till HTTP request processing end. |
 | [@Resource](Resource-Annotation) | The Resource annotation marks a resource that is needed by the application.  |

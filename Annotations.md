@@ -14,6 +14,7 @@ Almost all annotations are provided by Jakarta EE. There are couple of extension
 | [@DenyAll](DenyAll-Annotation) | Specifies that no security roles are allowed to invoke the specified method(s). |
 | [@EJB](EJB-Annotation) | Inject remote managed class via Java dynamic proxy. |
 | [@GET](GET-Annotation) | Indicates that the annotated method responds to HTTP GET requests. |
+| [@HeaderParam](HeaderParam-Annotation) | |
 | [@HttpMethod](HttpMethod-Annotation) | Associates the name of a HTTP method with an annotation. A Java method annotated with a runtime annotation that is itself annotated with this annotation will be used to handle HTTP requests of the indicated HTTP method. |
 | [@Inject](Inject-Annotation) | Identifies injectable constructors, methods, and fields. May apply to static as well as instance members. |
 | [@ManagedBean](ManagedBean-Annotation) | Current implementation uses @ManagedBean annotation only to enable [managed proxy](Managed-Proxy). |

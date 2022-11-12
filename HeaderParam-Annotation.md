@@ -1,4 +1,4 @@
-
+Annotation `jakarta.ws.rs.HeaderParam` is used by [REST Service](REST-Service) to bind a method parameter to an arbitrary HTTP header. Parameter type should be compatible with HTTP header value. Beside that, there is no restriction on used HTTP header; it can be any standard well known header or application custom.
 
 ```java
 public String hello(@HeaderParam("X-Customer-Name") String name, @HeaderParam("X-Customer-Age") int age) {
@@ -6,6 +6,11 @@ public String hello(@HeaderParam("X-Customer-Name") String name, @HeaderParam("X
 }
 ```
 
+```http
+POST ...
+X-Customer-Name: Iulian Rotaru
+X-Customer-Age: 58
+```
 
 ## References
 - [REST Service](REST-Service#header-parameters)

@@ -8,7 +8,7 @@ public String hello(@QueryParam("name") String name, @QueryParam("age") int age)
 
 
 ## References
-- [REST Service](REST-Service)
+- [REST Service](REST-Service#query-parameters)
 - [Annotations](Annotations)
 - [HeaderParam Annotation](HeaderParam-Annotation)
 - [MatrixParam Annotation](MatrixParam-Annotation)

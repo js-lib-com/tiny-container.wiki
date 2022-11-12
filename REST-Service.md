@@ -39,6 +39,9 @@ public String hello(@MatrixParam("name") String name, @MatrixParam("age") int ag
 ```
 
 ## Header Parameters
+Annotation `jakarta.ws.rs.HeaderParam` is used to bind a method parameter to an arbitrary HTTP header. Parameter type should be compatible with HTTP header value. Beside that, there is no restriction on used HTTP header; it can be any standard well known header or application custom.
+
+URL to invoke this resource method: `http://server.com/rest/hello`
 
 ```java
 @POST
@@ -46,6 +49,14 @@ public String hello(@MatrixParam("name") String name, @MatrixParam("age") int ag
 public String hello(@HeaderParam("X-Customer-Name") String name, @HeaderParam("X-Customer-Age") int age) {
 	return String.format("Hello %s, of %d years old!", name, age);
 }
+```
+
+To invoke above resource an HTTP request may look like this:
+
+```http
+POST /hello HTTP/1.1
+X-Customer-Name: Iulian Rotaru
+X-Customer-Age: 58
 ```
 
 ## Consume JSON

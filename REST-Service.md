@@ -59,7 +59,7 @@ X-Customer-Name: Iulian Rotaru
 X-Customer-Age: 58
 ```
 
-## Cookie Parameter
+## Cookie Parameters
 Annotation `jakarta.ws.rs.CookieParam` is used to bind a resource method parameter to a HTTP cookie value. Named cookie should exist on HTTP request and its value to be convertible to the parameter type.
 
 URL to invoke this resource method: `http://server.com/rest/hello`

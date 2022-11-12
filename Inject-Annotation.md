@@ -9,10 +9,12 @@ public class Service {
 
 ```java
 public class Service {
+	private final Processor processor;
 	private final DAO dao;
 
 	@Inject
-	public Service(DAO dao) {
+	public Service(Processor processor, DAO dao) {
+		this.processor = processor;
 		this.dao = dao;
 	}
 }
@@ -21,10 +23,12 @@ public class Service {
 
 ```java
 public class Service {
+	private Processor processor;
 	private DAO dao;
 
 	@Inject
-	public setDAO(DAO dao) {
+	public initialize(Processor processor, DAO dao) {
+		this.processor = processor;
 		this.dao = dao;
 	}
 }

@@ -27,6 +27,7 @@ It is developer responsibility to ensure that `@Consumes` annotation value is a 
 ## References
 - [REST Service](REST-Service)
 - [Annotations](Annotations)
+- [Produces-Annotation](Produces Annotation)
 
 ---
 Last updated 1/12/2022.

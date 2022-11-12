@@ -6,7 +6,7 @@ public String hello(@HeaderParam("X-Customer-Name") String name, @HeaderParam("X
 }
 ```
 
-To invoke above resource an HTTP request should look like this:
+To invoke above resource an HTTP request may look like this:
 
 ```http
 POST /hello HTTP/1.1

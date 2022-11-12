@@ -1,4 +1,4 @@
-Tiny Container uses `jakarta.annotation.ManagedBean` when processing dependency injection to replace dependency instance with a Java dynamic proxy. This proxy allows invoking managed methods via _member operator_, i.e. dot notation, while applying container method invocation services.
+Tiny Container uses `jakarta.annotation.ManagedBean` to mark managed class as proxy. Current implementation ignores annotation value.
 
 ```java
 @ManagedBean
@@ -7,9 +7,15 @@ public interface ICustomerDao {
 }
 ```
 
+When processing dependency injection, container replaces dependency instance with a Java dynamic proxy. This proxy allows invoking managed methods via _member operator_, i.e. dot notation, while applying container method invocation services.
+
 ```java
 public class CustomerService {
 	@Inject
 	private ICsutomerDao customerDao;
+
+	public Customer getCustomer(String customerId) {
+		return customerDao.read(customerId);
+	} 
 }
 ```

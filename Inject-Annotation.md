@@ -2,6 +2,8 @@ Annotation `jakarta.inject.Inject` define injection points where dependency inje
 
 Recommend way to implement dependency injection is constructor injection. This allows for instances with immutable state - all fields final and is unit tests friendly.
 
+The number of constructor formal parameters is not constrained.
+
 ```java
 public class Service {
 	private final Processor processor;

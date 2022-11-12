@@ -59,6 +59,15 @@ X-Customer-Name: Iulian Rotaru
 X-Customer-Age: 58
 ```
 
+## Cookie Parameter
+Annotation `jakarta.ws.rs.CookieParam` is used by [REST Service](REST-Service) to bind a resource method parameter to a HTTP cookie value. Named cookie should exist and its value to be convertible to the parameter type.
+
+```java
+public String hello(@CookieParam("customer-name") String name, @CookieParam("customer-age") int age) {
+	return String.format("Hello %s, of %d years old!", name, age);
+}
+```
+
 ## Parameters Fail
 If a request parameter value fails to be converted into the resource method parameter type, it is considered a client error. If this failure happens during the processing of an injection for an @MatrixParam, @QueryParam, or @PathParam, an error status of `404 Not Found` is sent back to the client. If the failure happens with @HeaderParam or @CookieParam, an error response code of `400 Bad Request` is sent.
 

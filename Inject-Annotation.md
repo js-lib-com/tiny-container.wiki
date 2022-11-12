@@ -1,4 +1,4 @@
-Annotation `jakarta.inject.Inject` define injection points where dependency injection is performed. `@Inject` annotation can be applied to fields, constructors and methods; may apply to instance as well as to static members but cannot be used on final fields.
+Annotation `jakarta.inject.Inject` define injection points where dependency injection is performed. `@Inject` annotation can be applied to constructors, fields and methods; may apply to instance as well as to static members but cannot be used on final fields.
 
 When used on fields, dependency injection is performed after instance creation. For this reason injected field cannot be used on constructor since it is null.
 

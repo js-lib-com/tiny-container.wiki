@@ -16,8 +16,6 @@ Almost all annotations are provided by Jakarta EE. There are couple of extension
 | [@GET](GET-Annotation) | Indicates that the annotated method responds to HTTP GET requests. |
 | [@HttpMethod](HttpMethod-Annotation) | Associates the name of a HTTP method with an annotation. A Java method annotated with a runtime annotation that is itself annotated with this annotation will be used to handle HTTP requests of the indicated HTTP method. |
 | [@Inject](Inject-Annotation) | Identifies injectable constructors, methods, and fields. May apply to static as well as instance members. |
-| [@Local](Local-Annotation) | Managed class visible on running context or inside virtual private cloud. |
-| [@LocalBean](Local-Bean) | Managed class visible only on application. |
 | [@ManagedBean](ManagedBean-Annotation) | Current implementation uses @ManagedBean annotation only to enable [managed proxy](Managed-Proxy). |
 | [@Named](Named-Annotation) | Injection qualifier annotation for named instances. |
 | [@Path](Path-Annotation) | Identifies the URI path that a resource class or class method will serve requests for. |
@@ -37,8 +35,6 @@ Almost all annotations are provided by Jakarta EE. There are couple of extension
 | [@SessionScoped](SessionScoped-Annotation) | Scope annotation to mark instances with HTTP session scope. Session instances are kept on Servlet HTTP session and reused as long as HTTP session is active. |
 | [@Singleton](Singleton-Annotation) | Mark annotation indicating to container injector to create only one instance for a particular binding. |
 | [@Startup](Startup-Annotation) | Mark a singleton bean for eager initialization during the application startup sequence. |
-| [@Stateful](Stateful-Annotation) | Current implementation uses @Stateful annotation only to enable [managed proxy](Managed-Proxy). |
-| [@Stateless](Stateless-Annotation) | Current implementation uses @Stateless annotation only to enable [managed proxy](Managed-Proxy). |
 
 ---
 Last updated 1/9/2022.

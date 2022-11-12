@@ -1,5 +1,3 @@
-Defines the media type(s) that the methods of a resource class can produce. If not specified then a container will assume that any type can be produced.
-
 The `javax.ws.rs.Produces` annotation is used by [REST Service](REST-Service) to specify which media types a resource can produce. `@Produces` annotation has a comma separated lists of media type, for example `{"image/jpeg", " image/png"}` but is not uncommon to have a single value - `application/json`, in which case brackets are optional.
 
 `@Produces` annotation can be applied to class level, in which case all the methods produce the specified media types, by default. 

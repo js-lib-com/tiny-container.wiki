@@ -19,7 +19,7 @@ public class Service {
 
 When used on fields and methods, dependency injection is performed after instance creation. For this reason dependency values cannot be used on constructor since there are null.
 
-For field dependency injection use `@Inject` annotation directly on field. It can be private, instance or static but cannot be final.
+For field dependency injection use `@Inject` annotation directly on field. It can be private, package or public, instance or static but of course cannot be final.
 
 ```java
 public class Service {

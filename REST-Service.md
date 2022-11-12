@@ -59,6 +59,9 @@ X-Customer-Name: Iulian Rotaru
 X-Customer-Age: 58
 ```
 
+## Parameters Fail
+If a request parameter value fails to be converted into the resource method parameter type, it is considered a client error. If this failure happens during the processing of an injection for an @MatrixParam, @QueryParam, or @PathParam, an error status of `404 Not Found` is sent back to the client. If the failure happens with @HeaderParam or @CookieParam, an error response code of `400 Bad Request` is sent.
+
 ## Consume JSON
 JSON serialized objects can be sent by client using entity-body and content type of `application/json`. In this case there is no annotation for resource method parameter and is known as entity parameter; note that there can be at most one entity parameter per resource method.
 

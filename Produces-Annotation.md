@@ -22,11 +22,12 @@ public class Service {
 If `@Produces` annotation is not specified at all, container assumes that any media type can be produced.
 
 ## Warning
-It is developer responsibility to ensure that `@Consumes` annotation value is a valid media type. If value is invalid there is no exception and container ignores annotation all together.
+It is developer responsibility to ensure that `@Produces` annotation value is a valid media type. If value is invalid there is no exception and container ignores annotation all together.
 
 ## References
 - [REST Service](REST-Service)
 - [Annotations](Annotations)
+- [Consumes Annotation](Consumes-Annotation)
 
 ---
 Last updated 1/12/2022.

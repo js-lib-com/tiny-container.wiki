@@ -7,7 +7,7 @@ public String hello(@HeaderParam("X-Customer-Name") String name, @HeaderParam("X
 ```
 
 ```http
-POST ...
+POST /hello HTTP/1.1
 X-Customer-Name: Iulian Rotaru
 X-Customer-Age: 58
 ```

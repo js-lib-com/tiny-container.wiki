@@ -19,3 +19,12 @@ public class CustomerService {
 	} 
 }
 ```
+
+## Warning
+Tiny Container implementation of the `@ManagedBean` annotation is not standard and should be avoid if code portability is required.
+
+## References
+- [Annotations](Annotations)
+
+---
+Last updated 1/9/2022.

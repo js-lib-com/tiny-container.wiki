@@ -53,7 +53,7 @@ public class Service {
 
 	@PostConstruct
 	private void postConstruct() {
-		// here customer instance properly injected
+		// here customer instance is properly injected
 		customer.getName();
 	}
 }

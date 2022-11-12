@@ -19,12 +19,18 @@ public class Service {
 
 When used on fields and methods, dependency injection is performed after instance creation. For this reason dependency values cannot be used on constructor since there are null.
 
+For field dependency injection use `@Inject` annotation directly on field. It can be private, instance or static but cannot be final.
+
 ```java
 public class Service {
 	@Inject
 	private DAO dao;
 }
 ```
+
+When container discovers method dependency injections, invoked annotated method(s) on newly create instance, with method parameters resolved. At this point is application decision if injected parameters are used to alter instance state or to be used only on method.
+
+As with constructor injection, the number of formal parameters is not constrained.
 
 ```java
 public class Service {

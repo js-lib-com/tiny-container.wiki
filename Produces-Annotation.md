@@ -21,7 +21,7 @@ public class Service {
 }
 ```
 
-If `@Consumes` annotation is not specified at all, container assumes that any media type is acceptable.
+If `@Produces` annotation is not specified at all, container assumes that any media type can be produced.
 
 ## Warning
 It is developer responsibility to ensure that `@Consumes` annotation value is a valid media type. If value is invalid there is no exception and container ignores annotation all together.

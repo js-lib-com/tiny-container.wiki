@@ -17,7 +17,7 @@ public class Service {
 }
 ```
 
-When used on fields, dependency injection is performed after instance creation. For this reason injected field cannot be used on constructor since it is null.
+When used on fields and methods, dependency injection is performed after instance creation. For this reason dependency values cannot be used on constructor since there are null.
 
 ```java
 public class Service {

@@ -6,6 +6,8 @@ public String hello(@CookieParam("customer-name") String name, @CookieParam("cus
 }
 ```
 
+If named cookie is not found on HTTP request REST service respond with `404 Not Found`.
+
 ## References
 - [REST Service](REST-Service#cookie-parameters)
 - [Annotations](Annotations)

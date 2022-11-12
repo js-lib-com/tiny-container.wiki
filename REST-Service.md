@@ -51,7 +51,7 @@ public String hello(@HeaderParam("X-Customer-Name") String name, @HeaderParam("X
 }
 ```
 
-To invoke above resource an HTTP request may look like this:
+To route HTTP request to above resource it should look like this:
 
 ```http
 POST /hello HTTP/1.1
@@ -70,6 +70,13 @@ URL to invoke this resource method: `http://server.com/rest/hello`
 public String hello(@CookieParam("customer-name") String name, @CookieParam("customer-age") int age) {
 	return String.format("Hello %s, of %d years old!", name, age);
 }
+```
+
+HTTP request from client should look like:
+
+```http
+POST /hello HTTP/1.1
+Cookie: customer-name=Iulian Rotaru; customer-age=58
 ```
 
 ## Parameters Fail

@@ -15,6 +15,9 @@ public class Service {
 
 To invoke above resource method use an URL like this: `http://server.com/rest/service/hello/Iulian%20Rotaru/58`.
 
+## Warning
+Current implementation assume that path segment variables defined by `@Path` annotation and `@PathParam` annotations match in both number and __order__.
+
 ## References
 - [REST Service](REST-Service)
 - [PathParam Annotation](PathParam-Annotation)

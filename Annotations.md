@@ -37,7 +37,7 @@ Almost all annotations are provided by Jakarta EE. There are couple of extension
 | [@RolesAllowed](RolesAllowed-Annotation) | Specifies the list of roles permitted to access method(s) in an application. |
 | [@Schedule](Schedule-Annotation) | Schedule a timer for automatic creation with a timeout schedule based on a cron-like time expression. |
 | [@SessionScoped](SessionScoped-Annotation) | Scope annotation to mark instances with HTTP session scope. |
-| [@Singleton](Singleton-Annotation) | Mark annotation indicating to container injector to create only one instance for a particular binding. |
+| [@Singleton](Singleton-Annotation) | Indicates to container injector to create only one instance for a particular binding. |
 | [@Startup](Startup-Annotation) | Mark a singleton bean for eager initialization during the application startup sequence. |
 
 ---

@@ -1,4 +1,4 @@
-Annotation `jakarta.ws.rs.QueryParam` is used by [REST Service](REST-Service) to bind the value(s) of a HTTP query parameterHTTP query parameter, aka [query string](https://en.wikipedia.org/wiki/Query_string), to a resource method parameter.
+Annotation `jakarta.ws.rs.QueryParam` is used by [REST Service](REST-Service) to bind the value(s) of a HTTP query parameter, aka [query string](https://en.wikipedia.org/wiki/Query_string), to a resource method parameter.
 
 Names defined by `@QueryParam` annotation should match existing HTTP query parameter but order is not relevant.
 

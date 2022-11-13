@@ -23,7 +23,7 @@ To invoke above resource method client should use an URL like this: `http://serv
 ## Query Parameters
 Annotation [@QueryParam](QueryParam-Annotation) is used to bind the value(s) of a HTTP query parameter - see [query string](https://en.wikipedia.org/wiki/Query_string), to a resource method parameter.
 
-Names defined by @QueryParam annotation should match existing HTTP query parameter but order is not relevant.
+Names defined by `@QueryParam` annotation should match existing HTTP query parameter but order is not relevant.
 
 ```java
 @POST

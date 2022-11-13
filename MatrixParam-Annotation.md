@@ -11,6 +11,7 @@ public String hello(@MatrixParam("name") String name, @MatrixParam("age") int ag
 ## References
 - [REST Service](REST-Service#matrix-parameters)
 - [Annotations](Annotations)
+- [CookieParam Annotation](CookieParam-Annotation)
 - [HeaderParam Annotation](HeaderParam-Annotation)
 - [PathParam Annotation](PathParam-Annotation)
 - [QueryParam Annotation](QueryParam-Annotation)

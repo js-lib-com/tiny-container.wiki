@@ -18,12 +18,12 @@ Current implementation assume that path segment variables defined by `@Path` ann
 
 ## References
 - [REST Service](REST-Service#path-parameters)
-- [Annotations](Annotations)
 - [Path Annotation](Path-Annotation)
 - [CookieParam Annotation](CookieParam-Annotation)
 - [HeaderParam Annotation](HeaderParam-Annotation)
 - [MatrixParam Annotation](MatrixParam-Annotation)
 - [QueryParam Annotation](QueryParam-Annotation)
+- [Annotations](Annotations)
 
 ---
 Last updated 2/8/2022.

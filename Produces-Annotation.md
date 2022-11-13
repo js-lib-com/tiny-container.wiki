@@ -26,8 +26,8 @@ It is developer responsibility to ensure that `@Produces` annotation value is a 
 
 ## References
 - [REST Service](REST-Service)
-- [Annotations](Annotations)
 - [Consumes Annotation](Consumes-Annotation)
+- [Annotations](Annotations)
 
 ---
 Last updated 1/12/2022.

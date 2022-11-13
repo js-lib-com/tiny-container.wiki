@@ -1,14 +1,18 @@
-Binds the value of a URI template parameter or a path segment containing the template parameter to a resource method parameter, resource class field, or resource class bean property.
+Annotation `jakarta.ws.rs.PathParam` is used by [REST Service](REST-Service) to bind the value of a URI template parameter or a path segment containing the template parameter to a resource method parameter. `@PathParam` annotation should always be accompanied by [Path Annotation](Path-Annotation) that declares URI template and path segment variables.
 
 ```java
+@Path("/hello/{name}/{age}
 public String hello(@PathParam("name") String name, @PathParam("age") int age) {
 	return String.format("Hello %s, of %d years old!", name, age);
 }
 ```
 
+To invoke above resource method client should use an URL like this: `http://server.com/rest/hello/Iulian%20Rotaru/58`.
+
 ## References
 - [REST Service](REST-Service#path-parameters)
 - [Annotations](Annotations)
+- [Path Annotation](Path-Annotation)
 - [CookieParam Annotation](CookieParam-Annotation)
 - [HeaderParam Annotation](HeaderParam-Annotation)
 - [MatrixParam Annotation](MatrixParam-Annotation)

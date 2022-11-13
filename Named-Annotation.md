@@ -1,29 +1,31 @@
 Annotation `jakarta.inject.Named` is a string based qualifier. It is always used with [@Inject](Inject-Annotation) and allows to create different instances of the same interface, that is, polymorphism.
 
-The same `@Named` annotation is used for both implementation naming - or identification, and for implementation selection on injection point, in which case is used as a qualifier for `@Inject` annotation.
-
-Be it an interface:
+Be it an interface and two implementations:
 
 ```java
 public interface IPerson {
 }
-```
 
-And two implementations, every implementation with its own name, defined by `@Named` annotation:
+public class Employee implements IPerson {
+}
 
-```java
-@Named("employee")
-public class Employee interface IPerson {
+public class Customer implements IPerson {
 }
 ```
 
+On module bindings declarations take care to qualify every implementation binding with specific names.
+
 ```java
-@Named("customer")
-public class Customer interface IPerson {
+public class AppModule extends AbstractModule {
+	@Override
+	protected void configure() {
+		bind(IPerson.class).to(Employee.class).named("employee");
+		bind(IPerson.class).to(Customer.class).named("customer");
+	}
 }
 ```
 
-At injection point - in sample code field injection, `@Inject` annotation is qualified with the name that identified the implementation; this way dependency injection knows which implementation to instantiate and inject.
+At injection point, `@Inject` annotation is qualified with the name that identify the implementation - see above module declaration; this way dependency injection knows which implementation to instantiate and inject.
 
 ```java
 public class Service {

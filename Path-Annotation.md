@@ -1,6 +1,6 @@
 Annotation `javax.ws.rs.Path` is used by [REST Service](REST-Service) to declare URL path for resource methods. `@Path` annotation works closely with [PathParam](PathParam-Annotations) annotation to declare URI template parameters - paths that contain variables.
 
-`@Path` annotation can be declared on service classes and / or resource methods. If both are declared they are concatenated, service path first. `@Path` annotation value is a list of one or more path segments; path separator is always slash (/) and leading path separator is optional.
+`@Path` annotation can be declared on service classes and / or resource methods. If both are declared, they are concatenated with service path first. `@Path` annotation value is a list of one or more path segments; path separator is always slash (/) and leading separator is optional. If path value is only path separator `@Path` annotation is ignored.
 
 Only `@Path` annotation from resource methods can have path variables and only if `@PathParam` is present. For the other types of parameters annotations path variables are not supported.
 

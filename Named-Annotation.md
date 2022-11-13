@@ -2,10 +2,14 @@ Annotation `jakarta.inject.Named` is a string based qualifier. It is always used
 
 The same `@Named` annotation is used for both implementation naming - or identification, and for implementation selection on injection point, in which case is used as a qualifier for `@Inject` annotation.
 
+Be it an interface:
+
 ```java
 public interface IPerson {
 }
 ```
+
+And two implementations, every implementation with its own name, defined by `@Named` annotation.
 
 ```java
 @Named("employee")

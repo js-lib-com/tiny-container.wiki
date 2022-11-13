@@ -11,6 +11,8 @@ public String hello(@PathParam("name") String name, @PathParam("age") int age) {
 
 To invoke above resource method client should use an URL like this: `http://server.com/rest/hello/Iulian%20Rotaru/58`.
 
+Path segment should be type compatible with bound resource method parameter. If path segment cannot be converted to resource method parameter type, it is considered not matching resource method signature and REST service responds with `404 Not Found`.
+
 ## Warning
 Current implementation assume that path segment variables defined by `@Path` annotation and `@PathParam` annotations match in both number and __order__.
 

@@ -21,8 +21,10 @@ public String hello(@PathParam("name") String name, @PathParam("age") int age) {
 To invoke above resource method client should use an URL like this: `http://server.com/rest/hello/Iulian%20Rotaru/58` . Returned string will be `Hello Iulian Rotaru, of 58 years old!`.
 
 ## Query Parameters
+Annotation [@QueryParam](QueryParam-Annotation) is used to bind the value(s) of a HTTP query parameter to a resource method parameter.
 
-URL to invoke this resource method: `http://server.com/rest/hello?name=Iulian Rotaru&age=58`
+Names defined by @QueryParam annotation should match existing HTTP query parameter but order is not relevant.
+
 ```java
 @POST
 @Path("hello")
@@ -31,6 +33,8 @@ public String hello(@QueryParam("name") String name, @QueryParam("age") int age)
 	return String.format("Hello %s, of %d years old!", name, age);
 }
 ```
+
+URL to invoke this resource method may look like: `http://server.com/rest/hello?name=Iulian Rotaru&age=58`. Returned string is the same as for [Path Parameters](#path-parameters).
 
 ## Matrix Parameters
 
@@ -162,3 +166,4 @@ REST requests must be routed to `js.tiny.container.rest.RestServlet` servlet. Fo
 - [HeaderParam Annotation](HeaderParam-Annotation)
 - [MatrixParam Annotation](MatrixParam-Annotation)
 - [QueryParam Annotation](QueryParam-Annotation)
+

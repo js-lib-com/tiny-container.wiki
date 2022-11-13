@@ -14,11 +14,11 @@ If named HTTP query parameter is not found in HTTP request, REST service respond
 
 ## References
 - [REST Service](REST-Service#query-parameters)
-- [Annotations](Annotations)
 - [CookieParam Annotation](CookieParam-Annotation)
 - [HeaderParam Annotation](HeaderParam-Annotation)
 - [MatrixParam Annotation](MatrixParam-Annotation)
 - [PathParam Annotation](PathParam-Annotation)
+- [Annotations](Annotations)
 
 ---
 Last updated 2/8/2022.

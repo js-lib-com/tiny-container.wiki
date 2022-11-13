@@ -5,9 +5,10 @@ For REST servlet mapping we cannot use extension like `*.rmi` because REST proto
 ## Request Routing
 
 ## Path Parameters
-Most common way to send parameters are via request path variables. Request path is declared on resource method using `@Path` annotation and a variable has a name declared inside brackets. Variable name should match parameter name declared with `@PathParam` annotation.
+Most common way to send parameters are via request path variables. Request path is declared on resource method using `@Path` annotation and a variable has a name declared inside brackets. Variable name should match parameter name declared with [@PathParam](PathParam-Annotation) annotation.
 
-To invoke resource method one should use an URL like this: `http://server.com/rest/hello/Iulian%20Rotaru/58` . Returned string will be `Hello Iulian Rotaru, of 58 years old!`.
+Current implementation assume that path segment variables defined by @Path annotation and @PathParam annotations match in all name, number and __order__.
+
 ```java
 @POST
 @Path("hello/{name}/{age}")
@@ -16,6 +17,8 @@ public String hello(@PathParam("name") String name, @PathParam("age") int age) {
 	return String.format("Hello %s, of %d years old!", name, age);
 }
 ```
+
+To invoke above resource method client should use an URL like this: `http://server.com/rest/hello/Iulian%20Rotaru/58` . Returned string will be `Hello Iulian Rotaru, of 58 years old!`.
 
 ## Query Parameters
 
@@ -42,9 +45,7 @@ public String hello(@MatrixParam("name") String name, @MatrixParam("age") int ag
 ```
 
 ## Header Parameters
-Annotation `jakarta.ws.rs.HeaderParam` is used to bind a method parameter to an arbitrary HTTP header. Parameter type should be compatible with HTTP header value. Beside that, there is no restriction on used HTTP header; it can be any standard well known header or application custom.
-
-URL to invoke this resource method: `http://server.com/rest/hello`
+Annotation [@HeaderParam](HeaderParam-Annotation) is used to bind a method parameter to an arbitrary HTTP header. Parameter type should be compatible with HTTP header value. Beside that, there is no restriction on used HTTP header; it can be any standard well known header or application custom.
 
 ```java
 @POST
@@ -55,7 +56,7 @@ public String hello(@HeaderParam("X-Customer-Name") String name, @HeaderParam("X
 }
 ```
 
-To route HTTP request to above resource it should look like this:
+URL to invoke this resource method a client should use an URL like this: `http://server.com/rest/hello`, and HTTP request may be:
 
 ```http
 POST /hello HTTP/1.1

@@ -22,21 +22,21 @@ Almost all annotations are provided by Jakarta EE. There are couple of extension
 | [@MatrixParam](MatrixParam-Annotation) | |
 | [@Named](Named-Annotation) | Injection qualifier annotation for named instances. |
 | [@Path](Path-Annotation) | Identifies the URI path that a resource class or class method will serve requests for. |
-| [@PathParam](PathParam-Annotation) | Binds the value of a URI template parameter or a path segment containing the template parameter to a resource method parameter, resource class field, or resource class bean property. |
-| [@PermitAll](PermitAll-Annotation) | Specifies that all security roles are allowed to invoke the specified method(s), i.e. that the specified method(s) are `unchecked`.  |
+| [@PathParam](PathParam-Annotation) | Binds the value of a URI template parameter to a resource method parameter. |
+| [@PermitAll](PermitAll-Annotation) | Specifies that all security roles are allowed to invoke the specified method(s).  |
 | [@POST](POST-Annotation) | Indicates that the annotated method responds to HTTP POST requests. |
-| [@PostConstruct](PostConstruct-Annotation) | The @PostConstruct annotation is used on a method that needs to be executed after dependency injection is done to perform any initialization. |
-| [@PreDestroy](PreDestroy-Annotation) | The @PreDestroy annotation is used on methods as a callback notification to signal that the instance is in the process of being removed by the container. |
+| [@PostConstruct](PostConstruct-Annotation) | Instance method executed after dependency injection is done, to perform any initialization. |
+| [@PreDestroy](PreDestroy-Annotation) | Method executed when instance is in the process of being removed by the container. |
 | [@Priority](Priority-Annotation) | The @Priority annotation can be applied to classes or parameters to indicate in what order they should be used. |
-| [@Produces](Produces-Annotation) |  Defines the media type(s) that the methods of a resource class can produce. If not specified then a container will assume that any type can be produced. |
+| [@Produces](Produces-Annotation) |  Defines the media type(s) that the methods of a resource class can produce. |
 | [@PUT](PUT-Annotation) | Indicates that the annotated method responds to HTTP PUT requests. |
 | [@QueryParam](QueryParam-Annotation) | |
 | [@Remote](Remote-Annotation) | Managed class visible on remote clients hosted on different running context. |
-| [@RequestScoped](RequestScoped-Annotation) | Scope annotation to mark instances with HTTP request scope. Once created, request instances are kept on Servlet HTTP request and reused till HTTP request processing end. |
+| [@RequestScoped](RequestScoped-Annotation) | Scope annotation to mark instances with HTTP request scope. |
 | [@Resource](Resource-Annotation) | The Resource annotation marks a resource that is needed by the application.  |
 | [@RolesAllowed](RolesAllowed-Annotation) | Specifies the list of roles permitted to access method(s) in an application. |
 | [@Schedule](Schedule-Annotation) | Schedule a timer for automatic creation with a timeout schedule based on a cron-like time expression. |
-| [@SessionScoped](SessionScoped-Annotation) | Scope annotation to mark instances with HTTP session scope. Session instances are kept on Servlet HTTP session and reused as long as HTTP session is active. |
+| [@SessionScoped](SessionScoped-Annotation) | Scope annotation to mark instances with HTTP session scope. |
 | [@Singleton](Singleton-Annotation) | Mark annotation indicating to container injector to create only one instance for a particular binding. |
 | [@Startup](Startup-Annotation) | Mark a singleton bean for eager initialization during the application startup sequence. |
 

@@ -23,7 +23,7 @@ public class Customer interface IPerson {
 }
 ```
 
-At injection point - in sample code field injection, `@Inject` annotation is qualified with the name that identified implementation to instantiate.
+At injection point - in sample code field injection, `@Inject` annotation is qualified with the name that identified the implementation; this way dependency injection knows which implementation to instantiate and inject.
 
 ```java
 public class Service {
@@ -42,3 +42,4 @@ public class Service {
 - [Annotations](Annotations)
 
 ---
+Last updated 1/12/2022.

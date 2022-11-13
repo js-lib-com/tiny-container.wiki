@@ -17,7 +17,7 @@ Almost all annotations are provided by Jakarta EE. There are couple of extension
 | [@GET](GET-Annotation) | Indicates that the annotated method responds to HTTP GET requests. |
 | [@HeaderParam](HeaderParam-Annotation) | Bind a resource method parameter to an arbitrary HTTP header. |
 | [@HttpMethod](HttpMethod-Annotation) | Indicate that the annotated resource method responds to certain HTTP method. |
-| [@Inject](Inject-Annotation) | Identifies injectable constructors, methods, and fields. May apply to static as well as instance members. |
+| [@Inject](Inject-Annotation) | Identifies injection point on constructors, methods, and fields - static or instance members. |
 | [@ManagedBean](ManagedBean-Annotation) | Current implementation uses @ManagedBean annotation only to enable [managed proxy](Managed-Proxy). |
 | [@MatrixParam](MatrixParam-Annotation) | |
 | [@Named](Named-Annotation) | Injection qualifier annotation for named instances. |

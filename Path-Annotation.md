@@ -11,7 +11,7 @@ public class Service {
 }
 ```
 
-To invoke above resource method client should use an URL like this: http://server.com/rest/service/hello/Iulian%20Rotaru/58.
+To invoke above resource method client should use an URL like this: `http://server.com/rest/service/hello/Iulian%20Rotaru/58`.
 
 ## References
 - [REST Service](REST-Service)

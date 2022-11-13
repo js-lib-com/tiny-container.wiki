@@ -15,6 +15,17 @@ public class Service {
 
 To invoke above resource method use an URL like this: `http://server.com/rest/service/hello/Iulian%20Rotaru/58`.
 
+If resource method does not use `@PathParam` annotation its `@Path` annotation should not have path variables.
+
+```java
+@Path("/service")
+public class Service {
+	@Path("/hello")
+	public String hello(@QueryParam("name") String name, @QueryParam("age") int age) {
+	}
+}
+```
+
 ## Warning
 Current implementation assume that path segment variables defined by `@Path` annotation and `@PathParam` annotations match in both number and __order__.
 

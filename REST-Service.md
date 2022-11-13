@@ -50,7 +50,9 @@ public String hello(@MatrixParam("name") String name, @MatrixParam("age") int ag
 }
 ```
 
-URL to invoke this resource method is: `http://server.com/rest/hello;name=Iulian Rotaru;age=58`.  Remember that matrix parameters are name/value pairs separated by semicolon (;). Returned string is the same as for [Path Parameters](#path-parameters). 
+URL to invoke above resource method is: `http://server.com/rest/hello;name=Iulian Rotaru;age=58`.  Remember that matrix parameters are name/value pairs separated by semicolon (;).
+
+Returned string is the same as for [Path Parameters](#path-parameters). 
 
 ## Header Parameters
 Annotation [@HeaderParam](HeaderParam-Annotation) is used to bind a method parameter to an arbitrary HTTP header. Parameter type should be compatible with HTTP header value. Beside that, there is no restriction on used HTTP header; it can be any standard well known header or application custom.

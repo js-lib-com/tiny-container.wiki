@@ -8,7 +8,7 @@ Almost all annotations are provided by Jakarta EE. There are couple of extension
 |------------|-------------|
 | [@ApplicationScoped](ApplicationScoped-Annotation) | Application scoped instances are bound to application life cycle; they are created on the fly then cached and reused as long the application is active. |
 | [@Asynchronous](Asynchronous-Annotation) | Marker annotation to declare a business method as asynchronous. An asynchronous method is executed in a separated thread and returns to caller immediately, after thread start. |
-| [@CookieParam](CookieParam-Annotation) | |
+| [@CookieParam](CookieParam-Annotation) | Bind a resource method parameter to a HTTP cookie value. |
 | [@Consumes](Consumes-Annotation) | Defines the media types that the methods of a resource class an accept. If not specified, a container will assume that any media type is acceptable. |
 | [@ContextParam](ContextParam-Annotation) | Mark fields to be initialized from runtime context parameter. Both static and instance fields can be initialized from context. |
 | [@DELETE](DELETE-Annotation) | Indicates that the annotated method responds to HTTP DELETE requests. |

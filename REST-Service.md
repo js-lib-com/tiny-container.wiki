@@ -18,7 +18,7 @@ public String hello(@PathParam("name") String name, @PathParam("age") int age) {
 }
 ```
 
-To invoke above resource method client should use an URL like this: `http://server.com/rest/hello/Iulian%20Rotaru/58` . Returned string will be `Hello Iulian Rotaru, of 58 years old!`.
+To invoke above resource method client should use an URL like this: `http://server.com/rest/hello/Iulian%20Rotaru/58`. Returned string will be `Hello Iulian Rotaru, of 58 years old!`.
 
 ## Query Parameters
 Annotation [@QueryParam](QueryParam-Annotation) is used to bind the value(s) of a HTTP query parameter - see [query string](https://en.wikipedia.org/wiki/Query_string), to a resource method parameter.
@@ -69,9 +69,9 @@ X-Customer-Age: 58
 ```
 
 ## Cookie Parameters
-Annotation `jakarta.ws.rs.CookieParam` is used to bind a resource method parameter to a HTTP cookie value. Named cookie should exist on HTTP request and its value to be convertible to the parameter type.
+Annotation [@CookieParam](CookieParam-Annotation) is used to bind a resource method parameter to a HTTP cookie value. Named cookie should exist on HTTP request and its value to be convertible to the parameter type.
 
-URL to invoke this resource method: `http://server.com/rest/hello`
+URL to invoke this resource method looks like: `http://server.com/rest/hello`. Returned string is the same as for [Path Parameters](#path-parameters).
 
 ```java
 @POST
@@ -82,7 +82,7 @@ public String hello(@CookieParam("customer-name") String name, @CookieParam("cus
 }
 ```
 
-HTTP request from client should look like:
+HTTP request message from client may look like:
 
 ```http
 POST /hello HTTP/1.1

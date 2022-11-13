@@ -19,7 +19,7 @@ Almost all annotations are provided by Jakarta EE. There are couple of extension
 | [@HttpMethod](HttpMethod-Annotation) | Indicate that the annotated resource method responds to certain HTTP method. |
 | [@Inject](Inject-Annotation) | Identifies injection point on constructors, methods, and fields - static or instance members. |
 | [@ManagedBean](ManagedBean-Annotation) | Current implementation uses @ManagedBean annotation only to enable [managed proxy](Managed-Proxy). |
-| [@MatrixParam](MatrixParam-Annotation) | |
+| [@MatrixParam](MatrixParam-Annotation) | Bind a resource method parameter to an HTTP request matrix parameter. |
 | [@Named](Named-Annotation) | Injection qualifier annotation for named instances. |
 | [@Path](Path-Annotation) | Identifies the URI path that a resource class or class method will serve requests for. |
 | [@PathParam](PathParam-Annotation) | Binds the value of a URI template parameter to a resource method parameter. |

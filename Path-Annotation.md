@@ -15,7 +15,9 @@ public class Service {
 
 To invoke above resource method use an URL like this: `http://server.com/rest/service/hello/Iulian%20Rotaru/58`.
 
-If resource method does not use `@PathParam` annotation its `@Path` annotation should not have path variables.
+Path variable should be type compatible with bound resource method parameter. If path variable cannot be converted to resource method parameter type, it is considered not matching resource method signature and REST service responds with `404 Not Found`.
+
+If resource method does not use `@PathParam` annotation, its `@Path` annotation should not have path variables.
 
 ```java
 @Path("/service")

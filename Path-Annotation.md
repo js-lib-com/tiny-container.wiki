@@ -29,7 +29,7 @@ public class Service {
 ```
 
 ## Warning
-Current implementation assume that path segment variables defined by `@Path` annotation and `@PathParam` annotations match in both number and __order__.
+Current implementation assume that path segment variables defined by `@Path` annotation and `@PathParam` annotations match in number, names and __order__.
 
 ## References
 - [REST Service](REST-Service)

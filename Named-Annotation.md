@@ -9,7 +9,7 @@ public interface IPerson {
 }
 ```
 
-And two implementations, every implementation with its own name, defined by `@Named` annotation.
+And two implementations, every implementation with its own name, defined by `@Named` annotation:
 
 ```java
 @Named("employee")

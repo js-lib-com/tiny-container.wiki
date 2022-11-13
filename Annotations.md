@@ -27,7 +27,7 @@ Almost all annotations are provided by Jakarta EE. There are couple of extension
 | [@POST](POST-Annotation) | Indicates that the annotated method responds to HTTP POST requests. |
 | [@PostConstruct](PostConstruct-Annotation) | Instance method executed after dependency injection is done, to perform any initialization. |
 | [@PreDestroy](PreDestroy-Annotation) | Method executed when instance is in the process of being removed by the container. |
-| [@Priority](Priority-Annotation) | The @Priority annotation can be applied to classes or parameters to indicate in what order they should be used. |
+| [@Priority](Priority-Annotation) | Applied to classes or parameters to indicate in what order they should be used. |
 | [@Produces](Produces-Annotation) |  Defines the media type(s) that the methods of a resource class can produce. |
 | [@PUT](PUT-Annotation) | Indicates that the annotated method responds to HTTP PUT requests. |
 | [@QueryParam](QueryParam-Annotation) | |

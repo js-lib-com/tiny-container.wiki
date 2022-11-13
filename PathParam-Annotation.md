@@ -1,6 +1,6 @@
 Annotation `jakarta.ws.rs.PathParam` is used by [REST Service](REST-Service) to bind the value of a URI template parameter or a path segment containing the template parameter to a resource method parameter. 
 
-`@PathParam` annotation should always be accompanied by [Path Annotation](Path-Annotation) that declares URI template and path segment variables.
+`@PathParam` annotation should always be accompanied by [Path Annotation](Path-Annotation) that declares URI template and path segment variables. Segment variables number and order should match method parameters annotations - `@PathParam`.
 
 ```java
 @Path("/hello/{name}/{age}

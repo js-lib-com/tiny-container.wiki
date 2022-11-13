@@ -15,6 +15,7 @@ To invoke above resource method use an URL like this: `http://server.com/rest/se
 
 ## References
 - [REST Service](REST-Service)
+- [PathParam Annotation](PathParam-Annotation)
 - [Annotations](Annotations)
 
 ---

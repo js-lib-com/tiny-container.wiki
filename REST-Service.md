@@ -5,7 +5,7 @@ For REST servlet mapping we cannot use extension like `*.rmi` because REST proto
 ## Request Routing
 
 ## Path Parameters
-Most common way to send parameters are via request path variables. Request path is declared on resource method using `@Path` annotation and a variable has a name declared inside brackets. Variable name should match parameter name declared with [@PathParam](PathParam-Annotation) annotation.
+Most common way to send parameters are via request path variables. Request path is declared on resource method using [@Path](Path-Annotation) annotation and a variable has a name declared inside brackets. Variable name should match parameter name declared with [@PathParam](PathParam-Annotation) annotation.
 
 Current implementation assume that path segment variables defined by @Path annotation and @PathParam annotations match in all name, number and __order__.
 
@@ -154,3 +154,11 @@ REST requests must be routed to `js.tiny.container.rest.RestServlet` servlet. Fo
 	</servlet-mapping>
 </web-app>    
 ```
+## References
+- [REST Service](REST-Service#path-parameters)
+- [Annotations](Annotations)
+- [Path Annotation](Path-Annotation)
+- [CookieParam Annotation](CookieParam-Annotation)
+- [HeaderParam Annotation](HeaderParam-Annotation)
+- [MatrixParam Annotation](MatrixParam-Annotation)
+- [QueryParam Annotation](QueryParam-Annotation)

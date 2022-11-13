@@ -6,17 +6,17 @@ Almost all annotations are provided by Jakarta EE. There are couple of extension
 
 | Annotation | Description |
 |------------|-------------|
-| [@ApplicationScoped](ApplicationScoped-Annotation) | Application scoped instances are bound to application life cycle; they are created on the fly then cached and reused as long the application is active. |
-| [@Asynchronous](Asynchronous-Annotation) | Marker annotation to declare a business method as asynchronous. An asynchronous method is executed in a separated thread and returns to caller immediately, after thread start. |
+| [@ApplicationScoped](ApplicationScoped-Annotation) | Application scoped instances are bound to application life cycle. |
+| [@Asynchronous](Asynchronous-Annotation) | Marker annotation to declare a business method as asynchronous. |
 | [@CookieParam](CookieParam-Annotation) | Bind a resource method parameter to a HTTP cookie value. |
-| [@Consumes](Consumes-Annotation) | Defines the media types that the methods of a resource class an accept. If not specified, a container will assume that any media type is acceptable. |
-| [@ContextParam](ContextParam-Annotation) | Mark fields to be initialized from runtime context parameter. Both static and instance fields can be initialized from context. |
+| [@Consumes](Consumes-Annotation) | Defines the media types that the methods of a resource class an accept. |
+| [@ContextParam](ContextParam-Annotation) | Mark fields to be initialized from runtime context parameter. |
 | [@DELETE](DELETE-Annotation) | Indicates that the annotated method responds to HTTP DELETE requests. |
 | [@DenyAll](DenyAll-Annotation) | Specifies that no security roles are allowed to invoke the specified method(s). |
 | [@EJB](EJB-Annotation) | Inject remote managed class via Java dynamic proxy. |
 | [@GET](GET-Annotation) | Indicates that the annotated method responds to HTTP GET requests. |
 | [@HeaderParam](HeaderParam-Annotation) | Bind a resource method parameter to an arbitrary HTTP header. |
-| [@HttpMethod](HttpMethod-Annotation) | Associates the name of a HTTP method with an annotation. A Java method annotated with a runtime annotation that is itself annotated with this annotation will be used to handle HTTP requests of the indicated HTTP method. |
+| [@HttpMethod](HttpMethod-Annotation) | Indicate that the annotated resource method responds to certain HTTP method. |
 | [@Inject](Inject-Annotation) | Identifies injectable constructors, methods, and fields. May apply to static as well as instance members. |
 | [@ManagedBean](ManagedBean-Annotation) | Current implementation uses @ManagedBean annotation only to enable [managed proxy](Managed-Proxy). |
 | [@MatrixParam](MatrixParam-Annotation) | |

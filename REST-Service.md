@@ -11,6 +11,7 @@ To invoke resource method one should use an URL like this: `http://server.com/re
 ```java
 @POST
 @Path("hello/{name}/{age}")
+@Produces("text/plain")
 public String hello(@PathParam("name") String name, @PathParam("age") int age) {
 	return String.format("Hello %s, of %d years old!", name, age);
 }
@@ -22,6 +23,7 @@ URL to invoke this resource method: `http://server.com/rest/hello?name=Iulian Ro
 ```java
 @POST
 @Path("hello")
+@Produces("text/plain")
 public String hello(@QueryParam("name") String name, @QueryParam("age") int age) {
 	return String.format("Hello %s, of %d years old!", name, age);
 }
@@ -33,6 +35,7 @@ URL to invoke this resource method: `http://server.com/rest/hello;name=Iulian Ro
 ```java
 @POST
 @Path("hello")
+@Produces("text/plain")
 public String hello(@MatrixParam("name") String name, @MatrixParam("age") int age) {
 	return String.format("Hello %s, of %d years old!", name, age);
 }
@@ -46,6 +49,7 @@ URL to invoke this resource method: `http://server.com/rest/hello`
 ```java
 @POST
 @Path("hello")
+@Produces("text/plain")
 public String hello(@HeaderParam("X-Customer-Name") String name, @HeaderParam("X-Customer-Age") int age) {
 	return String.format("Hello %s, of %d years old!", name, age);
 }
@@ -67,6 +71,7 @@ URL to invoke this resource method: `http://server.com/rest/hello`
 ```java
 @POST
 @Path("hello")
+@Produces("text/plain")
 public String hello(@CookieParam("customer-name") String name, @CookieParam("customer-age") int age) {
 	return String.format("Hello %s, of %d years old!", name, age);
 }

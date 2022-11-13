@@ -1,13 +1,17 @@
-Identifies the URI path that a resource class or class method will serve requests for.
+Annotation `javax.ws.rs.Path` is used by [REST Service](REST-Service) to declare URL path for resource methods. `@Path` annotation works closely with [PathParam](PathParam-Annotations) annotation to declare URL path templates - paths that contain variables.
+
+`@Path` annotation can be declared on service classes and / or resource methods. If both are declared they are concatenated. Only `@Path` annotation from resource methods can have variables.
 
 ```java
-@POST
-@Path("hello/{name}/{age}")
-@Produces("text/plain")
-public String hello(@PathParam("name") String name, @PathParam("age") int age) {
-	return String.format("Hello %s, of %d years old!", name, age);
+@Path("/service")
+public class Service {
+	@Path("/hello/{name}/{age}")
+	public String hello(@PathParam("name") String name, @PathParam("age") int age) {
+	}
 }
 ```
+
+To invoke above resource method client should use an URL like this: http://server.com/rest/service/hello/Iulian%20Rotaru/58.
 
 ## References
 - [REST Service](REST-Service)

@@ -12,9 +12,9 @@ public class Service {
 If `@Produces` is applied at the method level, it overrides any `@Produces` annotations applied at the class level.
 
 ```java
-@Consumes({"image/jpeg", "image/gif ", " image/png"})
+@Produces({"image/jpeg", "image/gif ", " image/png"})
 public class Service {
-	@Consumes("application/json")
+	@Produces("application/json")
 	public void process() { }
 }
 ```

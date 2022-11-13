@@ -37,8 +37,10 @@ public String hello(@QueryParam("name") String name, @QueryParam("age") int age)
 URL to invoke this resource method may look like: `http://server.com/rest/hello?name=Iulian Rotaru&age=58`. Returned string is the same as for [Path Parameters](#path-parameters).
 
 ## Matrix Parameters
+Annotation [@MatrixParam](MatrixParam-Annotation) is used to bind a resource method parameter to an HTTP request matrix parameter. Resource method parameter type should be compatible with HTTP request matrix value.
 
-URL to invoke this resource method: `http://server.com/rest/hello;name=Iulian Rotaru;age=58`
+Names defined by `@MatrixParam` annotation should match existing HTTP matrix parameter but order is not relevant.
+
 ```java
 @POST
 @Path("hello")
@@ -47,6 +49,8 @@ public String hello(@MatrixParam("name") String name, @MatrixParam("age") int ag
 	return String.format("Hello %s, of %d years old!", name, age);
 }
 ```
+
+URL to invoke this resource method is: `http://server.com/rest/hello;name=Iulian Rotaru;age=58`.  Remember that matrix parameters are name/value pairs separated by semicolon (;). Returned string is the same as for [Path Parameters](#path-parameters). 
 
 ## Header Parameters
 Annotation [@HeaderParam](HeaderParam-Annotation) is used to bind a method parameter to an arbitrary HTTP header. Parameter type should be compatible with HTTP header value. Beside that, there is no restriction on used HTTP header; it can be any standard well known header or application custom.

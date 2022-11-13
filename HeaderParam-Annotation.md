@@ -18,11 +18,11 @@ If named header is not found on HTTP request, REST service responds with `404 No
 
 ## References
 - [REST Service](REST-Service#header-parameters)
-- [Annotations](Annotations)
 - [CookieParam Annotation](CookieParam-Annotation)
 - [MatrixParam Annotation](MatrixParam-Annotation)
 - [PathParam Annotation](PathParam-Annotation)
 - [QueryParam Annotation](QueryParam-Annotation)
+- [Annotations](Annotations)
 
 ---
 Last updated 2/8/2022.

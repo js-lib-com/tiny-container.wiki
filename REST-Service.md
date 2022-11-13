@@ -154,8 +154,8 @@ REST requests must be routed to `js.tiny.container.rest.RestServlet` servlet. Fo
 	</servlet-mapping>
 </web-app>    
 ```
+
 ## References
-- [REST Service](REST-Service#path-parameters)
 - [Annotations](Annotations)
 - [Path Annotation](Path-Annotation)
 - [CookieParam Annotation](CookieParam-Annotation)

@@ -14,6 +14,8 @@ X-Customer-Name: Iulian Rotaru
 X-Customer-Age: 58
 ```
 
+If named header is not found on HTTP request, REST service responds with `404 Not Found`. If header exists but its value cannot be converted to resource method parameter type, REST service responds with `400 Bad Request`.
+
 ## References
 - [REST Service](REST-Service#header-parameters)
 - [Annotations](Annotations)

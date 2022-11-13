@@ -11,6 +11,9 @@ public String hello(@PathParam("name") String name, @PathParam("age") int age) {
 
 To invoke above resource method client should use an URL like this: `http://server.com/rest/hello/Iulian%20Rotaru/58`.
 
+## Warning
+Current implementation assume that path segment variables defined by `@Path` annotation and `@PathParam` annotations match in both number and __order__.
+
 ## References
 - [REST Service](REST-Service#path-parameters)
 - [Annotations](Annotations)

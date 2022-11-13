@@ -6,6 +6,13 @@ public String hello(@CookieParam("customer-name") String name, @CookieParam("cus
 }
 ```
 
+HTTP request message from client may look like:
+
+```http
+POST /hello HTTP/1.1
+Cookie: customer-name=Iulian Rotaru; customer-age=58
+```
+
 If named cookie is not found on HTTP request, REST service responds with `404 Not Found`. If cookie exists but its value cannot be converted to resource method parameter type, REST service responds with `400 Bad Request`.
 
 ## References

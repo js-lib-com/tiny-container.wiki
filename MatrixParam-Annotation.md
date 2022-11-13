@@ -14,11 +14,11 @@ If named HTTP matrix parameter is not found in HTTP request, REST service respon
 
 ## References
 - [REST Service](REST-Service#matrix-parameters)
-- [Annotations](Annotations)
 - [CookieParam Annotation](CookieParam-Annotation)
 - [HeaderParam Annotation](HeaderParam-Annotation)
 - [PathParam Annotation](PathParam-Annotation)
 - [QueryParam Annotation](QueryParam-Annotation)
+- [Annotations](Annotations)
 
 ---
 Last updated 2/8/2022.

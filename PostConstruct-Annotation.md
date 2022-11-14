@@ -2,6 +2,7 @@ Annotation `jakarta.annotation.PostConstruct` is used to mark a method that need
 
 `@PostConstruct` annotation can be used only on instance methods, no mater access modifier: public, package or private. Method should have no formal parameters and should be void; also method should not be final.
 
+```java
 public class Service {
 	@Inject
 	private Customer customer;
@@ -17,6 +18,7 @@ public class Service {
 		customer.getName();
 	}
 }
+```
 
 ## References
 - [Inject Annotation](Inject-Annotation)

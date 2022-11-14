@@ -9,7 +9,7 @@ public class IService {
 ```
 
 ## Warning
-If no security annotations are used, security service is not enabled and all methods of the remote managed class are publicly accessible.
+If no security annotations are used, security service is not enabled and all methods of the remote managed class are remotely accessible.
 
 ## References
 - [Web Services](Web-Services)

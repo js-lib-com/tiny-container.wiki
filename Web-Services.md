@@ -52,7 +52,7 @@ public class BusinessService implements IBusinessServiceRemote {
 }
 ```
 
-All business classes should be declared on injection [binding descriptor](#Binding-Descriptor).
+All business classes should be declared on injection [binding descriptor](#Bindings-Descriptor).
 
 ## Application
 If need a place to store global state one can create an `Application` class and configure it to start first using [@ApplicationScoped](ApplicationScoped-Annotation) and zero [@Priority](Priority-Annotation) annotations. And, since Tiny Container ensure reversed destruction order it will be destroyed last.
@@ -74,7 +74,7 @@ public class Application {
 }
 ```
 
-Of course application class should be declared on injector [binding descriptor](#Binding-Descriptor).
+Of course application class should be declared on injector [binding descriptor](#Bindings-Descriptor).
 
 ## Project Integration
 HTTP-RMI service is provided by [HTTP-RMI](HTTP-RMI-Service) module and need to be included into project runtime dependencies.

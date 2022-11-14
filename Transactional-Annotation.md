@@ -9,7 +9,7 @@ public interface ICustomerDao {
 }
 ```
 
-Because `@Transactional` is an implicit proxy annotation, `@ManagedBean` annotation become optional and above sample can be rewritten as:
+Because `@Transactional` is an implicit proxy annotation, `@ManagedBean` annotation is optional and above sample can be rewritten as:
 
 ```java
 @Transactional(schema = "customer")

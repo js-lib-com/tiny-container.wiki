@@ -11,6 +11,17 @@ public interface ICustomerDao {
 }
 ```
 
+## Project Integration
+`@Immutable` annotation is defined by `js-transaction-api` library. Developer should include next dependency to make compiler happy.
+
+```xml
+<dependency>
+	<groupId>com.js-lib</groupId>
+	<artifactId>js-transaction-api</artifactId>
+	<version>1.3</version>
+</dependency>
+```
+
 ## References
 - [Immutable Annotation](Immutable-Annotation)
 - [Mutable Annotation](Mutable-Annotation)

@@ -9,7 +9,7 @@ public interface ICustomerDao {
 }
 ```
 
-`@ManagedBean` annotation is a signal for container to create a Java dynamic proxy wrapping managed instance. Because `@Transactional` is an implicit proxy annotation, `@ManagedBean` annotation is optional and above sample can be rewritten as:
+`@ManagedBean` annotation is a signal for container to create a Java dynamic proxy wrapping managed instance. But because `@Transactional` is an implicit proxy annotation, `@ManagedBean` annotation is optional and above sample can be rewritten as:
 
 ```java
 @Transactional(schema = "customer")

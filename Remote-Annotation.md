@@ -1,4 +1,4 @@
-Annotation `jakarta.ejb.Remote` is used by [Web Services](Web-Services) to declare a managed class remotely accessible via remote access protocol. Tiny Container uses `@Remote` as a mark annotation and its value is ignored. 
+Annotation `jakarta.ejb.Remote` is used by [Web Services](Web-Services) to declare a managed class remotely accessible via a remote access protocol. Tiny Container uses `@Remote` as a mark annotation and its value is ignored. 
 
 `@Remote` annotation is accompanied by security related annotations cu actually grant access: [@DenyAll](DenyAll-Annotation), [@PermitAll](PermitAll-Annotation) and [@RolesAllowed](RolesAllowed-Annotation). By default all methods are publicly accessible if no security declared.
 

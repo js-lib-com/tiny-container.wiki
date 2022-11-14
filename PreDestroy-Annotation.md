@@ -20,6 +20,7 @@ There is not order guaranteed on pre-destroy hooks execution. Clean up logic sho
 `@PreDestroy` annotation is processed only for managed instances with scope. For managed instances without scope pre-destroy hook is not executed, even if declared.
 
 ## References
+- [PostConstruct Annotation](PostConstruct-Annotation)
 - [@RequestScoped](RequestScoped-Annotation)
 - [@SessionScoped](RequestScoped-Annotation)
 - [@ApplicationScoped](ApplicationScoped-Annotation)

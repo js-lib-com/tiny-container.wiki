@@ -10,6 +10,8 @@ public class Service {
 }
 ```
 
+To declared a post-construct hook one should use `@PostConstruct` annotation on implementation class. Interface annotation is supported but it does not make too much sense to expose a post-construct hook.
+
 ## Dependency Injection
 When use [@Inject](Inject-Annotation) annotation on instance fields or methods, dependency injection is performed after instance creation and constructor execution. As a consequence dependency value is not initialized and is null while constructor is executed.
 
@@ -35,6 +37,7 @@ public class Service {
 
 ## References
 - [Inject Annotation](Inject-Annotation)
+- [PreDestroy Annotation](PreDestroy-Annotation)
 - [Annotations](Annotations)
 
 ---

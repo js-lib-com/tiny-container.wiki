@@ -1,6 +1,8 @@
 Annotation `com.jslib.api.transaction.Transactional` is used by [Transaction Service](Transaction-Service) to mark a managed class as transactional.
 
-This annotation can be applied to individual methods or on entire class, in which case all public methods become transactional. Transactional annotation on protected or private method is silently ignored.
+This annotation can be applied to individual methods or on entire class, in which case all public methods become transactional. `@Transactional` annotation on protected or private method is silently ignored.
+
+`@Transactional` annotation should be declared on managed classes, probably on interface but implementation is also supported.
 
 ```java
 @ManagedBean

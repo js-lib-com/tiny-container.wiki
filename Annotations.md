@@ -17,9 +17,11 @@ Almost all annotations are provided by Jakarta EE. There are couple of extension
 | [@GET](GET-Annotation) | Indicates that the annotated method responds to HTTP GET requests. |
 | [@HeaderParam](HeaderParam-Annotation) | Bind a resource method parameter to an arbitrary HTTP header. |
 | [@HttpMethod](HttpMethod-Annotation) | Indicate that the annotated resource method responds to certain HTTP method. |
+| [@Immutable](Immutable-Annotation) | Mark transational class or method as immutable, aka read-only. |
 | [@Inject](Inject-Annotation) | Identifies injection point on constructors, methods, and fields - static or instance members. |
 | [@ManagedBean](ManagedBean-Annotation) | Current implementation uses @ManagedBean annotation only to enable [managed proxy](Managed-Proxy). |
 | [@MatrixParam](MatrixParam-Annotation) | Bind a resource method parameter to an HTTP request matrix parameter. |
+| [@Mutable](Mutable-Annotation) | Force mutable transaction on particular method inside an immutable managed class. |
 | [@Named](Named-Annotation) | Injection qualifier annotation for named instances. |
 | [@Path](Path-Annotation) | Identifies the URI path that a resource class or class method will serve requests for. |
 | [@PathParam](PathParam-Annotation) | Binds the value of a URI template parameter to a resource method parameter. |
@@ -39,6 +41,7 @@ Almost all annotations are provided by Jakarta EE. There are couple of extension
 | [@SessionScoped](SessionScoped-Annotation) | Scope annotation to mark instances with HTTP session scope. |
 | [@Singleton](Singleton-Annotation) | Indicates to container injector to create only one instance for a particular binding. |
 | [@Startup](Startup-Annotation) | Mark a singleton bean for eager initialization during the application startup sequence. |
+| [@Transactional](Transactional-Annotation) | Execute managed method into transactional scope. |
 
 ---
 Last updated 1/9/2022.

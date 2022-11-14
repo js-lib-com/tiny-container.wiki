@@ -13,6 +13,8 @@ public interface ICustomerDao {
 
 `@Transactional` annotation has an optional `schema` element; a schema simply groups together a number of resource objects. This allows to limit the scope of resource objects accessible from a transaction boundaries. Depending on implementation, transactional schema can have alternative names, e.g. JPA name it persistence unit.
 
+Please note that by default transactional managed class is mutable. One can use [@Immutable](Immutable-Annotation) to reverse this behavior and [@Mutable](Muttable-Annotation) to select only desired methods.
+
 ## Implicit Proxy
 `@ManagedBean` annotation is a signal for container to create a Java dynamic proxy wrapping managed instance. But because `@Transactional` is an implicit proxy annotation, `@ManagedBean` annotation is optional and above sample can be rewritten as:
 
@@ -21,8 +23,6 @@ public interface ICustomerDao {
 public interface ICustomerDao {
 }
 ```
-
-Please note that by default transactional managed class is mutable. One can use [@Immutable](Immutable-Annotation) to reverse this behavior and [@Mutable](Muttable-Annotation) to select only desired methods.
 
 ## Warning
 `@Transactional` is a proprietary annotation and should be avoided if business code portability matters.

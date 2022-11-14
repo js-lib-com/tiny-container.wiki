@@ -15,8 +15,6 @@ If no security annotations are used, security service is not enabled and all met
 
 ## References
 - [Web Services](Web-Services)
-- [HTTP-RMI Service](HTTP-RMI-Service)
-- [REST Service](REST-Service)
 - [DenyAll Annotation](DenyAll-Annotation)
 - [PermitAll Annotation](PermitAll-Annotation)
 - [RolesAllowed Annotation](RolesAllowed-Annotation)

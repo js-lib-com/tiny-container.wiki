@@ -1,11 +1,23 @@
-Annotation `com.jslib.api.transaction.Immutable` is used by [Transaction Service](Transaction-Service) to mark a transational class or method as immutable, that is, read-only transaction. 
+Annotation `com.jslib.api.transaction.Immutable` is used by [Transaction Service](Transaction-Service) to mark a transational class or method as immutable, that is, read-only transaction. `@Immutable` annotation has no parameters.
 
-`@Immutable` annotation can be applied to both classes and methods. If applied to class all transactional methods become immutable; this can be overridden using [@Mutable](Mutable-Annotation) annotation. Note that [@Transactional](Transactional-Annotation) classes are by default mutable.
+`@Immutable` annotation can be applied to both classes and methods. If applied to class all transactional methods become immutable; this can be overridden using [@Mutable](Mutable-Annotation) annotation. 
 
 ```java
 @Transactional(schema = "customer")
 public interface ICustomerDao {
 	@Immutable
+	public Customer read(String customerId) {
+	}
+}
+```
+
+Note that [@Transactional](Transactional-Annotation) managed classes are by default mutable. One can use [@Immutable](Immutable-Annotation) to reverse this behavior and [@Mutable](Muttable-Annotation) to select only desired methods.
+
+```java
+@Transactional(schema = "customer")
+@Immutable
+public interface ICustomerDao {
+	@Mutable
 	public Customer read(String customerId) {
 	}
 }

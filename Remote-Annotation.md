@@ -2,9 +2,11 @@ Annotation `jakarta.ejb.Remote` is used by [Web Services](Web-Services) to decla
 
 `@Remote` annotation may be accompanied by security related annotations: [@DenyAll](DenyAll-Annotation), [@PermitAll](PermitAll-Annotation) and [@RolesAllowed](RolesAllowed-Annotation). By default, if there is no security annotation declared, all methods are remotely accessible.
 
+Usually `@Remote` annotation is used on managed class interface but is legal to declare it on implementation too.
+
 ```java
 @Remote
-public class IService {
+public class IServiceRemote {
 }
 ```
 

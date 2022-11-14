@@ -21,10 +21,10 @@ There is not order guaranteed on pre-destroy hooks execution. Clean up logic sho
 
 ## References
 - [PostConstruct Annotation](PostConstruct-Annotation)
-- [@RequestScoped](RequestScoped-Annotation)
-- [@SessionScoped](RequestScoped-Annotation)
-- [@ApplicationScoped](ApplicationScoped-Annotation)
-- [@Singleton](Singleton-Annotation)
+- [RequestScoped Annotation](RequestScoped-Annotation)
+- [SessionScoped Annotation](RequestScoped-Annotation)
+- [ApplicationScoped Annotation](ApplicationScoped-Annotation)
+- [Singleton Annotation](Singleton-Annotation)
 - [Annotations](Annotations)
 
 ---

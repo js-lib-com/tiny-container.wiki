@@ -25,7 +25,7 @@ In above sample, `customerDao.read()` is executed transactional. If `@ManagedBea
 ## Implicit Declaration
 There are annotations handled by container as implicit proxy declaration. For this cases `@ManagedBean` annotation becomes optional.
 
-Here are currently implicit annotations:
+Here are currently implicit proxy annotations:
 | Annotation | Description |
 |------------|-------------|
 | [@Transactional](Transactional-Annotation) | Execute managed method into transactional scope. |

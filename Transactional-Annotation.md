@@ -38,6 +38,7 @@ Please note that by default transactional managed class is mutable. One can use 
 ```
 
 ## References
+- [Transaction Service](Transaction-Service)
 - [Immutable Annotation](Immutable-Annotation)
 - [Mutable Annotation](Mutable-Annotation)
 - [ManagedBean Annotation](ManagedBean-Annotation)

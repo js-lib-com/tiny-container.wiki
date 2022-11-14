@@ -9,12 +9,21 @@ public interface ICustomerDao {
 }
 ```
 
+Because `@Transactional` is an implicit proxy annotation, `@ManagedBean` annotation become optional and above sample can be rewritten as:
+
+```java
+@Transactional(schema = "customer")
+public interface ICustomerDao {
+}
+```
+
 ## Warning
 `@Transactional` is a proprietary annotation and should be avoided if business code portability matters.
 
 ## References
 - [Immutable Annotation](Immutable-Annotation)
 - [Mutable Annotation](Mutable-Annotation)
+- [ManagedBean Annotation](ManagedBean-Annotation)
 - [Annotations](Annotations)
 
 ---

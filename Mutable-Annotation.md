@@ -12,6 +12,9 @@ public interface ICustomerDao {
 }
 ```
 
+## Warning
+`@Mutable` is a proprietary annotation and should be avoided if business code portability matters.
+
 ## Project Integration
 `@Mutable` annotation is defined by `js-transaction-api` library. Developer should include next dependency to make compiler happy.
 

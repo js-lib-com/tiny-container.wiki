@@ -21,6 +21,8 @@ public interface ICustomerDao {
 }
 ```
 
+Please note that by default transactional managed class is mutable. One can use [@Immutable](Immutable-Annotation) to reverse this behavior and [@Mutable](Muttable-Annotation) to select only desired methods.
+
 ## Warning
 `@Transactional` is a proprietary annotation and should be avoided if business code portability matters.
 

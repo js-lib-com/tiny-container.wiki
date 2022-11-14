@@ -22,10 +22,19 @@ public class CustomerService {
 
 In above sample, `customerDao.read()` is executed transactional. If `@ManagedBean` annotation would not be present on interface definition, transactional service would not be enabled for this method invocation.
 
+## Implicit Declaration
+There are annotations handled by container as implicit proxy declaration. For this cases `@ManagedBean` annotation becomes optional.
+
+Here are currently implicit annotations:
+| Annotation | Description |
+|------------|-------------|
+| [@Transactional](Transactional-Annotation) | Execute managed method into transactional scope. |
+
 ## Warning
 Tiny Container implementation of the `@ManagedBean` annotation is not standard and should be avoid if code portability is required.
 
 ## References
+- [Transactional Annotation](Transactional-Annotation)
 - [Annotations](Annotations)
 
 ---

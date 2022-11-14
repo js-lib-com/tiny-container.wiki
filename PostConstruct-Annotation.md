@@ -36,8 +36,8 @@ public class Service {
 ```
 
 ## References
-- [Inject Annotation](Inject-Annotation)
 - [PreDestroy Annotation](PreDestroy-Annotation)
+- [Inject Annotation](Inject-Annotation)
 - [Annotations](Annotations)
 
 ---

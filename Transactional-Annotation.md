@@ -24,6 +24,17 @@ public interface ICustomerDao {
 ## Warning
 `@Transactional` is a proprietary annotation and should be avoided if business code portability matters.
 
+## Project Integration
+`@Transactional` annotation is defined by `js-transaction-api`. Developer should include next dependency to make compiler happy.
+
+```xml
+<dependency>
+	<groupId>com.js-lib</groupId>
+	<artifactId>js-transaction-api</artifactId>
+	<version>1.3</version>
+</dependency>
+```
+
 ## References
 - [Immutable Annotation](Immutable-Annotation)
 - [Mutable Annotation](Mutable-Annotation)

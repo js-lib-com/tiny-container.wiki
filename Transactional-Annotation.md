@@ -11,7 +11,7 @@ public interface ICustomerDao {
 }
 ```
 
-`@Transactional` annotation has an optional `schema` element; if present its name should match a persistence unit declared by persistence engine descriptor.
+`@Transactional` annotation has an optional `schema` element; a schema simply groups together a number of resource objects. This allows to limit the scope of resource objects accessible from a transaction boundaries. Depending on implementation, transactional schema can have alternative names, e.g. JPA name it persistence unit.
 
 `@ManagedBean` annotation is a signal for container to create a Java dynamic proxy wrapping managed instance. But because `@Transactional` is an implicit proxy annotation, `@ManagedBean` annotation is optional and above sample can be rewritten as:
 

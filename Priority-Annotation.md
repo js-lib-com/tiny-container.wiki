@@ -35,11 +35,11 @@ public class Application {
 
 All stated in this section for `@ApplicationScoped` annotation applies to [@Singleton](Singleton-Annotation) annotation too.
 
----
-
+## References
+- [ApplicationScoped Annotation](ApplicationScoped-Annotation)
+- [Singleton Annotation](Singleton-Annotation)
+- [Startup Annotation](Startup-Annotation)
 - [Annotations](Annotations)
-- [@ApplicationScoped](ApplicationScoped-Annotation)
-- [@Singleton](Singleton-Annotation)
-- [@Startup](Startup-Annotation)
 
+---
 Last updated 1/9/2022.

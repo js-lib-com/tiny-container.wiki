@@ -1,4 +1,4 @@
-Annotation `jakarta.annotation.PostConstruct` is used to mark a method that needs to be executed after class instance creation and dependency injection performed.
+Annotation `jakarta.annotation.PostConstruct` is used to mark a method that needs to be executed after class instance creation and dependency injection performed. Post-construct methods are in general used to finalize instance initialization.
 
 `@PostConstruct` annotation can be used only on instance methods, no mater access modifier: public, package or private. Method should have no formal parameters and should be void; also method should not be final.
 

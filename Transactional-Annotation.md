@@ -9,6 +9,8 @@ public interface ICustomerDao {
 }
 ```
 
+`@Transactional` annotation has an optional `schema` element; if present its name should match a persistence unit declared by persistence engine descriptor.
+
 `@ManagedBean` annotation is a signal for container to create a Java dynamic proxy wrapping managed instance. But because `@Transactional` is an implicit proxy annotation, `@ManagedBean` annotation is optional and above sample can be rewritten as:
 
 ```java

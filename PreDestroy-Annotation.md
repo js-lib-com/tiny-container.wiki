@@ -22,5 +22,9 @@ There is not order guaranteed on pre-destroy hooks execution. Clean up logic sho
 ## References
 - [@RequestScoped](RequestScoped-Annotation)
 - [@SessionScoped](RequestScoped-Annotation)
+- [@ApplicationScoped](ApplicationScoped-Annotation)
 - [@Singleton](Singleton-Annotation)
 - [Annotations](Annotations)
+
+---
+Last updated 2/8/2022.

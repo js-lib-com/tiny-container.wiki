@@ -137,6 +137,3 @@ Content-Length: 4
 
 null
 ```
-
----
-Last updated 1/16/2022.

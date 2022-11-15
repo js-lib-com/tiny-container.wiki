@@ -145,7 +145,7 @@ REST service is provided by `tiny-rest` module that need to be included into pro
 ## Deployment Descriptor
 REST requests must be routed to `com.jslib.container.rest.RestServlet` servlet. For this we need to declare the REST servlet on application deployment descriptor, `web.xml`. 
 
-For REST servlet mapping we cannot use extension like `*.rmi` because REST protocol, by design, does not have file extensions. The only option we left is path selector and usually it is `/rest/*`, meaning that everything after `/rest/` is delivered to resource service.
+For REST servlet mapping we cannot use extension like `*.rmi` because REST protocol, by design, does not have file extensions. The only option we left is path selector and usually it is `/rest/*`, meaning that everything after `/rest/` is delivered to REST servlet.
 
 ```xml
 <web-app>

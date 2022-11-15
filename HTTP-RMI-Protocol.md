@@ -53,7 +53,9 @@ CRLF = "\r\n"
 Because of dynamically typed languages, HTTP-RMI does not transport parameter types and because compiled languages does not preserve parameters name into binary, protocol is neither able to transport parameters name. For these reasons HTTP-RMI transport parameters ordered by position.
 
 ## HTTP-RMI Request
-Below is a sample HTTP-RMI request, as serialized on the wire. The target method is `com.server.Service#method` and it has a single argument, a notification instance. Class and method names are carried out by request URI whereas parameter is serialized JSON into request body. Please note that even if a single parameter it is encoded as an array, the actual method parameters list. In this sample, application context is `app`.
+Below is a sample HTTP-RMI request, as serialized on the wire. The target method is `com.server.Service#method` and it has a single argument, a notification instance. Class and method names are carried out by request URI whereas parameter is serialized JSON into request body. Please note that even if a single parameter it is encoded as an array, the actual method parameters list. 
+
+Request URI is created by concatenating application context, qualified class name parts, method name with `.rmi` extension, all separated by slash (/). In this sample, application context is `app`.
 
 ```http
 POST /app/com/server/Service/method.rmi HTTP/1.1

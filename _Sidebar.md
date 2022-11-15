@@ -13,7 +13,6 @@
   - [Business Code Portability](Business-Code-Portability)
   - [Injector](Container-Injector)
   - [Web Services](Web-Services)
-  - [HTTP-RMI Client](HTTP-RMI-Client)
   - [Embedded Container](Embedded-Container)
   - [Container Services](Container-Services)
   - [Annotations](Annotations)
@@ -33,6 +32,7 @@
   - [Managed Method](Managed-Method)
   - [Container Life Cycle](Container-Life-Cycle)
   - [HTTP-RMI Protocol](HTTP-RMI-Protocol)
+  - [HTTP-RMI Client](HTTP-RMI-Client)
   - [Server-Sent Events Protocol](Server-Sent-Events-Protocol)
 
 - [Glossary](Glossary)

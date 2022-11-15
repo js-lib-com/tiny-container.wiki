@@ -15,7 +15,7 @@ public class AdminService {
 ## Usage
 The `@RolesAllowed` annotation is used in conjunction with the [@Remote](Remote-Annotation). Container silently ignores it if used on a managed class not marked for remote access.
 
-It is legal to combine security annotations in which case general rule applies: method annotation takes precedence. For example one can deny access to all and grant access selectively to only couple methods.
+It is legal to combine security annotations in any way, in which case general rule applies: method annotation takes precedence. For example one can deny access to all and grant access selectively to only couple methods.
 
 ```java
 @Remote

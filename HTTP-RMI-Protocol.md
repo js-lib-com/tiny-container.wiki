@@ -1,6 +1,4 @@
-HTTP-RMI - Hyper Text Remote Invocation, is a remote method invocation protocol using HTTP as transport. 
-
-HTTP-RMI has the same grammar as HTTP but with slightly different semantic:
+HTTP-RMI - Hyper Text Remote Invocation, is a remote method invocation protocol using HTTP as transport. HTTP-RMI has the same grammar as HTTP but with slightly different semantic:
 - HTTP request method is not relevant,
 - request start line uses HTTP request URI for qualified method name,
 - request body always transport method invocation parameters, if any,

@@ -65,7 +65,7 @@ Content-Length: 61
 
 Message body contains remote method parameters list, ordered by position. It is caller responsibility to send parameters in the number and order required by remote method signature.
 
-`Content-Type` header is optional wit default to `application/octet-stream`. This way, a simplified HTTP-RMI request may look like:
+`Content-Type` header is optional wit default to `application/json`. This way, a simplified HTTP-RMI request may look like:
 
 ```http
 POST /app/com/server/Service/method.rmi HTTP/1.1

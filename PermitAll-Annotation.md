@@ -1,4 +1,4 @@
-The annotation `jakarta.annotation.security.PermitAll` is used on a managed class marked for remote access, see [Remote Annotation](Remote-Annotation). It allows remote access to denoted methods, i.e. the specified methods are unchecked.
+The annotation `jakarta.annotation.security.PermitAll` is used by [Web Services](Web-Services) on a managed class marked for remote access, see [Remote Annotation](Remote-Annotation). It allows remote access to denoted methods, i.e. the specified methods are unchecked.
 
 `@PermitAll` annotation can be applied to class level, in which case all managed class methods become remote accessible.
 
@@ -41,9 +41,9 @@ public class Service {
 If a remote managed class does not use any of `@DenyAll` or `@PermitAll` annotations container forbid remote access to all managed class methods.
 
 ## References
-- [REST Service](REST-Service)
-- [HTTP-RMI Service](HTTP-RMI-Service)
+- [Web Services](Web-Services)
 - [Remote Annotation](Remote-Annotation)
+- [RolesAllowed Service](RolesAllowed-Service)
 - [DenyAll Annotation](DenyAll-Annotation)
 - [Annotations](Annotations)
 

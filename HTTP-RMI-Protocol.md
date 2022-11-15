@@ -3,7 +3,7 @@ HTTP-RMI - Hyper Text Remote Invocation, is a remote method invocation protocol 
 - request start line uses HTTP request URI for qualified method name,
 - request body always transport method invocation parameters, if any,
 - response body always transport method invocation value, if any,
-- HTTP message without `Content-Type` header is considered `application/octet-stream` whereas HTTP-RMI consider it `application/json`. 
+- HTTP considers missing `Content-Type` header as `application/octet-stream` whereas HTTP-RMI consider it `application/json`. 
 
 From HTTP-RMI protocol perspective, HTTP request method is not relevant. This depart from REST concept that promote HTTP verbs to convey meaning about request.
 

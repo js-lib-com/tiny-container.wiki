@@ -34,7 +34,7 @@ response = response-start-line CRLF
            [ response-body ]
 
 response-start-line = VERSION SP status-code SP reason CRLF
-status-code = 200 | 400 | 401 | 403 | 404 | 500
+status-code = 200 | 204 | 400 | 401 | 403 | 404 | 500
 reason = < explanatory text - inherited from HTTP but not used in HTTP-RMI >
 
 response-header = [ content-type ]
@@ -79,6 +79,7 @@ Content-Length: 61
 ## HTTP-RMI Response
 HTTP-RMI response convey back to client information about overall method execution state and method return value, if any, encoded into response body. Current implementation recognizes next response status codes:
 - 200 - method executed successfully, body may contain method returned value encoded accordingly response `Content-Type`,
+- 204 - void method executed successfully; response body is missing since there is no returned value,
 - 400 - business constrain broken, body contains `com.jslib.rmi.BusinessException` instance encoded `application/json`,
 - 401 - not authorized,
 - 403 - server understood the request but actively refuses to process it; common cause may be Tomcat filtering by remote address,

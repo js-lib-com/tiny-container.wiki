@@ -46,3 +46,6 @@ A [provider](#Provider) with [scope](#Scope).
 
 ### Smart Clients
 Devices used to run the client part from client-server architecture. Client devices are not dumb anymore, for a decade or more now. There is no need to load presentation from server; load content and create presentation customized for device, on client.
+
+---
+Last updated 1/12/2022.

@@ -1,4 +1,4 @@
-REST access to business services based on JAX-RS annotations. This module implementations only a subset of the [JSR 370](https://jcp.org/en/jsr/detail?id=370) specification, but still useable in production. 
+REST service facilitates access to business services, based on JAX-RS annotations. This module implements only a subset of the [JSR 370](https://jcp.org/en/jsr/detail?id=370) specification, but still usable in production. 
 
 ## Request Routing
 

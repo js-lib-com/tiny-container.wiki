@@ -59,10 +59,10 @@ Because of dynamically typed scripting languages HTTP does not transport paramet
 Below is a sample HTTP-RMI request, as serialized on the wire. The target method is `js.bbnet.hub.PushNotificationService#push` and it has a single argument, a notification instance. Class and method names are carried out by request URI whereas parameter is serialized JSON into request body. Please note that even if a single parameter it is encoded as an array, the actual parameters list. In this sample, application context is `app`.
 
 ```http
-POST /app/js/bbnet/hub/PushNotificationService/push.rmi HTTP/1.1CRLF
-Content-Type: application/jsonCRLF
-Content-Length: 61CRLF
-CRLF
+POST /app/js/bbnet/hub/PushNotificationService/push.rmi HTTP/1.1
+Content-Type: application/json
+Content-Length: 61
+
 [{"id":1,"title":"Intelihouse","text":"Kitchen smoke sensor."}]
 ```
 
@@ -71,18 +71,18 @@ Message body contains remote method parameters list, ordered by position. It is 
 HTTP specifications does not mandate <code>Content-Type</code> header, server logic being required to consider it as `application/octet-stream`. HTTP-RMI server implementation departs a little and consider `application/json` as default, in the case content type is not supplied. This way, a simplified HTTP-RMI request may look like:
 
 ```http
- POST /app/js/bbnet/hub/PushNotificationService/push.rmi HTTP/1.1CRLF
- Content-Length: 61CRLF
- CRLF
- [{"id":1,"title":"Intelihouse","text":"Kitchen smoke sensor."}]
+POST /app/js/bbnet/hub/PushNotificationService/push.rmi HTTP/1.1
+Content-Length: 61
+
+[{"id":1,"title":"Intelihouse","text":"Kitchen smoke sensor."}]
 ```
 
 ## HTTP-RMI for Remote Method with no Formal Parameters.
 HTTP specs does not mandate `Content-Length` header if there is no message body. Considering this, if the remote method about to be invoked has no formal parameters HTTP-RMI request is reduced to:
 
 ```http
- POST /app/js/bbnet/hub/PushNotificationService/reset.rmi HTTP/1.1CRLF
- CRLF
+POST /app/js/bbnet/hub/PushNotificationService/reset.rmi HTTP/1.1
+
 ```
 
 ## HTTP-RMI Response
@@ -100,50 +100,50 @@ Response `Content-Type` header should be set to reflect used encoding. As with r
 Method return value, in current implementation, can be sent using JSON or octet-stream encoding. Response status code is 200, successful execution. For streams `Content-Length` can miss in which case `Transfer-Encoding` is `chunked`.
 
 ```http
- HTTP/1.1 200CRLF
- Content-Type: application/jsonCRLF
- Content-Length: 44CRLF
- CRLF
- {"id":1,"firstName":"John","lastName":"Doe"}
+HTTP/1.1 200
+Content-Type: application/json
+Content-Length: 44
+
+{"id":1,"firstName":"John","lastName":"Doe"}
 ```
 
 ```http
- HTTP/1.1 200CRLF
- Content-Type: application/octet-streamCRLF
- Content-Length: 78CRLF
- CRLF
- <stream of bytes>
+HTTP/1.1 200
+Content-Type: application/octet-stream
+Content-Length: 78
+
+<stream of bytes>
 ```
 
 ## HTTP-RMI Response for Exception
 If method execution fails `js.tiny.container.net.HttpRmiServlet` creates an exception transport instance, see `js.rmi.RemoteException`, and initialize it with target exception class name and message. Then sent it back to client using JSON encoding and response status code 500, server internal error.
 
 ```http
- HTTP/1.1 500CRLF
- Content-Type: application/jsonCRLF
- Content-Length: 70CRLF
- CRLF
- {"cause":"js.db.PersistenceException","message":"Connection timeout."}
+HTTP/1.1 500
+Content-Type: application/json
+Content-Length: 70
+
+{"cause":"js.db.PersistenceException","message":"Connection timeout."}
 ```
 
 ## Void HTTP-RMI Response
 HTTP-RMI response for void methods has no `Content-Type` but `Content-Length` should be 0 and of course response body should be empty. HTTP specs does not strictly require `Content-Length` response header; if is missing client should read till server closes the connection. In order to help client implementation HTTP-RMI requires `Content-Length` response header even for void return values. Finally, response status code is 200 since it is a successful invocation.
 
 ```http
- HTTP/1.1 200CRLF
- Content-Length: 0CRLF
- CRLF
+HTTP/1.1 200
+Content-Length: 0
+
 ```
 
 ## NULL HTTP-RMI Response
 NULL return value is always send back using JSON encoding and 200 response status code because it is a valid execution.
 
 ```http
- HTTP/1.1 200CRLF
- Content-Type: application/jsonCRLF
- Content-Length: 4CRLF
- CRLF
- null
+HTTP/1.1 200
+Content-Type: application/json
+Content-Length: 4
+
+null
 ```
 
 ## HTTP-RMI Client

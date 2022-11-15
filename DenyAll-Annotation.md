@@ -1,4 +1,4 @@
-The annotation `jakarta.annotation.security.DenyAll` is used on a managed class marked for remote access, see [Remote Annotation](Remote-Annotation). It 
+The annotation `jakarta.annotation.security.DenyAll` is used by [Security Service](Security-Service) on a managed class marked for remote access, see [Remote Annotation](Remote-Annotation). It 
 forbids access to denoted methods.
 
 `@DenyAll` annotation can be applied to class level, in which case all managed class methods become not accessible.
@@ -42,8 +42,7 @@ public class Service {
 If a remote managed class does not use any of `@DenyAll` or `@PermitAll` annotations container forbid remote access to all managed class methods.
 
 ## References
-- [REST Service](REST-Service)
-- [HTTP-RMI Service](HTTP-RMI-Service)
+- [Security Service](Security-Service)
 - [Remote Annotation](Remote-Annotation)
 - [PermitAll Annotation](PermitAll-Annotation)
 - [Annotations](Annotations)

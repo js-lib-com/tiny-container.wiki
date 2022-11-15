@@ -171,5 +171,6 @@ For REST servlet mapping we cannot use extension like `*.rmi` because REST proto
 - [CookieParam Annotation](CookieParam-Annotation)
 - [HeaderParam Annotation](HeaderParam-Annotation)
 - [MatrixParam Annotation](MatrixParam-Annotation)
+- [PathParam Annotation](PathParam-Annotation)
 - [QueryParam Annotation](QueryParam-Annotation)
 

@@ -13,6 +13,7 @@
   - [Business Code Portability](Business-Code-Portability)
   - [Injector](Container-Injector)
   - [Web Services](Web-Services)
+  - [HTTP-RMI Client](HTTP-RMI-Client)
   - [Embedded Container](Embedded-Container)
   - [Container Services](Container-Services)
   - [Annotations](Annotations)

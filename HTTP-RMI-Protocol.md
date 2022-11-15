@@ -100,7 +100,7 @@ Response `Content-Type` header should be set to reflect used encoding. As with r
 Method return value, in current implementation, can be sent using JSON or octet-stream encoding. Response status code is 200, successful execution. For streams `Content-Length` can miss in which case `Transfer-Encoding` is `chunked`.
 
 ```http
-HTTP/1.1 200
+HTTP/1.1 200 OK
 Content-Type: application/json
 Content-Length: 44
 
@@ -108,7 +108,7 @@ Content-Length: 44
 ```
 
 ```http
-HTTP/1.1 200
+HTTP/1.1 200 OK
 Content-Type: application/octet-stream
 Content-Length: 78
 
@@ -119,7 +119,7 @@ Content-Length: 78
 If method execution fails `js.tiny.container.net.HttpRmiServlet` creates an exception transport instance, see `js.rmi.RemoteException`, and initialize it with target exception class name and message. Then sent it back to client using JSON encoding and response status code 500, server internal error.
 
 ```http
-HTTP/1.1 500
+HTTP/1.1 500 Internal Server Error
 Content-Type: application/json
 Content-Length: 70
 
@@ -130,7 +130,7 @@ Content-Length: 70
 HTTP-RMI response for void methods has no `Content-Type` but `Content-Length` should be 0 and of course response body should be empty. HTTP specs does not strictly require `Content-Length` response header; if is missing client should read till server closes the connection. In order to help client implementation HTTP-RMI requires `Content-Length` response header even for void return values. Finally, response status code is 200 since it is a successful invocation.
 
 ```http
-HTTP/1.1 200
+HTTP/1.1 200 OK
 Content-Length: 0
 
 ```
@@ -139,7 +139,7 @@ Content-Length: 0
 NULL return value is always send back using JSON encoding and 200 response status code because it is a valid execution.
 
 ```http
-HTTP/1.1 200
+HTTP/1.1 200 OK
 Content-Type: application/json
 Content-Length: 4
 

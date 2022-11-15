@@ -59,11 +59,11 @@ Because of dynamically typed scripting languages HTTP does not transport paramet
 Below is a sample HTTP-RMI request, as serialized on the wire. The target method is `js.bbnet.hub.PushNotificationService#push` and it has a single argument, a notification instance. Class and method names are carried out by request URI whereas parameter is serialized JSON into request body. Please note that even if a single parameter it is encoded as an array, the actual parameters list. In this sample, application context is `app`.
 
 ```http
- POST /app/js/bbnet/hub/PushNotificationService/push.rmi HTTP/1.1
- Content-Type: application/json
- Content-Length: 61
- 
- [{"id":1,"title":"Intelihouse","text":"Kitchen smoke sensor."}]
+POST /app/js/bbnet/hub/PushNotificationService/push.rmi HTTP/1.1CRLF
+Content-Type: application/jsonCRLF
+Content-Length: 61CRLF
+CRLF
+[{"id":1,"title":"Intelihouse","text":"Kitchen smoke sensor."}]
 ```
 
 Message body contains remote method parameters list, ordered by position. It is caller responsibility to send parameters in the number and order required by remote method signature.

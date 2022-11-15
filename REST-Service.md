@@ -1,6 +1,7 @@
 REST service facilitates access to business services, based on JAX-RS annotations. This module implements only a subset of the [JSR 370](https://jcp.org/en/jsr/detail?id=370) specification, but still usable in production. 
 
 ## Request Routing
+REST service exposes application services declared as remotely accessible with [@Remote](Remote-Annotation) annotation.
 
 ## Path Parameters
 Most common way to send parameters are via request path variables. Request path is declared on resource method using [@Path](Path-Annotation) annotation and a variable has a name declared inside brackets. Variable name should match parameter name declared with [@PathParam](PathParam-Annotation) annotation.

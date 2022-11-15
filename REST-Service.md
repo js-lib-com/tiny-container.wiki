@@ -1,4 +1,4 @@
-REST service facilitates access to business services, based on JAX-RS annotations. This module implements only a subset of the [JSR 370](https://jcp.org/en/jsr/detail?id=370) specification, but still usable in production. 
+REST service facilitates access to application services, based on JAX-RS annotations. This module implements only a subset of the [JSR 370](https://jcp.org/en/jsr/detail?id=370) specification, but still usable in production. 
 
 Container REST service uses `com.jslib.container.rest.RestServlet` to expose application services, declared remote accessible with [@Remote](Remote-Annotation) annotation. In REST parlance a managed class is a _resource class_ and its managed methods are known as _resource methods_.
 

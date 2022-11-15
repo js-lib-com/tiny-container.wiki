@@ -86,7 +86,7 @@ HTTP-RMI response convey back to client information about overall method executi
 - 404 - resource not found may occur if front end HTTP server is not configured correctly or trying to use incorrect protocol, e.g. attempt to access securely a public method,
 - 500 - execution fail, body contains `com.jslib.rmi.RemoteException` instance encoded `application/json`.
 
-Response `Content-Type` header should be set to reflect used encoding. As with request, current implementation uses `application/json` and `application/octet-stream`. If response content type is `application/json` HTTP-RMI does not use `Transfer-Encoding`, specifically does not support chunked transfer, so always include `Content-Length`.
+Response `Content-Type` header should be set to reflect used encoding. If response content type is `application/json` HTTP-RMI does not use `Transfer-Encoding`, specifically does not support chunked transfer, so always include `Content-Length`.
 
 ## Valid Return Value
 Method return value, in current implementation, can be sent using JSON or octet-stream encoding. Response status code is 200, successful execution. For streams `Content-Length` can miss in which case `Transfer-Encoding` is `chunked`.
@@ -119,10 +119,10 @@ Content-Length: 70
 ```
 
 ## Void Response
-HTTP-RMI response for void methods has no `Content-Type` but `Content-Length` should be 0 and of course response body should be empty. HTTP specs does not strictly require `Content-Length` response header; if is missing client should read till server closes the connection. In order to help client implementation HTTP-RMI requires `Content-Length` response header even for void return values. Finally, response status code is 200 since it is a successful invocation.
+HTTP-RMI response for void methods has no `Content-Type` but `Content-Length` should be 0 and of course response body should be empty. HTTP specs does not strictly require `Content-Length` response header; if is missing client should read till server closes the connection. In order to help client implementation HTTP-RMI requires `Content-Length` response header even it is zero.
 
 ```http
-HTTP/1.1 200 OK
+HTTP/1.1 204 OK
 Content-Length: 0
 
 ```

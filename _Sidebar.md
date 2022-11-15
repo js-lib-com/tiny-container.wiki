@@ -1,13 +1,5 @@
 - [Home](Home)
 
-- [Sample Projects](Sample-Projects)
-  - [Console Application](Console-Application-Sample)
-  - [HTTP-RMI Service](HTTP-RMI-Service-Sample)
-  - [REST Service](REST-Service-Sample)
-  - [Time Scheduler](Time-Scheduler-Sample)
-  - [Relational Database](Relational-Database-Sample)
-  - [EJB Remote Invocation](EJB-Remote-Invocation-Sample)
-
 - [User's Guide](User-Guide)
   - [Overview](Container-Overview)
   - [Business Code Portability](Business-Code-Portability)
@@ -21,18 +13,6 @@
   - [Exceptions](Container-Exceptions)
   - [Third Party Libraries](Third-Party-Libraries)
 
-- [Extensions](Extensions)
-  - [SPI](SPI-Module)
-  - [Custom Service](Custom-Service)
-  - [Connector](Extension-Connector)
-
-- [Implementation Details](Implementation-Details)
-  - [Container Architecture](Container-Architecture)
-  - [Managed Class](Managed-Class)
-  - [Managed Method](Managed-Method)
-  - [Container Life Cycle](Container-Life-Cycle)
-  - [HTTP-RMI Protocol](HTTP-RMI-Protocol)
-  - [HTTP-RMI Client](HTTP-RMI-Client)
-  - [Server-Sent Events Protocol](Server-Sent-Events-Protocol)
-
 - [Glossary](Glossary)
+
+- [On Working](On-Working)

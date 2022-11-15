@@ -210,4 +210,3 @@ Note that this solution is subject to same origin constrain and is usable with s
 ```
 
 ---
-Last updated 1/16/2022.

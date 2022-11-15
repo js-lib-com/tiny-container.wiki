@@ -53,25 +53,25 @@ CRLF = "\r\n"
 Because of dynamically typed languages, HTTP-RMI does not transport parameter types and because compiled languages does not preserve parameters name into binary, protocol is neither able to transport parameters name. For these reasons HTTP-RMI transport parameters ordered by position.
 
 ## HTTP-RMI Request
-Below is a sample HTTP-RMI request, as serialized on the wire. The target method is `js.bbnet.hub.PushNotificationService#push` and it has a single argument, a notification instance. Class and method names are carried out by request URI whereas parameter is serialized JSON into request body. Please note that even if a single parameter it is encoded as an array, the actual parameters list. In this sample, application context is `app`.
+Below is a sample HTTP-RMI request, as serialized on the wire. The target method is `com.server.Service#method` and it has a single argument, a notification instance. Class and method names are carried out by request URI whereas parameter is serialized JSON into request body. Please note that even if a single parameter it is encoded as an array, the actual method parameters list. In this sample, application context is `app`.
 
 ```http
-POST /app/js/bbnet/hub/PushNotificationService/push.rmi HTTP/1.1
+POST /app/com/server/Service/method.rmi HTTP/1.1
 Content-Type: application/json
 Content-Length: 61
 
-[{"id":1,"title":"Intelihouse","text":"Kitchen smoke sensor."}]
+[{"id":1,"title":"InteliHouse","text":"Kitchen smoke sensor."}]
 ```
 
 Message body contains remote method parameters list, ordered by position. It is caller responsibility to send parameters in the number and order required by remote method signature.
 
-HTTP specifications does not mandate <code>Content-Type</code> header, server logic being required to consider it as `application/octet-stream`. HTTP-RMI server implementation departs a little and consider `application/json` as default, in the case content type is not supplied. This way, a simplified HTTP-RMI request may look like:
+`Content-Type` header is optional wit default to `application/octet-stream`. This way, a simplified HTTP-RMI request may look like:
 
 ```http
-POST /app/js/bbnet/hub/PushNotificationService/push.rmi HTTP/1.1
+POST /app/com/server/Service/method.rmi HTTP/1.1
 Content-Length: 61
 
-[{"id":1,"title":"Intelihouse","text":"Kitchen smoke sensor."}]
+[{"id":1,"title":"InteliHouse","text":"Kitchen smoke sensor."}]
 ```
 
 ## HTTP-RMI Response

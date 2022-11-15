@@ -2,8 +2,8 @@ Specifies the list of security roles permitted to access method(s) in an applica
 
 ```java
 @Remote
-@DenyAll
-public class Service {
+@RolesAllowed("admin")
+public class AdminService {
 	public void process() { }
 }
 ```

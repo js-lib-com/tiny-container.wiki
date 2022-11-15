@@ -44,6 +44,7 @@ If a remote managed class does not use any of `@DenyAll` or `@PermitAll` annotat
 ## References
 - [Security Service](Security-Service)
 - [Remote Annotation](Remote-Annotation)
+- [RolesAllowed Annotation](RolesAllowed-Annotation)
 - [PermitAll Annotation](PermitAll-Annotation)
 - [Annotations](Annotations)
 

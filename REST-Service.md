@@ -3,7 +3,7 @@ REST service facilitates access to business services, based on JAX-RS annotation
 ## Request Routing
 REST service exposes application services declared as remotely accessible with [@Remote](Remote-Annotation) annotation. Once application service remotely accessible we can define requests routing. declare resource method mapping.
 
-Requests mapping is created declaratively using mandatory [@Path](Path-Annotation) annotation, and optional [@PathParam](PathParam-Annotation).
+Requests mapping is created declaratively using mandatory [@Path](Path-Annotation) annotation, and optional [@PathParam](PathParam-Annotation) - in which case method may contain request path variables.
 
 ```java
 @Remote

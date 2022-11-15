@@ -1,6 +1,4 @@
-
-## HTTP-RMI Client
-This section describe HTTP-RMI usage from client point of view. Here are covered only Java and JavaScript languages, but based on principles described here and on `HTTP-RMI Protocol Description` section porting to other languages should be reasonable easy.
+This article describe HTTP-RMI usage from client point of view. Here are covered only Java and JavaScript languages, but based on principles described here and on `HTTP-RMI Protocol Description` section porting to other languages should be reasonable easy.
 
 ## HTTP-RMI Java Client
 Here is described a HTTP-RMI client running in a web application powered by j(s)-lib Server library. This is the most likely to be used scenario when client is written in Java language.

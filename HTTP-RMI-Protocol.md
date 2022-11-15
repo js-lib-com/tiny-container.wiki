@@ -1,15 +1,11 @@
-This document describe remote method invocation using HTTP for transport. Using HTTP for transport is a natural choice. HTTP is a lingua franca; it passes through firewalls and proxies and is hard to imagine a network that does not allow this protocol to go out.
+HTTP-RMI - Hyper Text Remote Invocation, is a remote method invocation protocol using HTTP as transport. 
 
-## HTTP-RMI, Hyper Text Remote Invocation Protocol
-HTTP-RMI is a remote method invocation protocol using HTTP as transport. This package provides server side incoming requests handler; usually a HTTP-RMI request uses _rmi_ extension. HTTP-RMI can be used to connect JavaScript client logic via AJAX requests. Also using this library one can connect two Java processes via the same HTTP-RMI protocol. Anyway, because it is a text protocol ending points language is not really relevant.
+HTTP-RMI has the same grammar as HTTP but with slightly different semantic:
+- HTTP request method is not relevant,
+- request start line uses HTTP request URI for qualified method name,
+- HTTP message without `Content-Type` header is considered `application/octet-stream` whereas HTTP-RMI consider it `application/json`. 
 
-It uses `requestURI` to convey class and method names and HTTP message body for method parameters and returned value. Current implementation supports both objects and bytes streams for both parameters and returned value. Objects are always encoded _application/json_ and streams _application/octet-stream_.
-
-From protocol specification perspective HTTP request method is not relevant but current server implementation uses `POST` if there is content to send and `GET` otherwise. This depart from REST concept that promote HTTP verbs to convey meaning about request. To conclude, here is HTTP-RMI protocol 
-description.
-
-## HTTP-RMI Protocol Description
-HTTP-RMI has the same grammar as HTTP but with a syntax constrain and slightly different semantic. The constrain is on request start line that uses HTTP request URI for qualified method name. One semantic difference is that HTTP message without <code>Content-Type</code> header is considered `application/octet-stream` whereas HTTP-RMI consider it `application/json`. Another semantic difference is on HTTP-RMI response status code, see `HTTP-RMI Response` section below. Please note that a message may contain additional headers required by HTTP itself like `Host` used for Apache virtual host.
+From HTTP-RMI protocol perspective HTTP request method is not relevant but current server implementation uses `POST` if there is content to send and `GET` otherwise. This depart from REST concept that promote HTTP verbs to convey meaning about request.
 
 ```bnf
 http-rmi-message = request | response
@@ -19,7 +15,7 @@ request = request-start-line CRLF
           CRLF
           [ request-body ]
          
-request-start-line = "POST" SP [ "/" context ] "/" class-name "/" method-name "." extension SP VER
+request-start-line = HTTP-METHOD SP [ "/" context ] "/" class-name "/" method-name "." extension SP VERSION
 context = < application context name >
 class-name = < qualified class name using / instead of . >
 method-name = < method name >
@@ -37,7 +33,7 @@ response = response-start-line CRLF
            CRLF
            [ response-body ]
 
-response-start-line = VER SP status-code SP reason CRLF
+response-start-line = VERSION SP status-code SP reason CRLF
 status-code = 200 | 400 | 401 | 403 | 404 | 500
 reason = < explanatory text - inherited from HTTP but not used in HTTP-RMI >
 
@@ -48,12 +44,13 @@ content-length = < content length >
                  
 response-body = < return value encoded accordingly content type header >
 
-VER = "HTTP/1.1"
+VERSION = "HTTP/1.1"
+HTTP-METHOD = < any HTTP method; not relevant for HTTP-RMI protocol >
 SP = " "
 CRLF = "\r\n"
 ```
 
-Because of dynamically typed scripting languages HTTP does not transport parameter types and because compiled languages does not preserve parameter names into the binary, protocol is not able to transport parameter name. For these reasons HTTP-RMI transport parameters ordered by position and instance data only. It is caller responsibility to ensure that parameters order and type are correct.
+Because of dynamically typed languages, HTTP does not transport parameter types and because compiled languages does not preserve parameter names into the binary, protocol is not able to transport parameter name. For these reasons HTTP-RMI transport parameters ordered by position. It is caller responsibility to ensure that parameters order and type are correct.
 
 ## HTTP-RMI Request
 Below is a sample HTTP-RMI request, as serialized on the wire. The target method is `js.bbnet.hub.PushNotificationService#push` and it has a single argument, a notification instance. Class and method names are carried out by request URI whereas parameter is serialized JSON into request body. Please note that even if a single parameter it is encoded as an array, the actual parameters list. In this sample, application context is `app`.

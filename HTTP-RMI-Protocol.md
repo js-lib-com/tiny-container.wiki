@@ -79,11 +79,11 @@ Content-Length: 61
 ## HTTP-RMI Response
 HTTP-RMI response convey back to client information about overall method execution state and method return value, if any, encoded into response body. Current implementation recognizes next response status codes:
 - 200 - method executed successfully, body may contain method returned value encoded accordingly response `Content-Type`,
-- 400 - business constrain broken, body contains `js.rmi.BusinessException` instance encoded `application/json`,
+- 400 - business constrain broken, body contains `com.jslib.rmi.BusinessException` instance encoded `application/json`,
 - 401 - not authorized,
 - 403 - server understood the request but actively refuses to process it; common cause may be Tomcat filtering by remote address,
 - 404 - resource not found may occur if front end HTTP server is not configured correctly or trying to use incorrect protocol, e.g. attempt to access securely a public method,
-- 500 - execution fail, body contains `js.rmi.RemoteException` instance encoded `application/json`.
+- 500 - execution fail, body contains `com.jslib.rmi.RemoteException` instance encoded `application/json`.
 
 Response `Content-Type` header should be set to reflect used encoding. As with request, current implementation uses `application/json` and `application/octet-stream`. If response content type is `application/json` HTTP-RMI does not use `Transfer-Encoding`, specifically does not support chunked transfer, so always include `Content-Length`.
 

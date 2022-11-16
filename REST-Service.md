@@ -8,19 +8,11 @@ At client level a resource method is uniquely identified by HTTP method, aka HTT
 - request URL path is declared with [@Path](Path-Annotation) annotation,
 - if request URL path has variables, declare resource method parameters mapping with [@PathParam](PathParam-Annotation) annotation.
 
-Requests mapping is created declaratively using mandatory [@Path](Path-Annotation) annotation, and optional [@PathParam](PathParam-Annotation) - in which case resource method path may contain request path variables.
-
-Annotation javax.ws.rs.Path is used by [REST Service](https://github.com/js-lib-com/tiny-container/wiki/REST-Service) to declare URL path for resource methods. @Path annotation works closely with [PathParam](https://github.com/js-lib-com/tiny-container/wiki/PathParam-Annotations) annotation to declare URI template parameters - paths that contain variables.
-
-@Path annotation can be declared on service classes and / or resource methods. If both are declared, they are concatenated with service path first. @Path annotation value is a list of one or more path segments; path separator is always slash (/) and leading separator is optional. If path value is only path separator @Path annotation is ignored.
-
-Only @Path annotation from resource methods can have path variables and only if @PathParam is present. For the other types of parameter annotations, path variables are not supported.
-
 ```java
 @Remote
 @Path("/service")
 public class Service {
-	@POST
+	@HttpMethod("POST")
 	@Path("/hello/{name}/{age}")
 	public String hello(@PathParam("name") String name, @PathParam("age") int age) {
 	}

@@ -23,6 +23,8 @@ To invoke above resource method use an URL like this: `http://server.com/rest/se
 
 Path variable should be type compatible with bound resource method parameter. If path variable cannot be converted to resource method parameter type, it is considered not matching resource method signature and REST service responds with `404 Not Found`.
 
+There are multiple ways to map resource method parameters but only `@PathParam` supports URL path variables.
+
 ## Path Parameters
 Most common way to send parameters are via request path variables. Request path is declared on resource method using [@Path](Path-Annotation) annotation and a variable has a name declared inside brackets. Variable name should match parameter name declared with [@PathParam](PathParam-Annotation) annotation.
 

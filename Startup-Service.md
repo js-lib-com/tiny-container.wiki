@@ -36,4 +36,3 @@ Startup service is built-in and runtime dependencies are resolved by container c
 - [Startup Annotation](Startup-Annotation)
 
 ---
-Last updated 1/12/2022.

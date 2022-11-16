@@ -92,9 +92,9 @@ Context Parameter service is provided by `tiny-context-param` module and need to
 </dependency>
 ```
 
-## Related Annotations:
-| Annotation | Description |
-|------------|-------------|
-| [@ContextParam](ContextParam-Annotation) | Mark fields to be initialized from runtime context parameter. Both static and instance fields can be initialized from context. |
+## References
+- [Container Services](Container-Services)
+- [ContextParam Annotation](ContextParam-Annotation)
 
+---
 Last updated 1/12/2022.

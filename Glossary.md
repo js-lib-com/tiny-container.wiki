@@ -21,9 +21,6 @@ Interface class is a class used to identify both [managed classes](#Managed-Clas
 ### Managed Class
 Class managed by container.
 
-### Net Class
-Managed class annotated as @Remote.
-
 ### Managed Method
 Method belonging to a managed class.
 

@@ -107,7 +107,7 @@ public class Service {
 ```
 Above asynchronous method will throw `jakarta.enterprise.context.ContextNotActiveException` on runtime because of attempting to access HTTP session outside HTTP request thread.
 
-## Exceptions
+## Container Exceptions
 Tiny Container enforces Jakarta EE specification constrains and throws [Service Configuration Exception](Container-Exceptions#Service-Configuration-Exception) on container start, if:
 - a static method is marked asynchronous,
 - void method throws checked exception,

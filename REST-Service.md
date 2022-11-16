@@ -30,10 +30,10 @@ There are multiple ways to map resource method parameters but only `@PathParam` 
 |-----------------|-------------|
 | 200 OK          | Resource method executed successfully and there is value returned. |
 | 204 No Content  | Void resource method executed successfully. |
-| 400 Bad Request | |
-| 401 Unauthorized | |
-| 404 Not Found   | Request path does not map to any resource method or path variables cannot be converted to type required by resource method signature. |
-| 500 Internal Server Error | |
+| 400 Bad Request | Resource method parameters are missing or cannot be converted to types required by resource method signature. |
+| 401 Unauthorized | Security constraint does not allow access to user from current request. |
+| 404 Not Found   | Request path does not map to any resource method or request path variables cannot be converted to types required by resource method signature. |
+| 500 Internal Server Error | Exception on resource method execution. |
   
 ## Path Parameters
 Most common way to send parameters are via request path variables. Request path is declared on resource method using [@Path](Path-Annotation) annotation and a variable has a name declared inside brackets. Variable name should match parameter name declared with [@PathParam](PathParam-Annotation) annotation.

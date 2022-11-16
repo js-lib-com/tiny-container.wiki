@@ -31,6 +31,7 @@ There are multiple ways to map resource method parameters but only `@PathParam` 
 | 200 OK          | Resource method executed successfully and there is value returned. |
 | 204 No Content  | Void resource method executed successfully. |
 | 400 Bad Request | |
+| 401 Unauthorized | |
 | 404 Not Found   | |
   
 ## Path Parameters

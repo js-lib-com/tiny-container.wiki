@@ -24,6 +24,7 @@ Here are couple schedule samples.
 | Expression | Description |
 |------------|-------------|
 | @Schedule() | Every day at midnight. |
+| @Schedule(hour = "4") | Every day at four a clock. |
 | @Schedule(hour = "\*", minute = "\*/2") | Every two minutes. |
 | @Schedule(hour = "\*", minute = "\*", second="\*/20") | Every twenty seconds. |
 | @Schedule(hour = "\*", minute = "\*", second="20,40") | Same as above but using list. |

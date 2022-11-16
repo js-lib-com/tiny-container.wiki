@@ -28,10 +28,9 @@ public class Application {
 ## Project Integration
 Startup service is built-in and runtime dependencies are resolved by container core. Compile dependencies are resolved by [j(s) EE API](https://github.com/js-lib-com/api/wiki/EE-API) library that is also included by container core.
 
-## Related Annotations:
-| Annotation | Description |
-|------------|-------------|
-| [@ApplicationScoped](ApplicationScoped-Annotation) | Application scoped instances are bound to application life cycle; they are created on the fly then cached and reused as long the application is active. |
-| [@Priority](Priority-Annotation) | The @Priority annotation can be applied to classes or parameters to indicate in what order they should be used. |
-| [@Schedule](Schedule-Annotation) | Schedule a timer for automatic creation with a timeout schedule based on a cron-like time expression. |
-| [@Startup](Startup-Annotation) | Mark a singleton bean for eager initialization during the application startup sequence. |
+## References
+- [Container Services](Container-Services)
+- [ApplicationScoped](ApplicationScoped-Annotation)
+- [Priority](Priority-Annotation)
+- [Schedule](Schedule-Annotation)
+- [Startup](Startup-Annotation)

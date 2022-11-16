@@ -25,6 +25,14 @@ Path variable should be type compatible with bound resource method parameter. If
 
 There are multiple ways to map resource method parameters but only `@PathParam` supports URL path variables.
 
+## Response Status
+| Status Code     | Description |
+|-----------------|-------------|
+| 200 OK          | Resource method executed successfully and there is value returned. |
+| 204 No Content  | Void resource method executed successfully. |
+| 400 Bad Request | |
+| 404 Not Found   | |
+  
 ## Path Parameters
 Most common way to send parameters are via request path variables. Request path is declared on resource method using [@Path](Path-Annotation) annotation and a variable has a name declared inside brackets. Variable name should match parameter name declared with [@PathParam](PathParam-Annotation) annotation.
 

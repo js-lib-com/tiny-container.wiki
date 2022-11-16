@@ -6,7 +6,7 @@ Container REST service uses `com.jslib.container.rest.RestServlet` to expose app
 At client level a resource method is uniquely identified by HTTP method, aka HTTP verb, and the request URL path; this is REST core concept. JAX-RS uses annotations to declare requests to resource mappings: 
 - HTTP method is declared using [@HttpMethod](HttpMethod-Annotation) and related annotations,
 - request URL path is declared with [@Path](Path-Annotation) annotation,
-- if request URL path has variables, declare resource method parameters with [@PathParam](PathParam-Annotation) annotation.
+- if request URL path has variables, declare resource method parameters mapping with [@PathParam](PathParam-Annotation) annotation.
 
 Requests mapping is created declaratively using mandatory [@Path](Path-Annotation) annotation, and optional [@PathParam](PathParam-Annotation) - in which case resource method path may contain request path variables.
 

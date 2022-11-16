@@ -30,7 +30,10 @@ Startup service is built-in and runtime dependencies are resolved by container c
 
 ## References
 - [Container Services](Container-Services)
-- [ApplicationScoped](ApplicationScoped-Annotation)
-- [Priority](Priority-Annotation)
-- [Schedule](Schedule-Annotation)
-- [Startup](Startup-Annotation)
+- [ApplicationScoped Annotation](ApplicationScoped-Annotation)
+- [Priority Annotation](Priority-Annotation)
+- [Schedule Annotation](Schedule-Annotation)
+- [Startup Annotation](Startup-Annotation)
+
+---
+Last updated 1/12/2022.

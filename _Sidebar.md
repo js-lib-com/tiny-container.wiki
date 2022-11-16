@@ -1,8 +1,8 @@
 - [Home](Home)
+- [Overview](Container-Overview)
+- [Business Code Portability](Business-Code-Portability)
 
 - [User's Guide](User-Guide)
-  - [Overview](Container-Overview)
-  - [Business Code Portability](Business-Code-Portability)
   - [Injector](Container-Injector)
   - [Embedded Container](Embedded-Container)
   - [Container Services](Container-Services)

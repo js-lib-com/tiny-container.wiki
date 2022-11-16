@@ -36,10 +36,10 @@ Instance of a managed class, created by container as opposite by new operator.
 A [provider](#Provider) without [scope](#Scope). Provisioning provider always create new instances.
 
 ### Scope
-Into [injector](#Injector) context a scope is an instance life span. A scoped instance is created once and reused provided the instance is retrieved while program flow is in defined scope.
+Into [injector](#Injector) context a scope is an instance life span. A scoped instance is created once and reused, provided the instance is retrieved while program flow is in defined scope.
 
 ### Scoped Provider
-A [provider](#Provider) with [scope](#Scope).
+A [provider](#Provider) with [scope](#Scope). Instances created by scoped providers have life cycle and both [@PostConstruct](PostConstruct-Annotation) and [@PreDestroy](PreDestroy-Annotation) handlers are executed.
 
 ### Smart Clients
 Devices used to run the client part from client-server architecture. Client devices are not dumb anymore, for a decade or more now. There is no need to load presentation from server; load content and create presentation customized for device, on client.

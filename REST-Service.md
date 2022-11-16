@@ -165,6 +165,8 @@ REST service is provided by `tiny-rest` module that need to be included into pro
 </dependency>
 ```
 
+REST service depends on [tiny-servlet](Servlet-Service) module, that is included automatically in dependencies list.
+
 ## Deployment Descriptor
 REST requests must be routed to `com.jslib.container.rest.RestServlet` servlet. For this we need to declare the REST servlet on application deployment descriptor, `web.xml`. 
 

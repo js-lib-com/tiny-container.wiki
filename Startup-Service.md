@@ -6,8 +6,6 @@ By default, managed instances are created by container injector lazily, on the f
 @ApplicationScoped
 @Startup
 public class Service {
-	@Schedule(minute = "*/10", hour = "8-18", dayOfWeek = "Mon-Fri")
-	private void timer() {}
 }
 ```
 
@@ -22,6 +20,18 @@ Application global state
 @Priority(0)
 public class Application {
 	// global state
+}
+```
+
+## Timer Methods
+Managed class that declare timer method(s) must be marked for eager instantiation; otherwise timer method is not started, less if managed class happens to be referenced in other managed classes that are somehow instantiated.
+
+```java
+@ApplicationScoped
+@Startup
+public class Service {
+	@Schedule()
+	private void midnightTimer() {}
 }
 ```
 

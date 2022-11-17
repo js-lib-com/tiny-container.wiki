@@ -32,30 +32,6 @@ public class Service {
 }
 ```
 
-## Instance Initialization
-When a managed class uses context parameters injection, its constructor cannot complete instance state initialization. This is because field injection occurs `after` instance construction.
-
-The workaround is to finalize instance initialization on [@PostConstruct](PostConstruct-Annotation) life cycle callback.
- 
-```java
-@ApplicationScoped
-public class Service {
-	@ContextParam(name = "service.name")
-	private String name;
-
-	public Service() {
-		// name is null
-	}
-
-	@PostConstruct
-	private void postConstruct() {
-		// name is initialized and can be used
-	}
-}
-```
-
-See [good practice](Context-Parameter-Service#good-practice) alternative.
-
 ## Exceptions
 Tiny Container throws [Service Configuration Exception](Container-Exceptions#Service-Configuration-Exception) on container start if use `@ContextParam` annotation on a final field. 
 

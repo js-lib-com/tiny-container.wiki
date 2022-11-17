@@ -3,12 +3,14 @@ Annotation `jakarta.annotation.Resource` is used to inject resources into instan
 `@Resource` annotation can be used to inject both resource adapters and simple environment entries.
 
 ```java
+package com.jslib;
+
 public class Service {
 	@Resource(name = "jdbc/database")
 	private DataSource dataSource;
 
-	@Resource(name = "service.name")
-	private String name;
+	@Resource
+	private String host;
 }
 ```
 
@@ -16,7 +18,7 @@ Remember that a resource is a service external to container for which there is a
 
 `@Resource` annotation has two means to retrieve objects from JNDI: `lookup` and `name`. Not very sure but `lookup` seems to be used for global environment `java:global/env` and is not supported by current implementation.
 
-Attribute `name` identifies objects from component relative environment, `java:comp/env`. If `@Resource` annotation has no attribute infer the name from class canonical name followed by field name, separated by slash ('/') - `${canonical-class-name}/${field-name}`.
+Attribute `name` identifies objects from component relative environment, `java:comp/env`. If `@Resource` annotation has no attribute infer the name from class canonical name followed by field name, separated by slash ('/') - `${canonical-class-name}/${field-name}`. In above example, inferred JNDI name for `host` field is `com.jslib.Service/host`.
 
 ## Instance Initialization
 When a managed class uses resource field injection, its constructor cannot complete instance state initialization. This is because resource field injection occurs `after` instance construction.

@@ -10,7 +10,7 @@ Almost all annotations are provided by Jakarta EE. There are couple of extension
 | [@Asynchronous](Asynchronous-Annotation) | Marker annotation to declare a business method as asynchronous. |
 | [@CookieParam](CookieParam-Annotation) | Bind a resource method parameter to a HTTP cookie value. |
 | [@Consumes](Consumes-Annotation) | Defines the media types that the methods of a resource class an accept. |
-| [@Context](Context-Annotation) |  |
+| [@Context](Context-Annotation) |  Inject JAX-RS SSE context information into a class field or method parameter. |
 | [@ContextParam](ContextParam-Annotation) | Mark fields to be initialized from runtime context parameter. |
 | [@DELETE](DELETE-Annotation) | Indicates that the annotated method responds to HTTP DELETE requests. |
 | [@DenyAll](DenyAll-Annotation) | Specifies that no security roles are allowed to invoke the specified method(s). |

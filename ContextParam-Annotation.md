@@ -54,6 +54,8 @@ public class Service {
 }
 ```
 
+See [good practice](Context-Parameter-Service#good-practice) alternative.
+
 ## Exceptions
 Tiny Container throws [Service Configuration Exception](Container-Exceptions#Service-Configuration-Exception) on container start if use `@ContextParam` annotation on a final field. 
 

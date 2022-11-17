@@ -55,6 +55,7 @@ Simple environment entries declaration depends on runtime implementation. As an 
 ```
 
 ## Project Integration
+Resource Injection service is provided by `tiny-resource` module and need to be included into project runtime dependencies. Compile dependencies are resolved by [j(s) EE API](https://github.com/js-lib-com/api/wiki/EE-API) library that is included by container core.
 
 ```xml
 <dependency>

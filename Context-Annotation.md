@@ -20,8 +20,12 @@ public class EventService {
 }
 ```
 
+## Warning
+Current container implementation does not supports method injection for `@Context` annotation.
+
 ## References
 - [REST SSE Service](REST-SSE-Service)
 - [Annotations](Annotations)
 
 ---
+Last updated 1/9/2022.

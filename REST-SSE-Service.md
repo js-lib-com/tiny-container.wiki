@@ -185,6 +185,9 @@ OutboundSseEvent event = sse.newEventBuilder()
 ## References
 - [Container Services](Container-Services)
 - [REST Service](REST-Service)
+- [ApplicationScoped Annotation](ApplicationScoped-Annotation)
+- [Remote Annotation](Remote-Annotation)
+- [Context Annotation](Context-Annotation)
 
 ---
 Last updated 1/9/2022.

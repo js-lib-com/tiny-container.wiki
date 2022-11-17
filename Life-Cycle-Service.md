@@ -97,6 +97,7 @@ In sample code, `Task` class has no scoped annotation and its binding does not d
 Life Cycle service is built-in and runtime dependencies are resolved by container core. Compile dependencies are resolved by [j(s) EE API](https://github.com/js-lib-com/api/wiki/EE-API) library that is also included by container core.
 
 ## References
+- [Container Services](Container-Services)
 - [ApplicationScoped Annotation](ApplicationScoped-Annotation)
 - [RequestScoped Annotation](RequestScoped-Annotation)
 - [SessionScoped Annotation](SessionScoped-Annotation)

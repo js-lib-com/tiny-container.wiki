@@ -77,6 +77,11 @@ public class Service {
 ```
 The same holds true also for simple environment entries injection. See [good practice](Context-Parameter-Service#good-practice) alternative; although discussion is for [context parameter](Context-Parameter-Service) service it is applicable also to resource injection.
 
+## Non Standard Alternative
+Resource Injection service observes EJB specification and does not inject simple environment entries into static fields. Also supported Java types are limited to primitive types and related boxing classes. 
+
+If business code portability is not an issue there is a non standard alternative, see [Context Parameter](Context-Parameter-Service) service.
+
 ## Project Integration
 Resource Injection service is provided by `tiny-resource` module and need to be included into project runtime dependencies. Compile dependencies are resolved by [j(s) EE API](https://github.com/js-lib-com/api/wiki/EE-API) library that is included by container core.
 

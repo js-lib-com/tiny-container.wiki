@@ -187,7 +187,12 @@ OutboundSseEvent event = sse.newEventBuilder()
 - [REST Service](REST-Service)
 - [ApplicationScoped Annotation](ApplicationScoped-Annotation)
 - [Remote Annotation](Remote-Annotation)
+- [Path Annotation](Path-Annotation)
 - [Context Annotation](Context-Annotation)
+- [HttpMethod Annotation](HttpMethod Annotation)
+- [Produces Annotation](Produces-Annotation)
+- [PostConstruct Annotation](PostConstruct-Annotation)
+- [PreDestroy Annotation](PreDestroy-Annotation)
 
 ---
 Last updated 1/9/2022.

@@ -8,26 +8,8 @@ Client obtain an event stream using a REST request to `subscribe` resource. Even
 Tiny Container SSE implementation supports only `application/json` media type. Anyway, when send outbound events the default media type is `MediaType#TEXT_PLAIN_TYPE` so, for portable code, builder should explicitly set it to `MediaType.APPLICATION_JSON_TYPE`.
 
 ```java
-import jakarta.annotation.PostConstruct;
-import jakarta.annotation.PreDestroy;
-import jakarta.ejb.Remote;
-import jakarta.ejb.Startup;
-import jakarta.enterprise.context.ApplicationScoped;
-import jakarta.ws.rs.GET;
-import jakarta.ws.rs.POST;
-import jakarta.ws.rs.Path;
-import jakarta.ws.rs.PathParam;
-import jakarta.ws.rs.Produces;
-import jakarta.ws.rs.core.Context;
-import jakarta.ws.rs.core.MediaType;
-import jakarta.ws.rs.sse.OutboundSseEvent;
-import jakarta.ws.rs.sse.Sse;
-import jakarta.ws.rs.sse.SseBroadcaster;
-import jakarta.ws.rs.sse.SseEventSink;
-
 @ApplicationScoped
 @Remote
-@PermitAll
 public class EventService {
 	private static final AtomicInteger eventID = new AtomicInteger();
 

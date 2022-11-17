@@ -30,9 +30,9 @@ There are multiple ways to map resource method parameters but only `@PathParam` 
 |-----------------|-------------|
 | 200 OK          | Resource method executed successfully and there is value returned. |
 | 204 No Content  | Void resource method executed successfully. |
-| 400 Bad Request | Resource method parameters are missing or cannot be converted to types required by resource method signature. |
+| 400 Bad Request | Resource method parameters are missing or cannot be converted to types required by resource method signature. See [parameters fail](#parameters-fail). |
 | 401 Unauthorized | Security constraint does not allow access to user from current request. |
-| 404 Not Found   | Request path does not map to any resource method or request path variables cannot be converted to types required by resource method signature. |
+| 404 Not Found   | Request path does not map to any resource method or request path variables cannot be converted to types required by resource method signature. See [parameters fail](#parameters-fail). |
 | 500 Internal Server Error | Exception on resource method execution. |
   
 ## Path Parameters

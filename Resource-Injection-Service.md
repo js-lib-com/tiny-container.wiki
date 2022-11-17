@@ -1,4 +1,6 @@
-JNDI resource injection on managed instance, both both resource adapters (aka connectors) and simple environment entries.
+Resource Injection service initializes instance, non final fields from runtime environment; both resource adapters and simple environment entries are supported.
+
+Environment configuration depends on specific runtime and allow application customization on the site.
 
 ## Resource Adapter
 Resources are external services, like databases and messages queues, for which container is able to provide adapters that can be used by business logic to communicate with resource. 

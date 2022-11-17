@@ -80,6 +80,9 @@ Tiny Container throws [Service Configuration Exception](Container-Exceptions#Ser
 
 Also throws [No Context Param Exception](Container-Exceptions#NoContextParamException) if a mandatory parameter is not defined on runtime context.
 
+## Warning
+Context Parameter service is using not standard [ContextParam Annotation](ContextParam-Annotation) annotation and should be avoided if business code portability is desired. If this is the case use [Resource Injection Service](Resource-Injection-Service).
+
 ## Project Integration
 Context Parameter service is provided by `tiny-context-param` module and need to be included into project compile dependencies.
 

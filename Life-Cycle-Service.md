@@ -102,14 +102,12 @@ In sample code, `Task` class has no scoped annotation and its binding does not d
 ## Project Integration
 Life Cycle service is built-in and runtime dependencies are resolved by container core. Compile dependencies are resolved by [j(s) EE API](https://github.com/js-lib-com/api/wiki/EE-API) library that is also included by container core.
 
-## Related Annotations:
-| Annotation | Description |
-|------------|-------------|
-| [@ApplicationScoped](ApplicationScoped-Annotation) | Application scoped instances are bound to application life cycle; they are created on the fly then cached and reused as long the application is active. |
-| [@PostConstruct](PostConstruct-Annotation) | The @PostConstruct annotation is used on a method that needs to be executed after dependency injection is done to perform any initialization. |
-| [@PreDestroy](PreDestroy-Annotation) | The @PreDestroy annotation is used on methods as a callback notification to signal that the instance is in the process of being removed by the container. |
-| [@RequestScoped](RequestScoped-Annotation) | Scope annotation to mark instances with HTTP request scope. Once created, request instances are kept on Servlet HTTP request and reused till HTTP request processing end. |
-| [@SessionScoped](SessionScoped-Annotation) | Scope annotation to mark instances with HTTP session scope. Session instances are kept on Servlet HTTP session and reused as long as HTTP session is active. |
-| [@Singleton](Singleton-Annotation) | Mark annotation indicating to container injector to create only one instance for a particular binding. |
+## References
+- [ApplicationScoped Annotation](ApplicationScoped-Annotation)
+- [RequestScoped Annotation](RequestScoped-Annotation)
+- [SessionScoped Annotation](SessionScoped-Annotation)
+- [PostConstruct Annotation](PostConstruct-Annotation)
+- [PreDestroy Annotation](PreDestroy-Annotation)
 
+---
 Last updated 1/9/2022.

@@ -1,5 +1,59 @@
 JNDI resource injection on managed instance, both both resource adapters (aka connectors) and simple environment entries.
 
+## Resource Adapter
+Resources are external services, like databases and messages queues, for which container is able to provide adapters that can be used by business logic to communicate with resource. 
+
+A resource has a relative name, into component relative environment space, `java:comp/env`. In sample code, database connector name is `jdbc/database` and JNDI lookup is performed on `java:comp/env/jdbc/database`.
+
+```java
+public class Service {
+	@Resource(name = "jdbc/database")
+	private DataSource dataSource;
+}
+```
+
+Resource adapter should be configured with connection properties, specific to runtime implementation. As an example, here is a database connector configuration in Tomcat context.
+
+```xml
+<Context reloadable="true">
+	<Resource 
+		name="jdbc/database"
+		type="com.mchange.v2.c3p0.ComboPooledDataSource"
+		factory="org.apache.naming.factory.BeanFactory"
+
+		driverClass="net.sourceforge.jtds.jdbc.Driver"
+		jdbcUrl="jdbc:jtds:sqlserver://database.host:1439/schema"
+
+		auth="Container" 
+		user="user" 
+		password="secret" />
+</Context>
+```
+
+## Simple Environment Entry
+A simple environment entry is a runtime context parameter used to customize business logic. The environment entry values may be one of the following Java types: String, Character, Integer, Boolean, Double, Byte, Short, Long, and Float.
+
+Resource name is relative to component environment. For example, if resource name is `service.name` a JNDI lookup is performed on `java:comp/env/service.name`.
+
+```java
+import jakarta.annotation.Resource;
+
+public class Service {
+	@Resource(name = "service.name")
+	private String name;
+}
+```
+
+Simple environment entries declaration depends on runtime implementation. As an example here is Tomcat context.
+
+```xml
+<Context reloadable="true">
+	<Environment name="service.name" type="java.lang.String" value="Service Name" />
+</Context>
+```
+
+## Project Integration
+
 ```xml
 <dependency>
 	<groupId>com.js-lib</groupId>
@@ -9,8 +63,9 @@ JNDI resource injection on managed instance, both both resource adapters (aka co
 </dependency>
 ```
 
----
-
+## References
+- [Container Services](Container-Services)
+- [Context Parameter Service](Context-Parameter-Service)
 - [Resource Annotation](Resource-Annotation)
-- [Container Architecture](Container-Architecture)
-- [Home](Home)
+
+---

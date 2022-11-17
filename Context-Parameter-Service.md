@@ -24,6 +24,27 @@ public class Service {
 By default runtime context parameter is not mandatory. If parameter is missing from runtime context, field is left to its compile time value, either default / null value or that explicitly initialized by code. Anyway, if `mandatory` attribute is configured to true, container throws `js.tiny.container.contextparam.NoContextParamException` if context parameter is missing.
 
 ## Good Practice
+Context parameters injection is performed after instance creation and constructor execution. Therefore we cannot use injected fields into constructor. To  overcome this limitation uses [@PostConstruct](PostConstruct-Annotation) to complete instance initialization - container guarantees that post-construct handler is executed after context parameters injection.
+
+```java
+public class Service {
+	@ContextParam(name = "service.name")
+	private String name;
+
+	public Service() {
+		// name field is null
+	}
+
+	@PostConstruct
+	private void postConstruct() {
+		// name field is properly initialized
+	}
+}
+```
+
+On the other hand it is desirable to keep state immutable, when possible. Unfortunately context parameter injection does not support final fields.
+
+Recommended solution is to keep all context parameters in a single managed instance and to inject it into service contructor.
 
 ```java
 public class CT {
@@ -36,6 +57,8 @@ public class CT {
 	// getters
 }
 ```
+
+This way service instance has only immutable state and there is no need for post-construct handler.
 
 ```java
 public class Service {

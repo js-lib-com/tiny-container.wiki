@@ -12,7 +12,7 @@ public class Service {
 Container does not guarantee any initialization order, if there are more application scoped classes marked with `@Startup`. Use [@Priority](Priority-Annotation) to ensure a particular order.
 
 ## Application
-Application global state
+Application global state can be stored in a managed class with application scope that have zero priority and is marked for eager startup. Container ensure this managed instance is created before any other managed instances and is destroyed last.
 
 ```java
 @ApplicationScoped
@@ -46,3 +46,4 @@ Eager startup service is built-in and runtime dependencies are resolved by conta
 - [Startup Annotation](Startup-Annotation)
 
 ---
+Last updated 1/12/2022.

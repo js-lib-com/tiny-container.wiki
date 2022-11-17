@@ -100,12 +100,6 @@ Not very clear on `jakarta.ws.rs.sse.InboundSseEvent#readData(Class)` class docu
 JSON is the default media type. If wants to be sure one can use `#readData(Class, MediaType)` overload.
 
 ```java
-import jakarta.ws.rs.client.Client;
-import jakarta.ws.rs.client.ClientBuilder;
-import jakarta.ws.rs.client.WebTarget;
-import jakarta.ws.rs.core.MediaType;
-import jakarta.ws.rs.sse.SseEventSource;
-
 public class Main {
 	public static void main(String... args) throws InterruptedException {
 		Client client = ClientBuilder.newClient();

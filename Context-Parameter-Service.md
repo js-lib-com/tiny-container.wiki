@@ -94,6 +94,7 @@ Context Parameter service is provided by `tiny-context-param` module and need to
 
 ## References
 - [Container Services](Container-Services)
+- [Resource Injection Service](Resource-Injection-Service)
 - [ContextParam Annotation](ContextParam-Annotation)
 
 ---

@@ -24,7 +24,7 @@ public class Application {
 ```
 
 ## Timer Methods
-Managed class that declare timer method(s) must be marked for eager instantiation; otherwise timer method is not started, less if managed class happens to be referenced in other managed classes that are somehow instantiated.
+Managed class that declare timer method(s) must be marked for eager instantiation. Otherwise timer method is not started, less if managed class happens to be referenced in other managed classes that are somehow instantiated.
 
 ```java
 @ApplicationScoped

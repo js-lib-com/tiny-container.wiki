@@ -54,6 +54,29 @@ Simple environment entries declaration depends on runtime implementation. As an 
 </Context>
 ```
 
+## Instance Initialization
+When a managed class uses resource field injection, its constructor cannot complete instance state initialization. This is because resource field injection occurs `after` instance construction.
+
+The workaround is to finalize instance initialization on [@PostConstruct](PostConstruct-Annotation) life cycle callback.
+ 
+```java
+@ApplicationScoped
+public class Service {
+	@Resource(name = "jdbc/database")
+	private DataSource dataSource;
+
+	public Service() {
+		// dataSource is null
+	}
+
+	@PostConstruct
+	private void postConstruct() {
+		// dataSource is initialized and can be used
+	}
+}
+```
+The same holds true also for simple environment entries injection.
+
 ## Project Integration
 Resource Injection service is provided by `tiny-resource` module and need to be included into project runtime dependencies. Compile dependencies are resolved by [j(s) EE API](https://github.com/js-lib-com/api/wiki/EE-API) library that is included by container core.
 

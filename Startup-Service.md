@@ -26,7 +26,7 @@ public class Application {
 ```
 
 ## Project Integration
-Startup service is built-in and runtime dependencies are resolved by container core. Compile dependencies are resolved by [j(s) EE API](https://github.com/js-lib-com/api/wiki/EE-API) library that is also included by container core.
+Eager startup service is built-in and runtime dependencies are resolved by container core. Compile dependencies are resolved by [j(s) EE API](https://github.com/js-lib-com/api/wiki/EE-API) library that is also included by container core.
 
 ## References
 - [Container Services](Container-Services)

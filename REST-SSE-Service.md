@@ -183,6 +183,8 @@ OutboundSseEvent event = sse.newEventBuilder()
 3. Outbound event builder does not support typed data setters: `OutboundSseEvent.Builder#data(Class type, Object data)` and `OutboundSseEvent.Builder#data(GenericType type, Object data)`. Attempt to use any of them will rise `UnsupportedOperationException`.
 
 ## References
+- [Container Services](Container-Services)
+- [REST Service](REST-Service)
 
 ---
 Last updated 1/9/2022.

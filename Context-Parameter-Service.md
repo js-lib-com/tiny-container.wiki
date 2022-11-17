@@ -10,8 +10,6 @@ Context Parameter service initializes class and instance, non final fields from 
 Annotation [`@ContextParam`](ContextParam-Annotation) is used to inject context parameters into static and instance fields. Context parameters are configured on runtime environment and loaded at container start. Parameter value is converted from string to field type; any Java type is supported as long there is a type converter registered.
 
 ```java
-import js.tiny.container.contextparam.ContextParam;
-
 public class Service {
 	@ContextParam(name = "service.name", mandatory = true)
 	private static String name;
@@ -24,6 +22,33 @@ public class Service {
 `@ContextParam` annotation has a mandatory `name` attribute and two optional attributes: `mandatory` with default to false and `parser` with default to null class.
 
 By default runtime context parameter is not mandatory. If parameter is missing from runtime context, field is left to its compile time value, either default / null value or that explicitly initialized by code. Anyway, if `mandatory` attribute is configured to true, container throws `js.tiny.container.contextparam.NoContextParamException` if context parameter is missing.
+
+## Good Practice
+
+```java
+public class CT {
+	@ContextParam(name = "service.name")
+	private String name;
+
+	@ContextParam(name = "service.port")
+	private int port;
+
+	// getters
+}
+```
+
+```java
+public class Service {
+	private final String name;
+	private final int port;
+
+	@Inject
+	public Service(CT ct) {
+		this.name = ct.getName();
+		this.port = ct.getPort();
+	}
+}
+```
 
 ## Type Conversion
 Context parameter value is always string and is converted to target field type using converter provided by [j(s) Commons](https://github.com/js-lib-com/commons) library. Here are built-in converters: Boolean, Character, Byte, Short, Integer, Long, Float, Double, Enum, Date both java.util and java.sql, Time, Timestamp, Class, File, URL, URI, Locale, TimeZone and Charset. Boxed types apply also to related primitives.

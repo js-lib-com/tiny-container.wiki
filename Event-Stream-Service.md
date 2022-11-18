@@ -21,7 +21,7 @@ public class EchoService {
 }
 ```
 
-Sent event has a single field, `text` used to convey event formatted text. This field is also known on client side. Sent event class should implement `js.lang.Event` to be accepted by events stream manager.
+Sent event has a single field, `text` used to convey event formatted text. This field is also known on client side. Sent event class should implement `com.jslib.lang.Event` to be accepted by events stream manager.
 
 ```java
 public class ConsoleMessageEvent implements Event {
@@ -33,7 +33,7 @@ public class ConsoleMessageEvent implements Event {
 }
 ```
 
-As one can note server logic has two not standard dependencies: `js.tiny.container.net.EventStreamManager` and `js.lang.Event`. They both are resolved by including `tiny-event-stream` module into project, see [project integration](#Project-Integration).
+As one can note, server logic has two not standard dependencies: `com.jslib.tiny.container.net.EventStreamManager` and `com.jslib.lang.Event`. They both are resolved by including `tiny-event-stream` module into project, see [project integration](#Project-Integration).
 
 ## JavaScript Client
 A Javascript client opens event source and displays to console the event message. After JSON deserialization we have an object with the fields sent from server, see above `ConsoleMessageEvent`. Event source is connected to server on `server.event` resource that is mapped by web deployment descriptor.
@@ -80,12 +80,12 @@ Declare the event stream event and map it to an URL path. In example we use the 
 ```xml
 <web-app>
 	<listener>
-		<listener-class>js.tiny.container.servlet.TinyContainer</listener-class>
+		<listener-class>com.jslib.container.servlet.TinyContainer</listener-class>
 	</listener>
 
 	<servlet>
 		<servlet-name>event-stream</servlet-name>
-		<servlet-class>js.tiny.container.net.EventStreamServlet</servlet-class>
+		<servlet-class>com.jslib.container.sse.EventStreamServlet</servlet-class>
 	</servlet>
 
 	<servlet-mapping>

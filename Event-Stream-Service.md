@@ -9,10 +9,9 @@ Events stream manager is injected on service instance and takes care to push eve
 @ApplicationScoped
 @Startup
 @Remote
-@PermitAll
 public class EchoService {
 	@Inject
-	private IEventStreamManager eventStream;
+	private EventStreamManager eventStream;
 
 	@POST
 	@Path("publish/{message}")
@@ -22,7 +21,7 @@ public class EchoService {
 }
 ```
 
-Sent event has a single field, `text` used to convey event formatted text. This field is also known on client side. Sent event class should implement `js.lang.Event` to be accepted by events stream manager.
+Sent event has a single field, `text` used to convey event formatted text. This field is also known on client side. Sent event class should implement `com.jslib.lang.Event` to be accepted by events stream manager.
 
 ```java
 public class ConsoleMessageEvent implements Event {
@@ -34,7 +33,7 @@ public class ConsoleMessageEvent implements Event {
 }
 ```
 
-As one can note server logic has two not standard dependencies: `js.tiny.container.net.EventStreamManager` and `js.lang.Event`. They both are resolved by including `tiny-event-stream` module into project, see [project integration](#Project-Integration).
+As one can note, server logic has two not standard dependencies: `com.jslib.container.sse.EventStreamManager` and `com.jslib.lang.Event`. They both are resolved by including `tiny-event-stream` module into project, see [project integration](#Project-Integration).
 
 ## JavaScript Client
 A Javascript client opens event source and displays to console the event message. After JSON deserialization we have an object with the fields sent from server, see above `ConsoleMessageEvent`. Event source is connected to server on `server.event` resource that is mapped by web deployment descriptor.
@@ -47,13 +46,11 @@ document.addEventListener("DOMContentLoaded", () => {
 ```
 
 ## Java Client
+There is an event stream client provided by [j(s) Net Client](https://github.com/js-lib-com/net-client/wiki) library that facilitates consuming an event stream. Just create and connect the client, register the events of interest and block processing event in an anonymous function.
+
+Event stream from server remains opened till Ctrl-C in this this client or till is closed by a separated API provided by server application.
 
 ```java
-import java.io.IOException;
-import java.net.URL;
-
-import js.net.client.EventStreamClient;
-
 public class Main {
 	public static void main(String... args) throws IOException {
 		URL eventStreamURL = new URL("http://localhost:8080/echo/server.event");
@@ -72,7 +69,7 @@ Event Stream service is provided by `tiny-event-stream` module and need to be in
 <dependency>
 	<groupId>com.js-lib</groupId>
 	<artifactId>tiny-event-stream</artifactId>
-	<version>1.3.2</version>
+	<version>1.3.3</version>
 	<scope>provided</scope>
 </dependency>
 ```
@@ -83,12 +80,12 @@ Declare the event stream event and map it to an URL path. In example we use the 
 ```xml
 <web-app>
 	<listener>
-		<listener-class>js.tiny.container.servlet.TinyContainer</listener-class>
+		<listener-class>com.jslib.container.servlet.TinyContainer</listener-class>
 	</listener>
 
 	<servlet>
 		<servlet-name>event-stream</servlet-name>
-		<servlet-class>js.tiny.container.net.EventStreamServlet</servlet-class>
+		<servlet-class>com.jslib.container.sse.EventStreamServlet</servlet-class>
 	</servlet>
 
 	<servlet-mapping>
@@ -98,4 +95,10 @@ Declare the event stream event and map it to an URL path. In example we use the 
 </web-app>
 ```
 
-[Server-Sent Events Protocol](Server-Sent-Events-Protocol)
+## References
+- [Container Services](Container-Services)
+- [REST SSE Service](REST-SSE-Service)
+- [Server-Sent Events Protocol](Server-Sent-Events-Protocol)
+
+---
+Last updated 1/9/2022.

@@ -12,13 +12,12 @@ Here are all services provided by Tiny Container, built-in and extension modules
 | [Context Parameter](Context-Parameter-Service) | Class and instance fields initialization from runtime context parameters. |
 | [Eager Startup](Startup-Service) | Create application scoped instances eagerly, at container startup. |
 | [EJB](EJB-Service) | Invoke a remote managed instance via [HTTP-RMI](HTTP-RMI-Service) protocol. |
-| [Event Stream](Event-Stream-Service) | W3C Server-Sent Events implementation. |
+| [Event Stream](Event-Stream-Service) | Lightweight W3C Server-Sent Events implementation. |
 | [HTTP-RMI](HTTP-RMI-Service) | Remote access to business methods via HTTP-RMI protocol. |
 | [Interceptor](Interceptor-Service) | Execute custom made interceptor logic before, after or around the business methods. |
-| [Legacy MVC](Legacy-MVC-Service) | Model View Controller framework for legacy applications. |
 | [Life Cycle](Life-Cycle-Service) | Managed instances scope and life cycle callbacks. |
-| [Performance Monitor](Performance-Monitor-Service) | Managed method meters that updates internal counters about execution time, invocation and exceptions count. |
-| [Resource](Resource-Injection-Service) | JNDI resource injection on managed instance, both both resource adapters (aka connectors) and simple environment entries. |
+| [Performance Monitor](Performance-Monitor-Service) | Managed method performance meters . |
+| [Resource](Resource-Injection-Service) | JNDI resource injection on managed instance. |
 | [REST](REST-Service) | REST access to business services based on JAX-RS API. |
 | [REST SSE](REST-SSE-Service) | Implementation for JAX-RS SSE API, both server and client. |
 | [Security](Security-Service) | Declarative, roles based, access authorization to application resources. |

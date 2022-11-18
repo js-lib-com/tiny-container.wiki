@@ -1,6 +1,6 @@
-Implementation for JAX-RS SSE API, both server and client. This is the normative alternative for the proprietary [Event Stream](Event-Stream-Service) implementation. REST SSE service is part of the [REST Service](REST-Service) module.
+REST SSE service provides implementation for JAX-RS SSE API, both server and client. This is the normative alternative for the proprietary [Event Stream](Event-Stream-Service) implementation. REST SSE service is part of the [REST Service](REST-Service) module.
 
-Tiny Container implementation for Server-Sent Events - SSE is highly efficient and requires container servlet with asynchronous mode. When client opens an event stream, serving servlet is released immediately and client socket is kept opened using servlet asynchronous context. Client event stream, abstracted by SseEventSink interface, is registered to a broadcaster that have a processing loop running in an worker thread. Note that there is a single worker thread for all event streams registered to broadcaster.
+Tiny Container implementation for Server-Sent Events (SSE) is highly efficient and requires container servlet with asynchronous mode. When client opens an event stream, serving servlet is released immediately and client socket is kept opened using servlet asynchronous context. Client event stream, abstracted by SseEventSink interface, is registered to a broadcaster that have a processing loop running in an worker thread. Note that there is a single worker thread for all event streams registered to broadcaster.
 
 ## Back-end Service
 Client obtain an event stream using a REST request to `subscribe` resource. Event sink interface is responsible for client interaction and is created by container, but is business logic responsibility to register it to the broadcaster. SSE broadcaster life cycle is also controlled by business logic: is created on post-construct and closed on pre-destroy. It is critical to close broadcaster.
@@ -8,26 +8,8 @@ Client obtain an event stream using a REST request to `subscribe` resource. Even
 Tiny Container SSE implementation supports only `application/json` media type. Anyway, when send outbound events the default media type is `MediaType#TEXT_PLAIN_TYPE` so, for portable code, builder should explicitly set it to `MediaType.APPLICATION_JSON_TYPE`.
 
 ```java
-import jakarta.annotation.PostConstruct;
-import jakarta.annotation.PreDestroy;
-import jakarta.ejb.Remote;
-import jakarta.ejb.Startup;
-import jakarta.enterprise.context.ApplicationScoped;
-import jakarta.ws.rs.GET;
-import jakarta.ws.rs.POST;
-import jakarta.ws.rs.Path;
-import jakarta.ws.rs.PathParam;
-import jakarta.ws.rs.Produces;
-import jakarta.ws.rs.core.Context;
-import jakarta.ws.rs.core.MediaType;
-import jakarta.ws.rs.sse.OutboundSseEvent;
-import jakarta.ws.rs.sse.Sse;
-import jakarta.ws.rs.sse.SseBroadcaster;
-import jakarta.ws.rs.sse.SseEventSink;
-
 @ApplicationScoped
 @Remote
-@PermitAll
 public class EventService {
 	private static final AtomicInteger eventID = new AtomicInteger();
 
@@ -118,12 +100,6 @@ Not very clear on `jakarta.ws.rs.sse.InboundSseEvent#readData(Class)` class docu
 JSON is the default media type. If wants to be sure one can use `#readData(Class, MediaType)` overload.
 
 ```java
-import jakarta.ws.rs.client.Client;
-import jakarta.ws.rs.client.ClientBuilder;
-import jakarta.ws.rs.client.WebTarget;
-import jakarta.ws.rs.core.MediaType;
-import jakarta.ws.rs.sse.SseEventSource;
-
 public class Main {
 	public static void main(String... args) throws InterruptedException {
 		Client client = ClientBuilder.newClient();
@@ -205,3 +181,18 @@ OutboundSseEvent event = sse.newEventBuilder()
 ```
 
 3. Outbound event builder does not support typed data setters: `OutboundSseEvent.Builder#data(Class type, Object data)` and `OutboundSseEvent.Builder#data(GenericType type, Object data)`. Attempt to use any of them will rise `UnsupportedOperationException`.
+
+## References
+- [Container Services](Container-Services)
+- [REST Service](REST-Service)
+- [ApplicationScoped Annotation](ApplicationScoped-Annotation)
+- [Remote Annotation](Remote-Annotation)
+- [Path Annotation](Path-Annotation)
+- [Context Annotation](Context-Annotation)
+- [HttpMethod Annotation](HttpMethod-Annotation)
+- [Produces Annotation](Produces-Annotation)
+- [PostConstruct Annotation](PostConstruct-Annotation)
+- [PreDestroy Annotation](PreDestroy-Annotation)
+
+---
+Last updated 1/9/2022.

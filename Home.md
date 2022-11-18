@@ -2,7 +2,7 @@ Tiny Container is a lightweight Jakarta EE compliant, modular container for solu
 
 Tiny Container is not a full Jakarta EE application server; it implements only a subset of the specifications but that covers practical use cases. Applications written for Tiny Container can migrate without changes to other application servers but vice versa is not necessarily true.
 
-It is designed for backend business services consumed by smart clients like mobile and [PWA](https://en.wikipedia.org/wiki/Progressive_web_application) applications. Tiny Container intercepts calls for business services and add cross-cutting services; one can see it as an alternative to [AOP](https://en.wikipedia.org/wiki/Aspect-oriented_programming).
+It is designed for backend business services from a [Jamstack](https://en.wikipedia.org/wiki/Jamstack), consumed by smart clients like mobile and [PWA](https://en.wikipedia.org/wiki/Progressive_web_application) applications. Tiny Container intercepts calls for business services and add cross-cutting services; one can see it as an alternative to [AOP](https://en.wikipedia.org/wiki/Aspect-oriented_programming).
 
 ![](images/container-concept.svg)
 

@@ -202,6 +202,7 @@ For REST servlet mapping we cannot use extension like `*.rmi` because REST proto
 
 ## References
 - [Container Services](Container-Services)
+- [REST SSE Service](REST-SSE-Service)
 - [Path Annotation](Path-Annotation)
 - [HttpMethod Annotation](HttpMethod-Annotation)
 - [CookieParam Annotation](CookieParam-Annotation)

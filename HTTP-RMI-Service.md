@@ -7,13 +7,13 @@ On Java clients there is a dynamic proxy that allows accessing remote methods us
 ## Response Status
 | Status Code     | Description |
 |-----------------|-------------|
-| 200 OK          | Resource method executed successfully and there is value returned. |
-| 204 No Content  | Void resource method executed successfully. |
-| 400 Bad Request | Resource method parameters are missing or cannot be converted to types required by resource method signature. See [parameters fail](#parameters-fail). |
+| 200 OK          | Remote method successfully executed with value returned. |
+| 204 No Content  | Void remote method executed successfully. |
+| 400 Bad Request |  Business constrain broken, body contains `com.jslib.rmi.BusinessException` instance encoded `application/json`. |
 | 401 Unauthorized | Security constraint does not allow access from current request. |
 | 403 Forbidden | Server understood the request but actively refuses to process it; common cause may be Tomcat filtering by remote address. |
-| 404 Not Found   | Request path does not map to any resource method or request path variables cannot be converted to types required by resource method signature. See [parameters fail](#parameters-fail). |
-| 500 Internal Server Error | Exception on resource method execution. |
+| 404 Not Found   | Request URI does not map to any remote method. |
+| 500 Internal Server Error | Exception on remote method execution. |
 
 ## Form Upload
 

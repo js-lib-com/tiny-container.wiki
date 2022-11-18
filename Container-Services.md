@@ -12,7 +12,7 @@ Here are all services provided by Tiny Container, built-in and extension modules
 | [Context Parameter](Context-Parameter-Service) | Class and instance fields initialization from runtime context parameters. |
 | [Eager Startup](Startup-Service) | Create application scoped instances eagerly, at container startup. |
 | [EJB](EJB-Service) | Invoke a remote managed instance via [HTTP-RMI](HTTP-RMI-Service) protocol. |
-| [Event Stream](Event-Stream-Service) | W3C Server-Sent Events implementation. |
+| [Event Stream](Event-Stream-Service) | Lightweight W3C Server-Sent Events implementation. |
 | [HTTP-RMI](HTTP-RMI-Service) | Remote access to business methods via HTTP-RMI protocol. |
 | [Interceptor](Interceptor-Service) | Execute custom made interceptor logic before, after or around the business methods. |
 | [Legacy MVC](Legacy-MVC-Service) | Model View Controller framework for legacy applications. |

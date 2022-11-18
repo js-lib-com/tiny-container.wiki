@@ -11,6 +11,7 @@ On Java clients there is a dynamic proxy that allows accessing remote methods us
 | 204 No Content  | Void resource method executed successfully. |
 | 400 Bad Request | Resource method parameters are missing or cannot be converted to types required by resource method signature. See [parameters fail](#parameters-fail). |
 | 401 Unauthorized | Security constraint does not allow access from current request. |
+| 403 Forbidden | Server understood the request but actively refuses to process it; common cause may be Tomcat filtering by remote address. |
 | 404 Not Found   | Request path does not map to any resource method or request path variables cannot be converted to types required by resource method signature. See [parameters fail](#parameters-fail). |
 | 500 Internal Server Error | Exception on resource method execution. |
 

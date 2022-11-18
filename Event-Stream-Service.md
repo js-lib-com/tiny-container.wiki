@@ -9,7 +9,6 @@ Events stream manager is injected on service instance and takes care to push eve
 @ApplicationScoped
 @Startup
 @Remote
-@PermitAll
 public class EchoService {
 	@Inject
 	private IEventStreamManager eventStream;
@@ -98,4 +97,9 @@ Declare the event stream event and map it to an URL path. In example we use the 
 </web-app>
 ```
 
-[Server-Sent Events Protocol](Server-Sent-Events-Protocol)
+## References
+- [Container Services](Container-Services)
+- [REST SSE Service](REST-SSE-Service)
+- [Server-Sent Events Protocol](Server-Sent-Events-Protocol)
+
+---

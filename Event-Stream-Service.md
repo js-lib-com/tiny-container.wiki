@@ -46,7 +46,9 @@ document.addEventListener("DOMContentLoaded", () => {
 ```
 
 ## Java Client
-There is an event stream client provided by [j(s) Net Client](https://github.com/js-lib-com/net-client/wiki) library that facilitates consuming an event stream.
+There is an event stream client provided by [j(s) Net Client](https://github.com/js-lib-com/net-client/wiki) library that facilitates consuming an event stream. Just create and connect the client, register the events of interest and block processing event in an anonymous function.
+
+Event stream from server is closed by separated API provided by application.
 
 ```java
 public class Main {

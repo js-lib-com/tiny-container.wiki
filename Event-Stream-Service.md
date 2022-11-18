@@ -11,7 +11,7 @@ Events stream manager is injected on service instance and takes care to push eve
 @Remote
 public class EchoService {
 	@Inject
-	private IEventStreamManager eventStream;
+	private EventStreamManager eventStream;
 
 	@POST
 	@Path("publish/{message}")

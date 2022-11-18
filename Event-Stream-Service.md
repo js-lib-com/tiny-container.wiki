@@ -46,13 +46,9 @@ document.addEventListener("DOMContentLoaded", () => {
 ```
 
 ## Java Client
+There is an event stream client provided by [j(s) Net Client](https://github.com/js-lib-com/net-client/wiki) library that facilitates consuming an event stream.
 
 ```java
-import java.io.IOException;
-import java.net.URL;
-
-import js.net.client.EventStreamClient;
-
 public class Main {
 	public static void main(String... args) throws IOException {
 		URL eventStreamURL = new URL("http://localhost:8080/echo/server.event");

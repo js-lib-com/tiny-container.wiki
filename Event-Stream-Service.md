@@ -69,7 +69,7 @@ Event Stream service is provided by `tiny-event-stream` module and need to be in
 <dependency>
 	<groupId>com.js-lib</groupId>
 	<artifactId>tiny-event-stream</artifactId>
-	<version>1.3.2</version>
+	<version>1.3.3</version>
 	<scope>provided</scope>
 </dependency>
 ```

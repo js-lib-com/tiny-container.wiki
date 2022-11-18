@@ -33,7 +33,7 @@ public class ConsoleMessageEvent implements Event {
 }
 ```
 
-As one can note, server logic has two not standard dependencies: `com.jslib.tiny.container.net.EventStreamManager` and `com.jslib.lang.Event`. They both are resolved by including `tiny-event-stream` module into project, see [project integration](#Project-Integration).
+As one can note, server logic has two not standard dependencies: `com.jslib.container.sse.EventStreamManager` and `com.jslib.lang.Event`. They both are resolved by including `tiny-event-stream` module into project, see [project integration](#Project-Integration).
 
 ## JavaScript Client
 A Javascript client opens event source and displays to console the event message. After JSON deserialization we have an object with the fields sent from server, see above `ConsoleMessageEvent`. Event source is connected to server on `server.event` resource that is mapped by web deployment descriptor.

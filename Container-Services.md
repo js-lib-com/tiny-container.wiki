@@ -16,8 +16,8 @@ Here are all services provided by Tiny Container, built-in and extension modules
 | [HTTP-RMI](HTTP-RMI-Service) | Remote access to business methods via HTTP-RMI protocol. |
 | [Interceptor](Interceptor-Service) | Execute custom made interceptor logic before, after or around the business methods. |
 | [Life Cycle](Life-Cycle-Service) | Managed instances scope and life cycle callbacks. |
-| [Performance Monitor](Performance-Monitor-Service) | Managed method meters that updates internal counters about execution time, invocation and exceptions count. |
-| [Resource](Resource-Injection-Service) | JNDI resource injection on managed instance, both both resource adapters (aka connectors) and simple environment entries. |
+| [Performance Monitor](Performance-Monitor-Service) | Managed method performance meters . |
+| [Resource](Resource-Injection-Service) | JNDI resource injection on managed instance. |
 | [REST](REST-Service) | REST access to business services based on JAX-RS API. |
 | [REST SSE](REST-SSE-Service) | Implementation for JAX-RS SSE API, both server and client. |
 | [Security](Security-Service) | Declarative, roles based, access authorization to application resources. |

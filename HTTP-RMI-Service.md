@@ -14,6 +14,22 @@ On Java clients there is a dynamic proxy that allows accessing remote methods us
 | 404 Not Found   | Request path does not map to any resource method or request path variables cannot be converted to types required by resource method signature. See [parameters fail](#parameters-fail). |
 | 500 Internal Server Error | Exception on resource method execution. |
 
+## Form Upload
+
+## Postman
+
+## Project Integration
+HTTP-RMI service is provided by `tiny-http-rmi` module and need to be included into project runtime dependencies.
+
+```xml
+<dependency>
+	<groupId>com.js-lib</groupId>
+	<artifactId>tiny-http-rmi</artifactId>
+	<version>1.3.2</version>
+	<scope>runtime</scope>
+</dependency>
+```
+
 ## Deployment Descriptor
 
 ```xml
@@ -31,20 +47,6 @@ On Java clients there is a dynamic proxy that allows accessing remote methods us
 </web-app>
 ```
 
-## Form Upload
-
-## Postman
-
-## Project Integration
-HTTP-RMI service is provided by `tiny-http-rmi` module and need to be included into project runtime dependencies.
-
-```xml
-<dependency>
-	<groupId>com.js-lib</groupId>
-	<artifactId>tiny-http-rmi</artifactId>
-	<version>1.3.2</version>
-	<scope>runtime</scope>
-</dependency>
-```
-
-[HTTP-RMI Protocol](HTTP-RMI-Protocol)
+## References
+- [Container Services](Container-Services)
+- [HTTP-RMI Protocol](HTTP-RMI-Protocol)

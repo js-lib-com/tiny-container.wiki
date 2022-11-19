@@ -51,3 +51,7 @@ HTTP-RMI service is provided by `tiny-http-rmi` module and need to be included i
 ## References
 - [Container Services](Container-Services)
 - [HTTP-RMI Protocol](HTTP-RMI-Protocol)
+- [Remote Annotation](Remote-Annotation)
+- [EJB Service](EJB-Service)
+
+---

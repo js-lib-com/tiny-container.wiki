@@ -83,7 +83,7 @@ Container HTTP-RMI service is provided by `tiny-http-rmi` module and need to be 
 ```
 
 ## Deployment Descriptor
-HTTP-RMI requests must be routed to com.jslib.container.rmi.HttpRmiServlet servlet. For this we need to declare the HTTP-RMI servlet on application deployment descriptor, __web.xml__. For HTTP-RMI servlet mapping use extension `*.rmi`. 
+HTTP-RMI requests must be routed to `com.jslib.container.rmi.HttpRmiServlet` servlet. For this we need to declare the HTTP-RMI servlet on application deployment descriptor, __web.xml__. For HTTP-RMI servlet mapping use extension `*.rmi`. 
 
 ```xml
 <web-app>

@@ -58,7 +58,7 @@ JPA requires that persistence unit to be declared into `MTA-INF/persistence.xml`
 </persistence>
 ```
 
-Non-JTA data source is the JDNI name and should be declared as resource on runtime context. Here a Tomcat example; note that resource name `jdbc/customer` matches persistence unit JNDI name, relative to `java:comp/env/`.
+Non-JTA data source is the JDNI name and should be declared as resource on runtime context. Here a Tomcat example; note that resource name `jdbc/customer` matches persistence unit data source name, relative to `java:comp/env/`.
 
 ```xml
 <Context>

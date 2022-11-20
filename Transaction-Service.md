@@ -38,6 +38,7 @@ Transaction service is provided by `tiny-transaction` module and need to be incl
 	<version>1.3.3</version>
 	<scope>provided</scope>
 </dependency>
+```
 
 ## References
 - [Container Services](Container Services)

@@ -29,6 +29,9 @@ public class CustomerDao implements ICustomerDao {
 
 `@Transactional` annotation has an optional `schema` element; a schema simply groups together a number of resource objects. This allows to limit the scope of resource objects accessible from a transaction boundaries. Depending on implementation, transactional schema can have alternative names, e.g. JPA name it persistence unit.
 
+## JPA
+JPA - Jakarta Persistence API is the normative specification for persistence services into JEE; Transaction Service is in fact a thin wrapper for JPA services.
+
 JPA requires that persistence unit to be declared into `MTA-INF/persistence.xml` file. Note that persistence unit name matches above transactional schema - that is, both are `customer`.
 
 ```xml

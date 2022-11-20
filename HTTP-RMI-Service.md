@@ -29,7 +29,7 @@ On runtime were client application is deployed, `@EJB` annotation required and e
 `@EJB` environment value should be the URL of the server where remote service implementation is deployed. Here is an example from Tomcat context descriptor.
 
 ```xml
-<Context reloadable="true">
+<Context>
 	<Environment name="com.server.IHumanResources.url" type="java.lang.String" value="https://com.server/" />
 </Context>
 ```

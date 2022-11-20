@@ -90,7 +90,6 @@ HTTP-RMI requests must be routed to com.jslib.container.rmi.HttpRmiServlet servl
 	<servlet>
 		<servlet-name>rmi-servlet</servlet-name>
 		<servlet-class>com.jslib.container.rmi.HttpRmiServlet</servlet-class>
-		<load-on-startup>1</load-on-startup>
 	</servlet>
 
 	<servlet-mapping>

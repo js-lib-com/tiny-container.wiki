@@ -4,6 +4,8 @@ HTTP-RMI service uses com.jslib.container.rmi.HttpRmiServlet to expose applicati
 
 ## Request Routing
 
+## Security
+
 ## Client
 Since HTTP-RMI uses standard HTTP protocol for transport, application services exposed by HTTP-RMI service are programming language agnostic. Any HTTP client or CLI tool can invoke exposed services. Anyway, for Java clients there is [EJB](EJB-Annotation) annotation that inject a Java dynamic proxy for the remote interface.
 
@@ -46,8 +48,6 @@ On runtime were client application is deployed, `@EJB` annotation required and e
 ## Form Upload
 
 ## Postman
-
-## Security
 
 ## Project Integration
 HTTP-RMI service is provided by `tiny-http-rmi` module and need to be included into project runtime dependencies.

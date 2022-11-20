@@ -68,7 +68,7 @@ Transaction service is provided by `tiny-transaction` module and need to be incl
 </dependency>
 ```
 
-If persistence provider is EclipseLink need also to include next dependency:
+If persistence provider is EclipseLink need also to include next runtime dependency:
 
 ```xml
 <dependency>

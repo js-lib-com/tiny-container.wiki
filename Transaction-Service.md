@@ -29,7 +29,7 @@ public class CustomerDao implements ICustomerDao {
 ## Immutable Transaction
 `@Transactional` annotation may be accompanied by [@Mutable](Mutable-Annotation) and [@Immutable](Immutable-Annotation) annotations to control which method are actually mutable. An immutable transaction is more lightweight, therefore this mutable control is a sort of optimization.
 
-Note that [@Transactional](Transactional-Annotation) managed classes are by default mutable. One can use [@Immutable](Immutable-Annotation) to reverse this behavior and [@Mutable](Muttable-Annotation) to select only desired methods.
+Note that transactional managed classes are by default mutable. One can use `@Immutable` to reverse this behavior and `@Mutable` to select only desired methods.
 
 ```java
 @Transactional(schema = "customer")

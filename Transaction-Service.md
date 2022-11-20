@@ -8,12 +8,13 @@ This annotation can be applied to individual methods or on entire class, in whic
 `@Transactional` annotation should be declared on managed classes, probably on interface but implementation is also supported.
 
 ```java
-@Transactional(schema = "customer")
 public interface ICustomerDao {
 }
 ```
 
 ```java
+@ApplicationScoped
+@Transactional(schema = "customer")
 public class CustomerDao implements ICustomerDao {
 	private final EntityManager em;
 

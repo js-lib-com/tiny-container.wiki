@@ -26,7 +26,7 @@ public class CustomerService {
 
 On runtime were client application is deployed, `@EJB` annotation required and environment variable that declares remote service implementation URL. This environment variable is similar to a [JNDI simple environment entry](Resource-Injection-Service#simple-environment-entry) and has the name `${interface-qualified-name}.url`, in our example `com.server.IHumanResources.url`. 
 
-`@EJB` environment value should be the URL of the server application where remote service implementation is running. Here is an example from Tomcat context descriptor.
+`@EJB` environment value should be the URL of the server application where remote service implementation is running. If remote application is not on server root, its context should be included. Here is an example from Tomcat context descriptor.
 
 ```xml
 <Context>

@@ -2,7 +2,9 @@ Transaction Service provides declarative transactions, both mutable and immutabl
 
 To add transactional support to a  managed class one should annotate the interface or implementation class with [@Transactional][Transactional-Annotation] annotation. A managed class annotated with `@Transactional` annotation is named a transactional managed class. A transactional managed class can use only a single persistence unit with the name declared as `schema` element of the `@Transactional` annotation.
 
-This annotation can be applied to individual methods or on entire class, in which case all public methods become transactional. `@Transactional` annotation on protected or private method is silently ignored.
+Usually `@Transactional` annotation is applied to entire class, in which case all public methods become transactional. There may be cases where business logic is mixed with transactional methods, in which case `@Transactional` annotation can be applied to individual methods; `@Transactional` annotation on protected or private method is silently ignored.
+
+`@Transactional` annotation is accompanied by [@Mutable](Mutable-Annotation) and [@Immutable](Immutable-Annotation) annotations to control which method are actually mutable. If no...
 
 ```java
 @ApplicationScoped

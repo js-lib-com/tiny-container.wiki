@@ -44,7 +44,7 @@ Servlet service is provided by `tiny-servlet` module that need to be included in
 ```
 
 ## Deployment Descriptor
-For our demo, all HTTP requests must be routed to `com.jslib.demo.dump.RequestDumpServlet` servlet. For this we need to declare the servlet on application deployment descriptor, __web.xml__. For servlet mapping use extension `/*` to match all requests. 
+For our demo, all HTTP requests must be routed to `com.jslib.demo.dump.RequestDumpServlet` servlet. For this need to declare the servlet on application deployment descriptor, __web.xml__. For servlet mapping use URL pattern `/*` to match all requests. 
 
 ```xml
 <web-app>

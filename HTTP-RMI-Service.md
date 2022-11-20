@@ -5,7 +5,7 @@ HTTP-RMI service uses com.jslib.container.rmi.HttpRmiServlet to expose applicati
 ## Server
 All that application developer should do to enable HTTP-RMI access is to mark managed class with [@Remote](Remote-Annotation) annotation. It is deployer responsibility to configure HTTP-RMI servlet and to map it, see [deployment descriptor](#deployment-descriptor).
 
-Although not mandatory, managed classes exposed remotely has a POJO interface and `@Remote` annotation is applied to implementation class. Interface is usually packaged in a client library that client applications use as [project dependency](#project-integration).
+Although not mandatory, managed classes exposed remotely has a POJO interface and `@Remote` annotation is applied to implementation class. Interface is usually packaged in a client library that client applications use as [compile dependency](#project-integration).
 
 ```java
 public interface IHumanResources {

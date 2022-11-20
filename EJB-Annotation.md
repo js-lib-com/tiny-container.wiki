@@ -3,6 +3,8 @@
 `@EJB` annotation can be applied only on fields and it has no parameters; it is a marker annotation. Because container uses Java dynamic proxy to inject remote managed class, annotated field type must be an interface. Also field should not be static nor final.
 
 ```java
+package com.server.IHumanResources;
+
 public class CustomerService {
 	@EJB
 	private IHumanResources humanResources;

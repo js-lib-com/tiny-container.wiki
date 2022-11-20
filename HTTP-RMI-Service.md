@@ -16,7 +16,20 @@ HTTP-RMI service uses com.jslib.container.rmi.HttpRmiServlet to expose applicati
 | 500 Internal Server Error | Exception on remote method execution. |
 
 ## Client
-Since HTTP-RMI uses standard HTTP protocol for transport, application services exposed by HTTP-RMI service are programming language agnostic. Any HTTP client or CLI tool can invoke remote services. Anyway, for Java clients there is [@EJB](EJB-Annotation) that inject a Java dynamic proxy for the remote interface.
+Since HTTP-RMI uses standard HTTP protocol for transport, application services exposed by HTTP-RMI service are programming language agnostic. Any HTTP client or CLI tool can invoke remote services. Anyway, for Java clients there is [EJB](EJB-Annotation) annotation that inject a Java dynamic proxy for the remote interface.
+
+Here, an hypothetic application service - `CustomerService`, invokes services deployed on a remote server. All that application code needs to know is the remote service interface that is provided by remote application via a client library.
+
+```java
+public class CustomerService {
+	@EJB
+	private IHumanResources humanResources;
+
+	public void getContract(int employeeID) {
+		Employee employee = humanResources.getEmployee(empoyeeID);
+	}
+}
+```
 
 ## Form Upload
 

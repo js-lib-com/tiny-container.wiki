@@ -53,8 +53,6 @@ On runtime were client application is deployed, `@EJB` annotation required an en
 </Context>
 ```
 
-## Request Routing
-
 ## Response Status
 | Status Code     | Description |
 |-----------------|-------------|

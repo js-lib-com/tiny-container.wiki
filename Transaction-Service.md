@@ -5,13 +5,13 @@ To add transactional support to a  managed class one should annotate the interfa
 This annotation can be applied to individual methods or on entire class, in which case all public methods become transactional. `@Transactional` annotation on protected or private method is silently ignored.
 
 ```java
+@ApplicationScoped
+@Transactional(schema = "customer")
 public interface ICustomerDao {
 }
 ```
 
 ```java
-@ApplicationScoped
-@Transactional(schema = "customer")
 public class CustomerDao implements ICustomerDao {
 	private final EntityManager em;
 

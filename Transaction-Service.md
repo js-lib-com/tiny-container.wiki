@@ -61,7 +61,9 @@ While is true that Tiny Container transaction service does not support distribut
 For that developer need to declare multiple persistence unit sections on `META-INF/persistence.xml` file, of course with unique names. Then need to create a transactional managed class for every persistence unit - a transactional managed class still deals only with a single persistence unit.
 
 ## Implicit Proxy
-Because `@Transactional` annotation is [implicit proxy](Transactional-Annotation#implicit-proxy), container knows to create a Java dynamic proxy when instantiate transactional managed class. This render [@ManagedBean](ManagedBean-Annotation) superfluous and as a consequence it can be omitted.
+Because `@Transactional` annotation is [implicit proxy](Transactional-Annotation#implicit-proxy), container knows to create a Java dynamic proxy when instantiate transactional managed class. The proxy handler takes care to execute managed method within transaction boundaries.
+
+This render [@ManagedBean](ManagedBean-Annotation) superfluous and as a consequence it can be omitted.
 
 ## Project Integration
 Transaction service is provided by `tiny-transaction` module and need to be included into project compile dependencies.

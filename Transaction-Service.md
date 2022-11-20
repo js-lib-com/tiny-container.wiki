@@ -30,7 +30,7 @@ public class CustomerDao implements ICustomerDao {
 
 ```xml
 <app>
-	<binding bind="jakarta.persistence.EntityManager" to="com.jslib.transaction.eclipselink.EntityManagerImpl" in="Singleton" />
+	<binding bind="jakarta.persistence.EntityManager" to="com.jslib.transaction.eclipselink.EntityManagerImpl" />
 	...
 </app>
 ```

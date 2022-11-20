@@ -18,7 +18,7 @@ Note that [@Transactional](Transactional-Annotation) managed classes are by defa
 @Immutable
 public interface ICustomerDao {
 	@Mutable
-	public Customer read(String customerId) {
+	public void create(Customer customer) {
 	}
 }
 ```

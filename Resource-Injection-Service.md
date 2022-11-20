@@ -17,7 +17,7 @@ public class Service {
 Resource adapter should be configured with connection properties, specific to runtime implementation. As an example, here is a database connector configuration in Tomcat context.
 
 ```xml
-<Context reloadable="true">
+<Context>
 	<Resource 
 		name="jdbc/database"
 		type="com.mchange.v2.c3p0.ComboPooledDataSource"
@@ -49,7 +49,7 @@ public class Service {
 Simple environment entries declaration depends on runtime implementation. As an example here is Tomcat context.
 
 ```xml
-<Context reloadable="true">
+<Context>
 	<Environment name="service.name" type="java.lang.String" value="Service Name" />
 </Context>
 ```
@@ -98,6 +98,7 @@ Resource Injection service is provided by `tiny-resource` module and need to be 
 - [Container Services](Container-Services)
 - [Context Parameter Service](Context-Parameter-Service)
 - [Resource Annotation](Resource-Annotation)
+- [EJB Annotation](EJB-Annotation)
 
 ---
 Last updated 1/9/2022.

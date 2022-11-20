@@ -64,10 +64,6 @@ On runtime were client application is deployed, `@EJB` annotation required an en
 | 404 Not Found   | Request URI does not map to any remote method. |
 | 500 Internal Server Error | Exception on remote method execution. |
 
-## Form Upload
-
-## Postman
-
 ## Project Integration
 Server application has compile time dependency on [@Remote](Remote-Annotation) annotation that is provided by [j(s) EE API](https://github.com/js-lib-com/api/wiki/EE-API), included in every Tiny Container application.
 
@@ -106,4 +102,4 @@ HTTP-RMI requests must be routed to `com.jslib.container.rmi.HttpRmiServlet` ser
 - [EJB Service](EJB-Service)
 
 ---
-
+Last updated 1/9/2022.

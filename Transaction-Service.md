@@ -36,6 +36,17 @@ public class CustomerDao implements ICustomerDao {
 </app>
 ```
 
+```xml
+<persistence>
+	<persistence-unit name="customer" transaction-type="RESOURCE_LOCAL">
+		<non-jta-data-source>java:comp/env/jdbc/customer</non-jta-data-source>
+		<shared-cache-mode>NONE</shared-cache-mode>
+
+		<class>com.jslib.demo.CustomerData</class>
+	</persistence-unit>
+</persistence>
+```
+
 ## Project Integration
 Transaction service is provided by `tiny-transaction` module and need to be included into project compile dependencies.
 

@@ -1,12 +1,8 @@
 Transaction Service provides declarative transactions, both mutable and immutable. It does support only local transactions, i.e. transactions performed on a single data source. For distributed transactions one may need to use an application server, like [Wildfly](https://www.wildfly.org/), or [Spring](https://spring.io/) platform.
 
-A managed class annotated with `@Transactional` annotation is named a transactional managed class. A transactional managed class can use only a single persistence unit with the name declared as `schema` element of the `@Transactional` annotation.
-
-Annotation `com.jslib.api.transaction.Transactional` is used by [Transaction Service](Transaction-Service) to mark a managed class as transactional.
+To add transactional support to a  managed class one should annotate the interface or implementation class with [@Transactional][Transactional-Annotation] annotation. A managed class annotated with `@Transactional` annotation is named a transactional managed class. A transactional managed class can use only a single persistence unit with the name declared as `schema` element of the `@Transactional` annotation.
 
 This annotation can be applied to individual methods or on entire class, in which case all public methods become transactional. `@Transactional` annotation on protected or private method is silently ignored.
-
-`@Transactional` annotation should be declared on managed classes, probably on interface but implementation is also supported.
 
 ```java
 public interface ICustomerDao {

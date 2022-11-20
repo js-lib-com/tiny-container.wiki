@@ -32,7 +32,9 @@ public class RequestDumpServlet extends AppServlet {
 ```
 
 ## Project Integration
-Servlet service is provided by `tiny-servlet` module that need to be included into project compile dependencies.
+Servlet service is provided by `tiny-servlet` module that need to be included into project compile dependencies. All other dependencies on servlet API, core libraries and container services are included automatically. 
+
+Note that current container uses `jakarta.servlet` packages and that need at least Tomcat 10.
 
 ```xml
 <dependency>

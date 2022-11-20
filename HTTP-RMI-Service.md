@@ -1,6 +1,6 @@
 HTTP-RMI service facilitates access to application services using HTTP-RMI - Hyper Text Remote Invocation, protocol. HTTP-RMI has the same grammar as HTTP but with slightly different semantic. Basically HTTP-RMI takes care to convey class and method names, to serialize invocation arguments and to deserialize returned value, if not void; see [protocol](HTTP-RMI-Protocol) description.
 
-HTTP-RMI service uses com.jslib.container.rmi.HttpRmiServlet to expose application services, declared remote accessible with [@Remote](Remote-Annotation) annotation. `@Remote` annotation may be accompanied by security related annotations: [@RolesAllowed](RolesAllowed-Annotation), [@DenyAll](DenyAll-Annotation) and [@PermitAll](PermitAll-Annotation). By default, if there is no security annotation declared, all methods are remotely accessible.
+HTTP-RMI service uses com.jslib.container.rmi.HttpRmiServlet to expose application services, declared remote accessible with [@Remote](Remote-Annotation) annotation.
 
 ## Server
 All that application developer should do to enable HTTP-RMI access is to mark managed class with `@Remote` annotation. It is deployer responsibility to configure HTTP-RMI servlet and to map it, see [deployment descriptor](#deployment-descriptor).
@@ -12,6 +12,8 @@ public interface IHumanResources {
 	Employee getEmployee(int employeeID);
 }
 ```
+
+ `@Remote` annotation may be accompanied by security related annotations: [@RolesAllowed](RolesAllowed-Annotation), [@DenyAll](DenyAll-Annotation) and [@PermitAll](PermitAll-Annotation). By default, if there is no security annotation declared, all methods are remotely accessible.
 
 ```java
 @Remote

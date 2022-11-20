@@ -4,17 +4,6 @@ HTTP-RMI service uses com.jslib.container.rmi.HttpRmiServlet to expose applicati
 
 ## Request Routing
 
-## Response Status
-| Status Code     | Description |
-|-----------------|-------------|
-| 200 OK          | Remote method successfully executed with value returned. |
-| 204 No Content  | Void remote method executed successfully. |
-| 400 Bad Request |  Business constrain broken, body contains `com.jslib.rmi.BusinessException` instance encoded `application/json`. |
-| 401 Unauthorized | Security constraint does not allow access from current request. |
-| 403 Forbidden | Server understood the request but actively refuses to process it; common cause may be Tomcat filtering by remote address. |
-| 404 Not Found   | Request URI does not map to any remote method. |
-| 500 Internal Server Error | Exception on remote method execution. |
-
 ## Client
 Since HTTP-RMI uses standard HTTP protocol for transport, application services exposed by HTTP-RMI service are programming language agnostic. Any HTTP client or CLI tool can invoke exposed services. Anyway, for Java clients there is [EJB](EJB-Annotation) annotation that inject a Java dynamic proxy for the remote interface.
 
@@ -42,6 +31,17 @@ On runtime were client application is deployed, `@EJB` annotation required and e
 	<Environment name="com.server.IHumanResources.url" type="java.lang.String" value="https://com.server/" />
 </Context>
 ```
+
+## Response Status
+| Status Code     | Description |
+|-----------------|-------------|
+| 200 OK          | Remote method successfully executed with value returned. |
+| 204 No Content  | Void remote method executed successfully. |
+| 400 Bad Request |  Business constrain broken, body contains `com.jslib.rmi.BusinessException` instance encoded `application/json`. |
+| 401 Unauthorized | Security constraint does not allow access from current request. |
+| 403 Forbidden | Server understood the request but actively refuses to process it; common cause may be Tomcat filtering by remote address. |
+| 404 Not Found   | Request URI does not map to any remote method. |
+| 500 Internal Server Error | Exception on remote method execution. |
 
 ## Form Upload
 

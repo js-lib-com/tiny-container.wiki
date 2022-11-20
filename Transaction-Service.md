@@ -1,6 +1,8 @@
 Declarative transactions, both mutable and immutable.
 
 
+A managed class annotated with `@Transactional` annotation is named a transactional managed class. A transactional managed class can use only a single persistence unit with the name declared as `schema` element of the `@Transactional` annotation.
+
 Annotation `com.jslib.api.transaction.Transactional` is used by [Transaction Service](Transaction-Service) to mark a managed class as transactional.
 
 This annotation can be applied to individual methods or on entire class, in which case all public methods become transactional. `@Transactional` annotation on protected or private method is silently ignored.
@@ -55,6 +57,11 @@ To integrate EclipseLink into application we need to declare injection binding f
 	...
 </app>
 ```
+
+## Multiple Databases
+While is true that Tiny Container transaction service does not support distributed transactions, application can use multiple databases, more accurately multiple data sources.
+
+For that developer need to declare multiple persistence unit sections on `META-INF/persistence.xml` file, of course with unique names. Then need to create a transactional managed class for every persistence unit - a transactional managed class still deals only with a single persistence unit.
 
 ## Project Integration
 Transaction service is provided by `tiny-transaction` module and need to be included into project compile dependencies.

@@ -36,7 +36,7 @@ Note that transactional managed classes are by default mutable. One can use `@Im
 @Immutable
 public interface ICustomerDao {
 	@Mutable
-	public Customer read(String customerId) {
+	public void create(Customer customer) {
 	}
 }
 ```

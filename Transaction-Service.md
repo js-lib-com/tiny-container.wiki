@@ -29,6 +29,8 @@ public class CustomerDao implements ICustomerDao {
 
 `@Transactional` annotation has an optional `schema` element; a schema simply groups together a number of resource objects. This allows to limit the scope of resource objects accessible from a transaction boundaries. Depending on implementation, transactional schema can have alternative names, e.g. JPA name it persistence unit.
 
+## EclispeLink
+
 ```xml
 <app>
 	<binding bind="jakarta.persistence.EntityManager" to="com.jslib.transaction.eclipselink.EntityManagerImpl" />
@@ -55,6 +57,17 @@ Transaction service is provided by `tiny-transaction` module and need to be incl
 	<groupId>com.js-lib</groupId>
 	<artifactId>tiny-transaction</artifactId>
 	<version>1.3.3</version>
+	<scope>provided</scope>
+</dependency>
+```
+
+If persistence provider is EclipseLink need also to include next dependency:
+
+```xml
+<dependency>
+	<groupId>com.js-lib</groupId>
+	<artifactId>js-eclipselink</artifactId>
+	<version>1.1.2</version>
 	<scope>provided</scope>
 </dependency>
 ```

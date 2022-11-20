@@ -58,6 +58,24 @@ JPA requires that persistence unit to be declared into `MTA-INF/persistence.xml`
 </persistence>
 ```
 
+Non-JTA data source is the JDNI name and should be declared as resource on runtime context. Here a Tomcat example; note that resource name `jdbc/customer` matches persistence unit JNDI name, relative to `java:comp/env/`.
+
+```xml
+<Context>
+	<Resource 
+		name="jdbc/customer"
+		type="com.mchange.v2.c3p0.ComboPooledDataSource"
+		factory="org.apache.naming.factory.BeanFactory"
+
+		driverClass="net.sourceforge.jtds.jdbc.Driver"
+		jdbcUrl="jdbc:jtds:sqlserver://database.host:1439/customer"
+
+		auth="Container" 
+		user="user" 
+		password="secret" />
+</Context>
+```
+
 There are currently two major JPA implementations: [Hibernate](https://hibernate.org/) and [EclispeLink](https://www.eclipse.org/eclipselink/). It seems that EclipseLink is the JPA reference implementation.
 
 To integrate EclipseLink into application we need to declare injection binding for entity manager implementation.  Here is an example for `WEB-INF/app.xml`.

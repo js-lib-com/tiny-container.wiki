@@ -16,7 +16,7 @@ public class CustomerService {
 ## Exceptions
 Tiny Container throws [Service Configuration Exception](Container-Exceptions#Service-Configuration-Exception) on container start if `@EJB` annotation is used on a static or final field or if field type is not an interface. 
 
-## Runtime Deployment
+## Deployment
 On runtime were client application is deployed, `@EJB` annotation required an environment variable that declares remote service implementation URL. This environment variable is similar to a [JNDI simple environment entry](Resource-Injection-Service#simple-environment-entry) and has the name `${interface-qualified-name}.url`, for example `com.server.IHumanResources.url`. 
 
 `@EJB` environment value should be the URL of the server where remote service implementation is deployed. Here is an example from Tomcat context descriptor.

@@ -88,7 +88,7 @@ To integrate EclipseLink into application we need to declare injection binding f
 ```
 
 ## Multiple Databases
-While is true that Tiny Container transaction service does not support distributed transactions, application can use multiple databases, more accurately multiple data sources.
+While is true that Tiny Container transaction service does not support distributed transactions, application can still use multiple databases, more accurately multiple data sources.
 
 For that developer need to declare multiple persistence unit sections on `META-INF/persistence.xml` file, of course with unique names. Then need to create a transactional managed class for every persistence unit - a transactional managed class still deals only with a single persistence unit.
 

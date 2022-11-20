@@ -26,7 +26,7 @@ public class HumanResources implements IHumanResources {
 ```
 
 ## Client
-Since HTTP-RMI uses standard HTTP protocol for transport, application services exposed by HTTP-RMI service are programming language agnostic. Any HTTP client or CLI tool can invoke exposed services. Anyway, for Java clients there is [EJB](EJB-Annotation) annotation that inject a Java dynamic proxy for the remote interface.
+Since HTTP-RMI uses standard HTTP protocol for transport, application services exposed by HTTP-RMI service are programming language agnostic. Any HTTP client or CLI tool can invoke exposed services. Anyway, for Java clients there is [EJB](EJB-Annotation) annotation that inject a Java dynamic proxy for the remote interface. Proxy handler takes care to create HTTP request, to serialize arguments and deserialize returned value.
 
 Here, an hypothetic application service - `CustomerService`, invokes services deployed on a remote server. All that application code needs to know is the remote service interface - `com.server.IHumanResources`, that is provided by remote application via a client library.
 

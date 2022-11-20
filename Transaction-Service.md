@@ -27,7 +27,7 @@ public class CustomerDao implements ICustomerDao {
 `@Transactional` annotation has an optional `schema` element; a schema simply groups together a number of resource objects. This allows to limit the scope of resource objects accessible from a transaction boundaries. Depending on implementation, transactional schema can have alternative names, e.g. JPA name it persistence unit.
 
 ## Immutable Transaction
-`@Transactional` annotation may be accompanied by [@Mutable](Mutable-Annotation) and [@Immutable](Immutable-Annotation) annotations to control which method are actually mutable. An immutable transaction is more lightweight, there this mutable control is a sort of optimization.
+`@Transactional` annotation may be accompanied by [@Mutable](Mutable-Annotation) and [@Immutable](Immutable-Annotation) annotations to control which method are actually mutable. An immutable transaction is more lightweight, therefore this mutable control is a sort of optimization.
 
 Note that [@Transactional](Transactional-Annotation) managed classes are by default mutable. One can use [@Immutable](Immutable-Annotation) to reverse this behavior and [@Mutable](Muttable-Annotation) to select only desired methods.
 

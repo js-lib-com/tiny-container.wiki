@@ -45,7 +45,7 @@ JPA requires that persistence unit to be declared into `MTA-INF/persistence.xml`
 </persistence>
 ```
 
-There are currently two major JPA implementations: Hibernate and [EclispeLink](https://www.eclipse.org/eclipselink/). It seems that EclipseLink is the JPA reference implementation.
+There are currently two major JPA implementations: [Hibernate](https://hibernate.org/) and [EclispeLink](https://www.eclipse.org/eclipselink/). It seems that EclipseLink is the JPA reference implementation.
 
 To integrate EclipseLink into application we need to declare injection binding for entity manager implementation.  Here is an example for `WEB-INF/app.xml`.
 

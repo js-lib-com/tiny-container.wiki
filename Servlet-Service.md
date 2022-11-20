@@ -1,4 +1,4 @@
-Servlet Service deals with Java Servlet integration with Tiny Container services and is mostly for container internals. It provides servlet base class `com.jslib.container.servlet.AppServlet` and support classes for HTTP marshaling.
+Servlet Service deals with Java Servlet integration with Tiny Container services and is mostly for container internals. It provides servlet base class `com.jslib.container.servlet.AppServlet`, access to container instance via inherited `getContainer()` method, and support classes for HTTP marshaling.
 
 Anyway, is not forbidden for application de develop custom servlets, when [container services](Container-Services) does not cover a particular need. For that only need to extend provided base class and override request handler. Here is an example of a servlet that dumps HTTP request to application logger.
 

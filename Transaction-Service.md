@@ -1,5 +1,33 @@
 Declarative transactions, both mutable and immutable.
 
+
+Annotation `com.jslib.api.transaction.Transactional` is used by [Transaction Service](Transaction-Service) to mark a managed class as transactional.
+
+This annotation can be applied to individual methods or on entire class, in which case all public methods become transactional. `@Transactional` annotation on protected or private method is silently ignored.
+
+`@Transactional` annotation should be declared on managed classes, probably on interface but implementation is also supported.
+
+```java
+@Transactional(schema = "customer")
+public interface ICustomerDao {
+}
+```
+
+```java
+public class CustomerDao implements ICustomerDao {
+	private final EntityManager em;
+
+	@Inject
+	public CustomerDao(EntityManager em) {
+		this.em = em;
+	}
+
+	...
+}
+```
+
+`@Transactional` annotation has an optional `schema` element; a schema simply groups together a number of resource objects. This allows to limit the scope of resource objects accessible from a transaction boundaries. Depending on implementation, transactional schema can have alternative names, e.g. JPA name it persistence unit.
+
 ## Project Integration
 Transaction service is provided by `tiny-transaction` module and need to be included into project compile dependencies.
 
@@ -7,6 +35,15 @@ Transaction service is provided by `tiny-transaction` module and need to be incl
 <dependency>
 	<groupId>com.js-lib</groupId>
 	<artifactId>tiny-transaction</artifactId>
-	<version>1.3.2</version>
+	<version>1.3.3</version>
 	<scope>provided</scope>
 </dependency>
+
+## References
+- [Container Services](Container Services)
+- [Transactional Annotation](Transactional-Annotation)
+- [Immutable Annotation](Immutable-Annotation)
+- [Mutable Annotation](Mutable-Annotation)
+- [Annotations](Annotations)
+
+---

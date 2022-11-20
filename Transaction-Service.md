@@ -81,6 +81,9 @@ If persistence provider is EclipseLink need also to include next runtime depende
 </dependency>
 ```
 
+## Implicit Proxy
+Because `@Transactional` annotation is [implicit proxy](Implicit-Proxy) container know to create a Java dynamic proxy when instantiate transactional managed class. This render [@ManagedBean](ManagedBean-Annotation) superfluous and as a consequence it can be omitted.
+
 ## References
 - [Container Services](Container-Services)
 - [Transactional Annotation](Transactional-Annotation)

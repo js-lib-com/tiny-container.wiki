@@ -18,10 +18,10 @@ HTTP-RMI service uses com.jslib.container.rmi.HttpRmiServlet to expose applicati
 ## Client
 Since HTTP-RMI uses standard HTTP protocol for transport, application services exposed by HTTP-RMI service are programming language agnostic. Any HTTP client or CLI tool can invoke remote services. Anyway, for Java clients there is [EJB](EJB-Annotation) annotation that inject a Java dynamic proxy for the remote interface.
 
-Here, an hypothetic application service - `CustomerService`, invokes services deployed on a remote server. All that application code needs to know is the remote service interface - `com.server.api.IHumanResources`, that is provided by remote application via a client library.
+Here, an hypothetic application service - `CustomerService`, invokes services deployed on a remote server. All that application code needs to know is the remote service interface - `com.server.IHumanResources`, that is provided by remote application via a client library.
 
 ```java
-package com.server.api.IHumanResources;
+package com.server.IHumanResources;
 
 public class CustomerService {
 	@EJB
@@ -33,13 +33,13 @@ public class CustomerService {
 }
 ```
 
-On runtime were client application is deployed, `@EJB` annotation required and environment variable that declares remote service implementation URL. This environment variable is similar to a [JNDI simple environment entry](Resource-Injection-Service#simple-environment-entry) and has the name `${interface-qualified-name}.url`, in our example `com.server.api.IHumanResources.url`. 
+On runtime were client application is deployed, `@EJB` annotation required and environment variable that declares remote service implementation URL. This environment variable is similar to a [JNDI simple environment entry](Resource-Injection-Service#simple-environment-entry) and has the name `${interface-qualified-name}.url`, in our example `com.server.IHumanResources.url`. 
 
 `@EJB` environment value should be the URL of the server where remote service implementation is deployed. Here is an example from Tomcat context descriptor.
 
 ```xml
 <Context reloadable="true">
-	<Environment name="com.server.api.IHumanResources.url" type="java.lang.String" value="https://com.server/api" />
+	<Environment name="com.server.IHumanResources.url" type="java.lang.String" value="https://com.server/" />
 </Context>
 ```
 

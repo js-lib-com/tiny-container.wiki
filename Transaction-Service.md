@@ -45,7 +45,8 @@ JPA requires that persistence unit to be declared into `MTA-INF/persistence.xml`
 ## EclispeLink
 A transactional managed class deals only with transaction border demarcation and delegates the actual persistence related logic to a persistence provider, currently EclipseLink.
 
-To integrate EclipseLink into 
+To integrate EclipseLink into application we need to declare injection binding for entity manager implementation.  Here is an example for `WEB-INF/app.xml`.
+
 ```xml
 <app>
 	<binding bind="jakarta.persistence.EntityManager" to="com.jslib.transaction.eclipselink.EntityManagerImpl" />

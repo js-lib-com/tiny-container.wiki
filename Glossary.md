@@ -1,3 +1,6 @@
+### Application Descriptor
+File `WEB-INF/app.xml` that define injector bindings. This file uses a domain specific language- see [Injector Bindings DSL](Injector-Bindings-DSL).
+
 ### Binding
 An injector binding is a relation between an [interface class](#Interface-Class) and an [implementation class](#Implementation-Class).
 

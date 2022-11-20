@@ -4,7 +4,7 @@ HTTP-RMI service uses com.jslib.container.rmi.HttpRmiServlet to expose applicati
 
 All that application developer should do to enable HTTP-RMI access is to mark managed class with `@Remote` annotation. It is deployer responsibility to configure HTTP-RMI servlet and to map it, see [deployment descriptor](#deployment-descriptor).
 
-Although not mandatory, managed classes exposed remotely has a POJO interface and `@Remote` annotation is applied to implementation class. Interface is usually packaged in a client library.
+Although not mandatory, managed classes exposed remotely has a POJO interface and `@Remote` annotation is applied to implementation class. Interface is usually packaged in a client library that client application used as [project dependency](#project-integration).
 
 ```java
 public interface IHumanResources {
@@ -70,18 +70,21 @@ On runtime were client application is deployed, `@EJB` annotation required and e
 ## Postman
 
 ## Project Integration
-HTTP-RMI service is provided by `tiny-http-rmi` module and need to be included into project runtime dependencies.
+Server application has compile time dependency on [@Remote](Remote-Annotation) annotation that is provided by [j(s) EE API](https://github.com/js-lib-com/api/wiki/EE-API), included in every Tiny Container application.
+
+Container HTTP-RMI service is provided by `tiny-http-rmi` module and need to be included into project runtime dependencies.
 
 ```xml
 <dependency>
 	<groupId>com.js-lib</groupId>
 	<artifactId>tiny-http-rmi</artifactId>
-	<version>1.3.2</version>
-	<scope>runtime</scope>
+	<version>1.3.3</version>
+	<scope>provided</scope>
 </dependency>
 ```
 
 ## Deployment Descriptor
+... Here is a Tomcat example.
 
 ```xml
 <web-app>

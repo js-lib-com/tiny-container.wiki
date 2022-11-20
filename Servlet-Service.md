@@ -1,28 +1,14 @@
-Servlet Service deals with Java Servlet integration with Tiny Container services and is mostly for container internals. Anyway, is not forbidden for application de develop custom servlets, when [container services](Container-Services) does not cover a particular need.
+Servlet Service deals with Java Servlet integration with Tiny Container services and is mostly for container internals. It provides servlet base class `com.jslib.container.servlet.AppServlet` and support classes for HTTP marshaling.
+
+Anyway, is not forbidden for application de develop custom servlets, when [container services](Container-Services) does not cover a particular need. For that only need to extend provided base class and override request handler. Here is an example of a servlet that dumps HTTP request to application logger.
 
 ```java
-public class GitLabWebHookReceiver extends AppServlet {
+public class RequestDumpServlet extends AppServlet {
 	private static final long serialVersionUID = 8055807882449907437L;
-	private static final Log log = LogFactory.getLog(GitLabWebHookReceiver.class);
-
-	private final WebHookManager manager;
-
-	public GitLabWebHookReceiver() {
-		log.trace("GitLabWebHookReceiver()");
-		this.manager = new WebHookManager();
-	}
+	private static final Log log = LogFactory.getLog(RequestDumpServlet.class);
 
 	@Override
 	protected void handleRequest(RequestContext context) throws IOException, ServletException {
-		log.trace("handleRequest(RequestContext)");
-		
-//		try {
-//			manager.handleEvent(context.getRequest());
-//		} catch (GitLabApiException e) {
-//			// TODO Auto-generated catch block
-//			e.printStackTrace();
-//		}
-		
 		HttpServletRequest r = context.getRequest();
 
 		log.debug("RemoteAddr: %s", r.getRemoteAddr());
@@ -43,7 +29,6 @@ public class GitLabWebHookReceiver extends AppServlet {
 		log.debug(body);
 	}
 }
-
 ```
 
 ## Project Integration

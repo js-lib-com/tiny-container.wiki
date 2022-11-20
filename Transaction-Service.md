@@ -78,7 +78,7 @@ Non-JTA data source is the JDNI name and should be declared as resource on runti
 
 There are currently two major JPA implementations: [Hibernate](https://hibernate.org/) and [EclispeLink](https://www.eclipse.org/eclipselink/). It seems that EclipseLink is the JPA reference implementation.
 
-To integrate EclipseLink into application we need to declare injection binding for entity manager implementation.  Here is an example for `WEB-INF/app.xml`.
+To integrate EclipseLink into application we need to declare injection binding for entity manager implementation.  Here is an example for application descriptor - `WEB-INF/app.xml` file.
 
 ```xml
 <app>

@@ -25,7 +25,7 @@ On runtime were client application is deployed, `@EJB` annotation required an en
 
 ```xml
 <Context>
-	<Environment name="com.server.IHumanResources.url" type="java.lang.String" value="https://com.server/hr/" />
+	<Environment name="com.server.IHumanResources.url" type="java.lang.String" value="https://com.server/" />
 </Context>
 ```
 

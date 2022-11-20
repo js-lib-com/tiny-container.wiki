@@ -1,4 +1,4 @@
-Transaction Service provides declarative transactions, both mutable and immutable. It does support only local transactions, i.e. transactions performed on a single data source. For distributed transactions one may need to use an application server like [Wildfly](https://www.wildfly.org/) or [Spring](https://spring.io/) platform.
+Transaction Service provides declarative transactions, both mutable and immutable. It does support only local transactions, i.e. transactions performed on a single data source. For distributed transactions one may need to use an application server, like [Wildfly](https://www.wildfly.org/), or [Spring](https://spring.io/) platform.
 
 A managed class annotated with `@Transactional` annotation is named a transactional managed class. A transactional managed class can use only a single persistence unit with the name declared as `schema` element of the `@Transactional` annotation.
 

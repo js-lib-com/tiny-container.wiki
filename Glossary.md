@@ -18,6 +18,9 @@ A concrete class that can be instantiated. On [injector](#Injector), implementat
 ### Interface Class
 Interface class is a class used to identify both [managed classes](#Managed-Class) and [injector bindings](#Binding). It usually is indeed Java interface. Anyway, it can be as well an abstract or even a concrete base class; the point is, interface class ... [implementation class](#Implementation-Class) must be assignable to its interface class.
 
+### JPA
+Jakarta Persistence API is the normative specification for persistence services into both standard and enterprise editions.
+
 ### Managed Class
 Class managed by container.
 

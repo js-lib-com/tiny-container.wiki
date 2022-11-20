@@ -2,6 +2,24 @@ HTTP-RMI service facilitates access to application services using HTTP-RMI - Hyp
 
 HTTP-RMI service uses com.jslib.container.rmi.HttpRmiServlet to expose application services, declared remote accessible with [@Remote](Remote-Annotation) annotation.
 
+All that application developer should do to enable HTTP-RMI access is to mark managed class with `@Remote` annotation. It is deployer responsibility to configure HTTP-RMI servlet and to map it, see [deployment](#deployment).
+
+```java
+public interface IHumanResources {
+	Employee getEmployee(int employeeID);
+}
+```
+
+```java
+@Remote
+public class HumanResources implements IHumanResources {
+	public Employee getEmployee(int employeeID) {
+		...
+		return employee;
+	}
+}
+```
+
 ## Request Routing
 
 ## Security

@@ -45,7 +45,7 @@ public interface ICustomerDao {
 ## JPA
 JPA - Jakarta Persistence API is the normative specification for persistence services into both standard and enterprise editions; Tiny Container transaction service is in fact a thin wrapper for JPA services.
 
-JPA requires that persistence unit to be declared into `MTA-INF/persistence.xml` file. Note that persistence unit name matches above transactional schema - that is, both are `customer`.
+JPA requires that persistence unit to be declared into `MTA-INF/persistence.xml` file. Note that persistence unit name matches above transactional schema - that is, both are `customer`. Also, transaction type is always `RESOURCE_LOCAL`. 
 
 ```xml
 <persistence>

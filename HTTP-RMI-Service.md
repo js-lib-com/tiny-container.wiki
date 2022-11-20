@@ -1,10 +1,6 @@
-HTTP-RMI service facilitates access to application services using [HTTP-RMI Protocol](HTTP-RMI-Protocol).
+HTTP-RMI service facilitates access to application services using HTTP-RMI - Hyper Text Remote Invocation, protocol. HTTP-RMI has the same grammar as HTTP but with slightly different semantic. Basically HTTP-RMI takes care to convey class and method names, to serialize invocation arguments and to deserialize returned value, if not void; see [protocol](HTTP-RMI-Protocol) description.
 
 HTTP-RMI service uses com.jslib.container.rmi.HttpRmiServlet to expose application services, declared remote accessible with [@Remote](Remote-Annotation) annotation.
-
-Since HTTP protocol is used for transport, application services exposed by HTTP-RMI service is programming language agnostic. Anyway, for Java clients there is EJB...
-
-On Java clients there is a dynamic proxy that allows accessing remote methods using member access operator, that is, dot notation. This client proxy uses HTTP-RMI protocol to convey class and method names, to serialize invocation arguments and to deserialize returned value, if not void. 
 
 ## Request Routing
 
@@ -18,6 +14,9 @@ On Java clients there is a dynamic proxy that allows accessing remote methods us
 | 403 Forbidden | Server understood the request but actively refuses to process it; common cause may be Tomcat filtering by remote address. |
 | 404 Not Found   | Request URI does not map to any remote method. |
 | 500 Internal Server Error | Exception on remote method execution. |
+
+## Client
+Since HTTP-RMI uses standard HTTP protocol for transport, application services exposed by HTTP-RMI service are programming language agnostic. Any HTTP client or CLI tool can invoke remote services. Anyway, for Java clients there is [@EJB](EJB-Annotation) that inject a Java dynamic proxy for the remote interface.
 
 ## Form Upload
 

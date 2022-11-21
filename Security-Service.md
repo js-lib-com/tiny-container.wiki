@@ -13,9 +13,11 @@ public class AdminService {
 ## Role Based Authorization
 
 ## Authentication Only
-There are use cases where roles based [authorization](#authorization) is not necessary and is enough to know that user is authenticated.
- 
-The result is: only `publicMethod` is accessible from remote clients.
+There are use cases where roles based [authorization](#authorization) is not necessary and is enough to know that user is authenticated - grant the same security level to all authenticated users.
+
+For that mark managed class with [@DenyAll](DenyAll-Annotation) annotation and selectively allows individual methods using [@PermitAll](PermitAll-Annotation) annotation. The result is: only `publicMethod` is accessible from remote clients.
+
+Note that `@DenyAll` and `@PermitAll` annotations apply to all authenticated users.
 
 ```java
 @Remote

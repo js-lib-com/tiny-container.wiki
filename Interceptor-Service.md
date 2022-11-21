@@ -28,6 +28,9 @@ Both interfaces provide access to managed method and invocation arguments - poss
 
 If interceptor logic fails, interceptor service throws `com.jslib.lang.InvocationException` and current execution context fails.
 
+## Warning
+Interceptor service is using not standard [Intercepted Annotation](Intercepted-Annotation) annotation and should be avoided if business code portability is desired.
+
 ## Project Integration
 Interceptor service is provided by `tiny-interceptor` module and need to be included into project dependencies.
 

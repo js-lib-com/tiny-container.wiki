@@ -10,7 +10,8 @@ public class AdminService {
 }
 ```
 
-If, at application level, there is no annotations related to security, security service is not enabled and all web methods are publicly accessible.
+## Warning
+If, at application level, there is no annotations related to security, security service is not enabled - even if present on runtime dependencies, and all web methods are publicly accessible.
 
 ## References
 - [Container Services](Container-Services)

@@ -46,7 +46,7 @@ public class Service {
 ```
 
 ## Security Provider
-When using container security service users and roles are not managed by application but by container security provider. The exact way user management happens is not in scope but for example here is Tomcat users file.
+When using container security service users and roles are not managed by application but by container security provider. The exact way user management happens is not in scope, but here is an example of Tomcat users file.
 
 ```xml
 <tomcat-users>

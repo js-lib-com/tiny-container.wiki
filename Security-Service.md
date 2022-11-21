@@ -10,8 +10,11 @@ public class AdminService {
 }
 ```
 
-## 
+## Role Based Authorization
 
+## Authentication Only
+There are use cases where roles based [authorization](#authorization) is not necessary and is enough to know that user is authenticated.
+ 
 The result is: only `publicMethod` is accessible from remote clients.
 
 ```java

@@ -1,8 +1,16 @@
-Security service allows or denies execution from remote clients of managed methods exposed by [Web services](Web-Services).
+Security service allows or denies execution from remote clients of the managed methods exposed by [Web services](Web-Services).
 
-Declarative, roles based, access authorization to application resources.
+For a managed method to be executed from remote clients it should be marked with [@Remote](Remote-Annotation) - such a method is named _web method_.
 
-If there is no annotations related to security, security service is not enabled and all business methods are publicly accessible.
+```java
+@Remote
+public class AdminService {
+	@RolesAllowed("admin")
+	public void process() { }
+}
+```
+
+If, at application level, there is no annotations related to security, security service is not enabled and all web methods are publicly accessible.
 
 ## References
 - [Container Services](Container-Services)

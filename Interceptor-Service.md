@@ -24,7 +24,7 @@ public class Audit implements PreInvokeInterceptor, PostInvokeInterceptor {
 }
 ```
 
-Both interfaces provides access to managed method and invocation arguments - possible empty but never null; post-interceptor, also returned value - possible null.
+Both interfaces provide access to managed method and invocation arguments - possible empty but never null; post-interceptor, also returned value - possible null.
 
 If interceptor logic fails, interceptor service throws `com.jslib.lang.InvocationException` and current execution context fails.
 

@@ -11,6 +11,9 @@ public class AdminService {
 ```
 
 ## 
+
+The result is: only `publicMethod` is accessible from remote clients.
+
 ```java
 @Remote
 @DenyAll
@@ -21,6 +24,8 @@ public class Service {
 	public void publicMethod() { }
 }
 ```
+
+The same result can be achieved using only the `@Remote` annotation. Less wordy, but perhaps less explicit about intent and perhaps more prone to security issues.
 
 ```java
 public class Service {

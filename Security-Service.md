@@ -10,6 +10,27 @@ public class AdminService {
 }
 ```
 
+## 
+```java
+@Remote
+@DenyAll
+public class Service {
+	public void privateMethod();
+
+	@PermitAll
+	public void publicMethod() { }
+}
+```
+
+```java
+public class Service {
+	public void privateMethod();
+
+	@Remote
+	public void publicMethod() { }
+}
+```
+
 ## Warning
 If, at application level, there is no annotation related to security, security service is not enabled - even if present on runtime dependencies, and all web methods are publicly accessible.
 

@@ -28,8 +28,6 @@ public class Audit implements PreInvokeInterceptor, PostInvokeInterceptor {
 
 If interceptor logic fails, interceptor service throws `com.jslib.lang.InvocationException` and current execution context fails.
 
-Execute custom made interceptor logic before, after or around the business methods.
-
 ## Project Integration
 
 ```xml

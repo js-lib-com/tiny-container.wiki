@@ -1,4 +1,4 @@
-Security service allows or denies execution from remote clients of the managed methods exposed by [Web services](Web-Services).
+Security service allows or denies execution from remote clients of the managed methods exposed by [Web services](Web-Services). If access is denied container respond with `401 Unauthorized`.
 
 For a managed method to be executed from remote clients it should be marked with [@Remote](Remote-Annotation) - such a method is named _web method_.
 

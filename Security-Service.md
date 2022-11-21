@@ -1,6 +1,6 @@
 Security service allows or denies execution from remote clients of the managed methods exposed by [Web services](Web-Services). If access is denied container responds with `401 Unauthorized`. 
 
-This service leverages container based security; security service implementation is actually a thin wrapper on container security. If application implements its own security model this security service is not usable.
+This service leverages runtime container based security; security service implementation is actually a thin wrapper on container security. If application implements its own security model this security service is not usable.
 
 For a managed method to be executed from remote clients it should be marked with [@Remote](Remote-Annotation) - such a method is named _web method_.
 
@@ -43,6 +43,19 @@ public class Service {
 	@Remote
 	public void publicMethod() { }
 }
+```
+
+## Security Provider
+When using container security service users and roles are not managed by application but by container or third party services. The exact way user management happens is not in scope but for example here is Tomcat users file.
+
+```xml
+<tomcat-users>
+	<role rolename="EDITOR"/>
+	<role rolename="VIEWER"/>
+
+	<user username="john" password="secret" roles="EDITOR" />
+	<user username="jane" password="secret" roles="VIEWER" />
+</tomcat-users>
 ```
 
 ## Warning

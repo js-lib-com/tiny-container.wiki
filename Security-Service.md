@@ -12,6 +12,8 @@ public class AdminService {
 }
 ```
 
+Security service uses the core concepts of authentication and authorization.
+
 ## Role Based Authorization
 
 ## Authentication Only

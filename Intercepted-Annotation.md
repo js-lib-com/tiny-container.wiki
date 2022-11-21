@@ -13,7 +13,7 @@ public class CustomerService {
 ```
 
 ## Warning
-This annotation is not standard and should be avoided if business code portability is desired.
+This annotation is not standard and should be avoided if application code portability is an issue.
 
 ## References
 - [Interceptor Service](Interceptor-Service)

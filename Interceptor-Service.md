@@ -1,4 +1,4 @@
-The Interceptor service executes custom cross-cutting logic across, before or/and after a business method each time the latter is invoked. For that uses [@Intercepted](Intercepted-Annotation) annotation to declare interceptor class.
+The Interceptor service executes custom cross-cutting logic before or/and after a business method each time the latter is invoked. For that it uses [@Intercepted](Intercepted-Annotation) annotation to declare interceptor class.
 
 Usually `@Intercepted` annotation is declared on specific instance method. Method should be public; using this annotation on private or protected methods is silently ignored. `@Intercepted` annotation can be used also on managed class, in which case all public method are intercepted.
 

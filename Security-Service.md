@@ -15,6 +15,8 @@ public class AdminService {
 Security service uses the core concepts of authentication and authorization.
 
 ## Default Security
+Event if present on runtime dependencies, security service is enabled only if, at application level, there is at least one security related annotation.
+
 If security service is not enabled all managed classes annotated with `@Remote` annotation are, by default, accessible from remote clients.
 
 If security service is enabled a managed class annotated with `@Remote` annotation is, by default, private... CHECK IT!

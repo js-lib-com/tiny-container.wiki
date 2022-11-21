@@ -14,6 +14,11 @@ public class AdminService {
 
 Security service uses the core concepts of authentication and authorization.
 
+## Default Security
+If security service is not enabled all managed classes annotated with `@Remote` annotation are, by default, accessible from remote clients.
+
+If security service is enabled a managed class annotated with `@Remote` annotation is, by default, private... CHECK IT!
+
 ## Role Based Authorization
 
 ## Authentication Only

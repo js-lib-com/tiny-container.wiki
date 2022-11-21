@@ -1,4 +1,4 @@
-The Interceptor service executes custom cross-cutting logic across, before, after, or around a business method each time the latter is invoked.
+The Interceptor service executes custom cross-cutting logic across, before or/and after a business method each time the latter is invoked.
 
 ```java
 public class CustomerService {
@@ -10,10 +10,10 @@ public class CustomerService {
 
 ```java
 public class Audit implements PreInvokeInterceptor, PostInvokeInterceptor {
-	public void preInvoke(ManagedMethod managedMethod, Object[] parameters) throws Exception {
+	public void preInvoke(ManagedMethod method, Object[] parameters) throws Exception {
 	}
 
-	public void postInvoke(ManagedMethod managedMethod, Object[] parameters, Object returnValue) throws Exception {
+	public void postInvoke(ManagedMethod method, Object[] parameters, Object value) throws Exception {
 	}
 }
 ```

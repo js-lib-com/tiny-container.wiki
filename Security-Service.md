@@ -58,6 +58,8 @@ When using container security service users and roles are not managed by applica
 </tomcat-users>
 ```
 
+Defined users can be used with both [role based security](role-based-security) and [authentication only](authentication-only) security models.
+
 ## Warning
 If, at application level, there is no annotation related to security, security service is not enabled - even if present on runtime dependencies, and all web methods are publicly accessible.
 

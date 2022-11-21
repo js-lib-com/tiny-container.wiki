@@ -14,8 +14,6 @@ Depending on when interceptor class need to be executed, it should implement one
 - `com.jslib.container.interceptor.PreInvokeInterceptor`: executed before business method invocation,
 - `com.jslib.container.interceptor.PostInvokeInterceptor`: executed after business method but before returning to caller.
 
-Both interfaces provides access to managed method and invocation arguments - possible empty but never null; post-interceptor, also returned value - possible null.
-
 ```java
 public class Audit implements PreInvokeInterceptor, PostInvokeInterceptor {
 	public void preInvoke(ManagedMethod method, Object[] parameters) throws Exception {
@@ -25,6 +23,8 @@ public class Audit implements PreInvokeInterceptor, PostInvokeInterceptor {
 	}
 }
 ```
+
+Both interfaces provides access to managed method and invocation arguments - possible empty but never null; post-interceptor, also returned value - possible null.
 
 If interceptor logic fails, interceptor service throws `com.jslib.lang.InvocationException` and current execution context fails.
 

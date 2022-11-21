@@ -50,11 +50,8 @@ When using container security service users and roles are not managed by applica
 
 ```xml
 <tomcat-users>
-	<role rolename="EDITOR"/>
-	<role rolename="VIEWER"/>
-
-	<user username="john" password="secret" roles="EDITOR" />
-	<user username="jane" password="secret" roles="VIEWER" />
+	<role rolename="admin"/>
+	<user username="john" password="secret" roles="admin" />
 </tomcat-users>
 ```
 

@@ -1,4 +1,4 @@
-Security service allows or denies execution from remote clients to managed methods exposed by [Web Services](Web-Services).
+Security service allows or denies execution from remote clients of managed methods exposed by [Web services](Web-Services).
 
 Declarative, roles based, access authorization to application resources.
 

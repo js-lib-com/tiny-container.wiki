@@ -29,6 +29,7 @@ Both interfaces provide access to managed method and invocation arguments - poss
 If interceptor logic fails, interceptor service throws `com.jslib.lang.InvocationException` and current execution context fails.
 
 ## Project Integration
+Interceptor service is provided by `tiny-interceptor` module and need to be included into project dependencies.
 
 ```xml
 <dependency>

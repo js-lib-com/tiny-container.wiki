@@ -8,7 +8,7 @@ If there is no annotations related to security, security service is not enabled 
 - [Container Services](Container-Services)
 - [Web Services](Web-Services)
 - [Remote Annotation](Remote-Annotation)
-- [RolesAllowed-Annotation](RolesAllowed Annotation)
+- [RolesAllowed Annotation](RolesAllowed-Annotation)
 - [DenyAll Annotation](DenyAll-Annotation)
 - [PermitAll Annotation](PermitAll-Annotation)
 

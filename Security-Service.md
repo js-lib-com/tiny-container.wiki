@@ -94,10 +94,10 @@ A nonce user has access only one time and for a short period of time. After nonc
 @Remote
 public class Service {
 	@PermitAll
-	public void validateCoupon(String couponCode) {
-		if(isCouponValid(couponCode) {
+	public void validateCoupon(String code) {
+		if(isCouponValid(code) {
 			Principal principal = new NonceUser(60);
-			securityContext.authenticate(principal);
+			security.authenticate(principal);
 		}
 	}
 }

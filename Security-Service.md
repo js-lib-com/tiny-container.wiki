@@ -1,6 +1,6 @@
 Security service allows or denies execution from remote clients of the managed methods exposed by [Web services](Web-Services). If access is denied container responds with `401 Unauthorized`. 
 
-This service is a container based security; if application implements its own security model container security service is not usable.
+This service is a container based security model; if application implements its own security model container security service is not usable.
 
 For a managed method to be executed from remote clients it should be marked with [@Remote](Remote-Annotation) - such a method is named _web method_.
 

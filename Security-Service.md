@@ -51,15 +51,17 @@ Both both [role based security](#role-based-authorization) and [authentication o
 @Remote
 public class Service {
 	private final ISecurityContext security;
+	private final IUsersManager users;
 
 	@Inject
-	public Service(ISecurityContext security) {
+	public Service(ISecurityContext security, IUsersManager users) {
 		this.security = security;
+		this.users = users;
 	}
 
 	@PermitAll
 	public Principal login(Login login) {
-		Principal = getPrincipal(login);
+		Principal = users.getPrincipal(login);
 		if(principal != null) {
 			security.authenticate(principal);
 		}

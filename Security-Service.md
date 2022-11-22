@@ -92,6 +92,8 @@ public class Service {
 ## Nonce User
 A nonce user has access only one time and for a short period of time. After nonce user authenticated container takes care to invalidate the session on nonce expiration; nonce expiration time is provided at nonce creation, in seconds.
 
+An example use case would be granting guest access to private resources based on a coupon or credit points of some sort.
+
 ```java
 import com.jslib.container.security.NonceUser;
 
@@ -107,7 +109,7 @@ public class Service {
 }
 ```
 
-An example use case would be granting guest access to private resources based on a coupon or credit points of some sort. Guest user is requested to enter coupon code; application checks coupon validity then creates a `nonce` principal and authenticate it. Security context takes care to auto-logout
+Guest user is requested to enter coupon code; application checks coupon validity then creates a `nonce` principal and authenticate it. Security context takes care to auto-logout
 `nonce` principal after a short inactivity interval.
 
 ## Default Security

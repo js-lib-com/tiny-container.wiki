@@ -47,9 +47,9 @@ For both [role based security](#role-based-authorization) and [authentication on
 
 It may be the case when container implementation does not cover application needs, in which case application can integrate its own users management solution. In this case application provides API for user login and logout and uses `com.jslib.container.spi.ISecurityContext` interface - provided by container SPI, to authenticate the user.
 
-`com.jslib.lang.RolesPrincipal`
-
 ```java
+import com.jslib.lang.RolesPrincipal;
+
 public class User implements RolesPrincipal {
 	public String getName() {}
 
@@ -58,6 +58,8 @@ public class User implements RolesPrincipal {
 ```
 
 ```java
+import com.jslib.container.spi.ISecurityContext;
+
 @Remote
 public class Service {
 	private final ISecurityContext security;

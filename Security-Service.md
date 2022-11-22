@@ -2,17 +2,6 @@ Security service allows or denies execution from remote clients of the managed m
 
 For a managed method to be executed from remote clients it should be marked with [@Remote](Remote-Annotation) annotation - such a method is named _web method_. For fine access control at every web method use one of the security related annotation: [@RolesAllowed](RolesAllowed-Annotation), [@DenyAll](DenyAll-Annotation) and [@PermitAll](PermitAll-Annotation).
 
-## Role Based Authorization
-
-
-```java
-@Remote
-public class AdminService {
-	@RolesAllowed("admin")
-	public void process() { }
-}
-```
-
 ## Authentication Only
 There are use cases where roles based [authorization](#authorization) is not necessary and is enough to know that user is authenticated - grant the same security level to all authenticated users.
 
@@ -39,6 +28,17 @@ public class Service {
 
 	@Remote
 	public void publicMethod() { }
+}
+```
+
+## Role Based Authorization
+
+
+```java
+@Remote
+public class AdminService {
+	@RolesAllowed("admin")
+	public void process() { }
 }
 ```
 

@@ -87,6 +87,13 @@ public class Service {
 }
 ```
 
+## Nonce User
+A nonce user has access only one time and for a short period of time. Container takes care to quickly invalidate the session. Default value for session duration is 10 seconds.
+
+An example use case would be granting guest access to private resources based on a coupon or credit points of some sort. Guest user is requested to enter coupon code; application checks coupon validity then creates a `nonce` principal and authenticate it. Security context takes care to auto-logout
+`nonce` principal after a short inactivity interval.
+
+`com.jslib.container.security.NonceUser`
 
 
 ## Default Security

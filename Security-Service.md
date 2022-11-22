@@ -70,7 +70,7 @@ public class Service {
 		security.logout();
 	}
 
-	@Remote
+	@RoleAllowed("admin")
 	public void publicMethod() { }
 }
 ```

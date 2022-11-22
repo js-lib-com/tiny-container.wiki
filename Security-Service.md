@@ -45,7 +45,19 @@ public class Service {
 ```
 
 ## Application Security
-Both both [role based security](#role-based-authorization) and [authentication only](#authentication-only) security models are container provided security. Anyway, application can decide to implement its own security model, if container security model does not cover its needs.
+For both [role based security](#role-based-authorization) and [authentication only](#authentication-only) security models, users management is provided by container, see [Security Provider](#security-provider). 
+
+It may be the case when container implementation does not cover application needs, in which case application can integrate its own users management solution. In this case application provides API for user login and logout and uses `com.jslib.container.spi.ISecurityContext` interface - provided by container SPI, to authenticate the user.
+
+`com.jslib.lang.RolesPrincipal`
+
+```java
+public class User implements RolesPrincipal {
+	public String getName() {}
+
+	public String[] getRoles() {}
+}
+```
 
 ```java
 @Remote
@@ -61,11 +73,11 @@ public class Service {
 
 	@PermitAll
 	public Principal login(Login login) {
-		Principal = users.getPrincipal(login);
-		if(principal != null) {
-			security.authenticate(principal);
+		User user = users.getPrincipal(login);
+		if(user != null) {
+			security.authenticate(user);
 		}
-		return principal;
+		return user;
 	}
 
 	public void logout() {
@@ -76,6 +88,7 @@ public class Service {
 	public void business() { }
 }
 ```
+
 
 
 ## Default Security

@@ -52,7 +52,9 @@ If security service is not enabled all managed classes annotated with `@Remote` 
 If security service is enabled a managed class annotated with `@Remote` annotation is, by default, private... CHECK IT!
 
 ## Security Provider
-When using container security service users and roles are not managed by application but by container security provider. The exact way user management happens is not in scope, but here is an example of Tomcat users file.
+When using container security service users and roles are not managed by application but by container security provider - security service implementation is actually a thin wrapper on security provider.
+
+The exact way user management happens is not in scope, but here is an example of Tomcat users file.
 
 ```xml
 <tomcat-users>

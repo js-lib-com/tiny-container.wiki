@@ -120,6 +120,8 @@ Defined users can be used with both [role based security](#role-based-authorizat
 ## Warning
 If, at application level, there is no annotation related to security, security service is not enabled - even if present on runtime dependencies, and all web methods are publicly accessible.
 
+Also, both [application security](#application-security) and [nonce user](nonce-user) are Tiny Container custom solutions that should be avoided if application code portability matters.
+
 ## References
 - [Container Services](Container-Services)
 - [Web Services](Web-Services)

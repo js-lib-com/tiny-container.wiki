@@ -88,13 +88,21 @@ public class Service {
 ```
 
 ## Nonce User
-A nonce user has access only one time and for a short period of time. Container takes care to quickly invalidate the session. Default value for session duration is 10 seconds.
+A nonce user has access only one time and for a short period of time. After nonce user authenticated container takes care to invalidate the session on nonce expiration; nonce expiration time is provided at nonce creation, in seconds.
+
+```java
+public class Service {
+	public void validateCoupon(String couponCode) {
+		if(isCouponValid(couponCode) {
+			Principal principal = new NonceUser(60);
+			securityContext.authenticate(principal);
+		}
+	}
+}
+```
 
 An example use case would be granting guest access to private resources based on a coupon or credit points of some sort. Guest user is requested to enter coupon code; application checks coupon validity then creates a `nonce` principal and authenticate it. Security context takes care to auto-logout
 `nonce` principal after a short inactivity interval.
-
-`com.jslib.container.security.NonceUser`
-
 
 ## Default Security
 Event if present on runtime dependencies, security service is enabled only if, at application level, there is at least one security related annotation.

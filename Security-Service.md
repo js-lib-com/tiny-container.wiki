@@ -4,6 +4,11 @@ This service leverages runtime container based security; security service implem
 
 For a managed method to be executed from remote clients it should be marked with [@Remote](Remote-Annotation) - such a method is named _web method_.
 
+Security service uses the core concepts of authentication and authorization.
+
+## Role Based Authorization
+
+
 ```java
 @Remote
 public class AdminService {
@@ -11,10 +16,6 @@ public class AdminService {
 	public void process() { }
 }
 ```
-
-Security service uses the core concepts of authentication and authorization.
-
-## Role Based Authorization
 
 ## Authentication Only
 There are use cases where roles based [authorization](#authorization) is not necessary and is enough to know that user is authenticated - grant the same security level to all authenticated users.

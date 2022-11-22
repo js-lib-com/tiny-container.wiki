@@ -73,7 +73,7 @@ public class Service {
 	}
 
 	@RoleAllowed("admin")
-	public void publicMethod() { }
+	public void business() { }
 }
 ```
 

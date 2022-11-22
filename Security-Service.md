@@ -1,6 +1,6 @@
 Security service allows or denies execution from remote clients of the managed methods exposed by [Web services](Web-Services). If access is denied container responds with `401 Unauthorized`. 
 
-For a managed method to be executed from remote clients it should be marked with [@Remote](Remote-Annotation) annotation - such a method is named _web method_. For fine access control at every web method use one of security related annotation: [@RolesAllowed](RolesAllowed-Annotation), [@DenyAll](DenyAll-Annotation) and [@PermitAll](PermitAll-Annotation).
+For a managed method to be executed from remote clients it should be marked with [@Remote](Remote-Annotation) annotation - such a method is named _web method_. For fine access control at every web method use one of the security related annotation: [@RolesAllowed](RolesAllowed-Annotation), [@DenyAll](DenyAll-Annotation) and [@PermitAll](PermitAll-Annotation).
 
 ## Role Based Authorization
 

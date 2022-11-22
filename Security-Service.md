@@ -43,7 +43,7 @@ public class AdminService {
 ```
 
 ## Application Security
-For both [role based security](#role-based-authorization) and [authentication only](#authentication-only) security models, users management is provided by container, see [Security Provider](#security-provider). 
+For both [role based security](#role-based-authorization) and [authentication only](#authentication-only) security models, user rights management is provided by container, see [Security Provider](#security-provider). 
 
 It may be the case when container implementation does not cover application needs, in which case application can integrate its own users management solution. In this case application provides API for user login and logout and uses `com.jslib.container.spi.ISecurityContext` interface - provided by container SPI, to authenticate the user.
 

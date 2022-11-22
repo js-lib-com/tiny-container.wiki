@@ -93,6 +93,8 @@ public class Service {
 A nonce user has access only one time and for a short period of time. After nonce user authenticated container takes care to invalidate the session on nonce expiration; nonce expiration time is provided at nonce creation, in seconds.
 
 ```java
+import com.jslib.container.security.NonceUser;
+
 @Remote
 public class Service {
 	@PermitAll

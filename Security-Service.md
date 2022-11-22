@@ -14,13 +14,6 @@ public class AdminService {
 
 Security service uses the core concepts of authentication and authorization.
 
-## Default Security
-Event if present on runtime dependencies, security service is enabled only if, at application level, there is at least one security related annotation.
-
-If security service is not enabled all managed classes annotated with `@Remote` annotation are, by default, accessible from remote clients.
-
-If security service is enabled a managed class annotated with `@Remote` annotation is, by default, private... CHECK IT!
-
 ## Role Based Authorization
 
 ## Authentication Only
@@ -51,6 +44,13 @@ public class Service {
 	public void publicMethod() { }
 }
 ```
+
+## Default Security
+Event if present on runtime dependencies, security service is enabled only if, at application level, there is at least one security related annotation.
+
+If security service is not enabled all managed classes annotated with `@Remote` annotation are, by default, accessible from remote clients.
+
+If security service is enabled a managed class annotated with `@Remote` annotation is, by default, private... CHECK IT!
 
 ## Security Provider
 When using container security service users and roles are not managed by application but by container security provider. The exact way user management happens is not in scope, but here is an example of Tomcat users file.

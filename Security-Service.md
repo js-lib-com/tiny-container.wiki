@@ -4,8 +4,6 @@ This service leverages runtime container based security; security service implem
 
 For a managed method to be executed from remote clients it should be marked with [@Remote](Remote-Annotation) - such a method is named _web method_.
 
-Security service uses the core concepts of authentication and authorization.
-
 ## Role Based Authorization
 
 

@@ -44,6 +44,38 @@ public class Service {
 }
 ```
 
+## Application Security
+Both both [role based security](#role-based-authorization) and [authentication only](#authentication-only) security models are container provided security. Anyway, application can decide to implement its own security model, if container security model does not cover its needs.
+
+```java
+@Remote
+public class Service {
+	private final ISecurityContext security;
+
+	@Inject
+	public Service(ISecurityContext security) {
+		this.security = security;
+	}
+
+	@PermitAll
+	public Principal login(Login login) {
+		Principal = getPrincipal(login);
+		if(principal != null) {
+			security.authenticate(principal);
+		}
+		return principal;
+	}
+
+	public void logout() {
+		security.logout();
+	}
+
+	@Remote
+	public void publicMethod() { }
+}
+```
+
+
 ## Default Security
 Event if present on runtime dependencies, security service is enabled only if, at application level, there is at least one security related annotation.
 

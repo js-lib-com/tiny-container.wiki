@@ -132,13 +132,6 @@ public class Service {
 
 Guest user is requested to enter coupon code; application checks coupon validity then creates a `nonce` principal and authenticate it. Security context takes care to auto-logout `nonce` principal if inactivity time expires - in our example, one minute.
 
-## Default Security
-Event if present on runtime dependencies, security service is enabled only if, at application level, there is at least one security related annotation.
-
-If security service is not enabled all managed classes annotated with `@Remote` annotation are, by default, accessible from remote clients.
-
-If security service is enabled a managed class annotated with `@Remote` annotation is, by default, private... CHECK IT!
-
 ## Security Provider
 When using container security service users and roles are not managed by application but by container security provider - this security service implementation is actually a thin wrapper on security provider.
 
@@ -154,7 +147,9 @@ The exact way user management happens is not in scope, but here is an example of
 Defined users can be used with both [role based security](#role-based-authorization) and [authentication only](#authentication-only) security models.
 
 ## Warning
-If, at application level, there is no annotation related to security, security service is not enabled - even if present on runtime dependencies, and all web methods are publicly accessible.
+If, at application level, there is no annotation related to security, security service is not enabled - even if present on runtime dependencies, and __all web methods are publicly accessible__.
+
+On the other hand, if there are security related annotations on application but developer fails to provide security service on runtime, security annotations are silently ignored and __all web methods are publicly accessible__.
 
 Also, both [application security](#application-security) and [nonce user](#nonce-user) are Tiny Container custom solutions that should be avoided if application code portability matters.
 
@@ -167,3 +162,4 @@ Also, both [application security](#application-security) and [nonce user](#nonce
 - [PermitAll Annotation](PermitAll-Annotation)
 
 ---
+Last updated 2/16/2022.

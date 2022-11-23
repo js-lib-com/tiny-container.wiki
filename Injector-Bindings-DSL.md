@@ -151,7 +151,7 @@ bind(IWikipediaAPI.class).on("https://api.kids-cademy.com/wikipedia").in(Applica
 ## provider
 Bind a custom provider instance in charge with instance creation. Binding builder knows to create build-in providers using binging expression attributes. 
 
-If built-in providers does not cover the needs one can create custom provider by extending `jakarta.inject.Provider<T>`. Anyway, the usual way is to use lambda expression.
+If built-in providers does not cover the needs one can create custom provider class by implementing `jakarta.inject.Provider<T>` interface. Anyway, the usual way is to use lambda expression.
 
 ```java
 bind(Locale.class).provider(() -> Locale.forLanguageTag("ro-RO"));

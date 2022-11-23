@@ -32,13 +32,32 @@ public class Service {
 ```
 
 ## Role Based Authorization
+For fine access control users are grouped by security roles and developer should define allowed roles for individual web methods. Security roles are defined by user rights management tools provided by container.
 
+For that, uses [@RolesAllowed](Roles-Allowed-Annotation) annotation. This annotation accepts a list of one or more security roles and can be applied to managed class or individual method; if applied to both, method takes precedence. 
 
 ```java
 @Remote
 public class AdminService {
 	@RolesAllowed("admin")
-	public void process() { }
+	public void adminMethod() { }
+
+	public void privateMethod() {}
+}
+```
+
+If `@RolesAllowed` annotation is applied to individual methods, all not annotated methods are not accessible from remote clients, even if have Java access modifier `public` - see `privateMethod` from above sample code.
+
+All security related annotation can be combined. For example, we can mark managed class with `@PermitAll` to grant public access to all class methods and restrict only individual methods to specific security roles with `@RolesAllowed`.
+
+```java
+@Remote
+@PermitAll
+public class AdminService {
+	@RolesAllowed("admin")
+	public void adminMethod() { }
+
+	public void guestMethod() {}
 }
 ```
 

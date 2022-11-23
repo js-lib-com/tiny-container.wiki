@@ -130,8 +130,7 @@ public class Service {
 }
 ```
 
-Guest user is requested to enter coupon code; application checks coupon validity then creates a `nonce` principal and authenticate it. Security context takes care to auto-logout
-`nonce` principal after a short inactivity interval.
+Guest user is requested to enter coupon code; application checks coupon validity then creates a `nonce` principal and authenticate it. Security context takes care to auto-logout `nonce` principal after a expiration time - in our example, one minute.
 
 ## Default Security
 Event if present on runtime dependencies, security service is enabled only if, at application level, there is at least one security related annotation.

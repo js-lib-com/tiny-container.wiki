@@ -34,7 +34,7 @@ public class Service {
 ## Role Based Authorization
 For fine access control users are grouped by security roles and developer should define allowed roles for individual web methods. Security roles are defined by user rights management tools provided by container.
 
-For that, uses [@RolesAllowed](Roles-Allowed-Annotation) annotation. This annotation accepts a list of one or more security roles and can be applied to managed class or individual method; if applied to both, method takes precedence. 
+To declare allowed security roles uses [@RolesAllowed](Roles-Allowed-Annotation) annotation. This annotation accepts a list of one or more security roles and can be applied to managed class or individual method; if applied to both, method takes precedence. 
 
 ```java
 @Remote

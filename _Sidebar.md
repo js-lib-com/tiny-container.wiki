@@ -4,7 +4,7 @@
   - [Glossary](Glossary)
 
 - [User's Guide](User-Guide)
-  - [Dependency Injection](Container-Injector)
+  - [Container Injector](Container-Injector)
   - [Container Services](Container-Services)
   - [Web Services](Web-Services)
   - [Embedded Container](Embedded-Container)

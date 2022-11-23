@@ -111,7 +111,7 @@ public class User implements RolesPrincipal {
 ```
 
 ## Nonce User
-A nonce user has access only one time and for a short period of time. After nonce user authentication container takes care to invalidate the session on nonce expiration; nonce expiration time is provided at nonce creation, in seconds.
+A nonce user has access only one time and for a short period of time. After nonce user authentication container takes care to invalidate the session on nonce expiration. Nonce expiration is the maximum inactivity interval and should be provided at nonce creation, in seconds.
 
 An example use case would be granting guest access to private resources based on a coupon or credit points of some sort.
 

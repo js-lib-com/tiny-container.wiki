@@ -64,3 +64,34 @@ On runtime depends on `ejb` module that should be included.
 	<scope>provided</scope>
 </dependency>
 ```
+
+## Deployment
+On runtime were client application is deployed, `@EJB` annotation required an environment variable that declares remote service implementation URL. This environment variable is similar to a [JNDI simple environment entry](Resource-Injection-Service#simple-environment-entry) and has the name `${interface-qualified-name}.url`, for example `com.server.IHumanResources.url`. 
+
+`@EJB` environment value should be the URL of the server application where remote service implementation is running. If remote application is not on server root, its context should be included. Here is an example from Tomcat context descriptor.
+
+```xml
+<Context>
+	<Environment name="com.server.IHumanResources.url" type="java.lang.String" value="https://com.server/" />
+</Context>
+```
+
+```properties
+com.jslib.demo.IService=1
+
+ejb.1.selector=com.jslib.container.loadbalancer.RoundRobinSelector
+ejb.1.timeout.connection=4000
+ejb.1.timeout.response=10000
+
+ejb.1.nodes=a,b,c
+
+ejb.1.node.a.url=https://10.138.44.31:2345/api/
+ejb.1.node.a.ssl.fail=ignore
+ejb.1.node.a.username=
+ejb.1.node.a.password=
+ejb.1.node.a.priority=0
+ejb.1.node.a.maxload=0.1
+
+ejb.1.node.b.url=http://10.138.44.32/
+ejb.1.node.c.url=http://10.138.44.33/
+```

@@ -76,6 +76,7 @@ On runtime were client application is deployed, `@EJB` annotation required an en
 </Context>
 ```
 
+- ejb.properties
 ```properties
 com.jslib.demo.IService=1
 

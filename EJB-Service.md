@@ -82,7 +82,7 @@ The same configuration using `ejb.properties` file.
 ```properties
 com.server.IHumanResources=1
 ejb.1.nodes=a
-ejb.1.node.a.url=https://10.138.44.31:2345/api/
+ejb.1.node.a.url=https://com.server/
 ```
 
 An EJB service with load balancer.

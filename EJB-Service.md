@@ -76,9 +76,20 @@ On runtime were client application is deployed, `@EJB` annotation required an en
 </Context>
 ```
 
+The same configuration using `ejb.properties` file.
+
 - ejb.properties
 ```properties
-com.jslib.demo.IService=1
+com.server.IHumanResources=1
+ejb.1.nodes=a
+ejb.1.node.a.url=https://10.138.44.31:2345/api/
+```
+
+An EJB service with load balancer.
+
+- ejb.properties
+```properties
+com.server.IHumanResources=1
 
 ejb.1.selector=com.jslib.container.loadbalancer.RoundRobinSelector
 ejb.1.timeout.connection=4000
@@ -96,3 +107,4 @@ ejb.1.node.a.maxload=0.1
 ejb.1.node.b.url=http://10.138.44.32/
 ejb.1.node.c.url=http://10.138.44.33/
 ```
+

@@ -91,7 +91,7 @@ An EJB service with load balancer.
 ```properties
 com.server.IHumanResources=1
 
-ejb.1.selector=com.jslib.container.loadbalancer.RoundRobinSelector
+ejb.1.selector=com.jslib.container.loadbalancer.RandomNodeSelector
 ejb.1.timeout.connection=4000
 ejb.1.timeout.response=10000
 

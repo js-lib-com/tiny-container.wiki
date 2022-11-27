@@ -98,10 +98,8 @@ ejb.1.timeout.response=10000
 ejb.1.nodes=a,b,c
 
 ejb.1.node.a.url=https://10.138.44.31:2345/api/
-ejb.1.node.a.ssl.fail=ignore
-ejb.1.node.a.username=
-ejb.1.node.a.password=
-ejb.1.node.a.priority=0
+ejb.1.node.a.ignore.ssl.fail=true
+ejb.1.node.a.priority=100
 ejb.1.node.a.maxload=0.1
 
 ejb.1.node.b.url=http://10.138.44.32/

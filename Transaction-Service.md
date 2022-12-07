@@ -48,7 +48,11 @@ JPA - Jakarta Persistence API is the normative specification for persistence ser
 JPA requires that persistence unit to be declared into `MTA-INF/persistence.xml` file. Note that persistence unit name matches above transactional schema - that is, both are `customer`. Also, transaction type is always `RESOURCE_LOCAL`. 
 
 ```xml
-<persistence>
+<persistence 
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+	xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/persistence http://xmlns.jcp.org/xml/ns/persistence/persistence_2_2.xsd" 
+	version="2.2" 
+	xmlns="http://java.sun.com/xml/ns/persistence">
 	<persistence-unit name="customer" transaction-type="RESOURCE_LOCAL">
 		<non-jta-data-source>java:comp/env/jdbc/customer</non-jta-data-source>
 		<shared-cache-mode>NONE</shared-cache-mode>

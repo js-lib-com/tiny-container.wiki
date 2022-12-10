@@ -144,7 +144,7 @@ Business exception instance is sent back to client code with HTTP status code 40
 For Java applications that does not benefit from j(s)-lib Server library one can write an HTTP-RMI client using raw HTTP connection class supplied by JRE. A simplified sample code is listed below. Note that implementation should take care of parameters proper types and order and that parameters list are always an array, even if with a single item. Also it should handle returned value, including exceptions.
 
 ```java
-URL request = new URL("http://services.bbnet.ro/js/bbnet/services/WeatherService/getCurrentWeather.rmi");
+URL request = new URL("http://server.com/app/services/WeatherService/getCurrentWeather.rmi");
 HttpURLConnection connection = (HttpURLConnection) request.openConnection();
 connection.setRequestProperty("Content-Type", "application/json;charset=UTF-8");
 
@@ -165,8 +165,8 @@ case 404:
 	// handle resource not found
 	break;
 case 500:
-	RemoteException remoteException = JSON.parse(connection.getErrorStream(), RemoteException.class);
-	throw Classes.newInstance(remoteException.getCause(), remoteException.getMessage());
+	RemoteExceptionContext context = JSON.parse(connection.getErrorStream(), RemoteExceptionContext.class);
+	throw Classes.newInstance(context.getExceptionClass(), context.getExceptionMessage());
 	break;
 default:
 }

@@ -96,7 +96,18 @@ buildManager.synchronize(productionDir, dirtyFiles);
 For such cases HTTP-RMI supports synchronous mode, auto-magically enabled when remote method does return value and callback is not supplied on remote invocation. There is no way to enable synchronous mode for a void remote method; workaround is to change remote method signature to return a boolean always true. Caller should be aware that synchronous mode blocks caller execution thread till remote method execution completes.
 
 ## Exception Handling
-HTTP-RMI is inherently complex and bad things can happen on caller machine, networking or remote machine. Local failing conditions are somewhat under caller control and is free to handle local generated exception as may consider. Networking problems rise `java.io.IOException`. Server side exception are propagated to client using `js.rmi.RemoteException`. Processing rule is simple: if remote service interface declare an exception this client implementation will propagate it to the caller. Otherwise throws unchecked `js.rmi.RmiException`.
+HTTP-RMI is inherently complex and bad things can happen on caller machine, networking or remote machine. Local failing conditions are somewhat under caller control and is free to handle local generated exception as may consider. Networking problems rise `java.io.IOException`. Server side exception are propagated to client using `com.jslib.rmi.RemoteExceptionContext` data class. 
+
+```
+class RemoteExceptionContext {
+	String exceptionClass;
+	String exceptionMessage;
+	String causeClass;
+	String causeMessage;
+}
+```
+
+Processing rule is simple: if exception class is in remote service interface signature, this client implementation will propagate it to the caller. Otherwise throws unchecked `com.jslib.rmi.RmiException`.
 
 ```java
 try {

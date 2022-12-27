@@ -123,7 +123,7 @@ public class Main {
 ```
 
 ## Project Integration
-SSE service is provided by `tiny-rest` module and need to be included into project runtime dependencies. Compile dependencies are provided by standard Jakarta EE API.
+For server side, SSE service is provided by `tiny-rest` module and need to be included into project runtime dependencies. Compile dependencies are provided by standard Jakarta EE API.
 
 ```xml
 <dependency>
@@ -131,6 +131,31 @@ SSE service is provided by `tiny-rest` module and need to be included into proje
 	<artifactId>tiny-rest</artifactId>
 	<version>1.3.2</version>
 	<scope>runtime</scope>
+</dependency>
+```
+
+JAX-RS SSE client is implemented by [Eclipse Jersey](https://eclipse-ee4j.github.io/jersey/) reference implementation. For client side need to include next dependencies.
+
+```xml
+<dependency>
+	<groupId>org.glassfish.jersey.core</groupId>
+	<artifactId>jersey-client</artifactId>
+	<version>3.0.4</version>
+</dependency>
+<dependency>
+	<groupId>org.glassfish.jersey.inject</groupId>
+	<artifactId>jersey-hk2</artifactId>
+	<version>3.0.4</version>
+</dependency>
+<dependency>
+	<groupId>org.glassfish.jersey.media</groupId>
+	<artifactId>jersey-media-sse</artifactId>
+	<version>3.0.4</version>
+</dependency>
+<dependency>
+	<groupId>org.glassfish.jersey.media</groupId>
+	<artifactId>jersey-media-json-jackson</artifactId>
+	<version>3.0.3</version>
 </dependency>
 ```
 

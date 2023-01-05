@@ -21,6 +21,7 @@ Almost all annotations are provided by Jakarta EE. There are couple of extension
 | [@Immutable](Immutable-Annotation) | Mark transational class or method as immutable, aka read-only. |
 | [@Inject](Inject-Annotation) | Identifies injection point on constructors, methods, and fields - static or instance members. |
 | [@Intercepted](Intercepted-Annotation) | Define interceptor class on managed methods. |
+| [@Interceptors](Interceptors-Annotation) | Declares an ordered list of interceptors for a target class or method. |
 | [@ManagedBean](ManagedBean-Annotation) | Current implementation uses @ManagedBean annotation only to enable [managed proxy](Managed-Proxy). |
 | [@MatrixParam](MatrixParam-Annotation) | Bind a resource method parameter to an HTTP request matrix parameter. |
 | [@Mutable](Mutable-Annotation) | Force mutable transaction on particular method inside an immutable managed class. |

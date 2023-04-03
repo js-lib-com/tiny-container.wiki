@@ -181,6 +181,8 @@ Deployment descriptor for REST SSE Service is identical with [REST Service](REST
 </web-app>
 ```
 
+Please note that if there are any filters mapped to your asynchronous request then each of them also needs `<async-supported>true</async-supported>`.
+
 ## Known Limitations
 1. Constructor `@Context` injection is not supported. So next piece of code will end in exception since `sse` argument is not injected and remains null.
 

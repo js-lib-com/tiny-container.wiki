@@ -1,5 +1,3 @@
-Container's injector has a set of bindings that map instance key to its provider. Instance key is a qualified type - a qualified type is an Java type, lets named it `I`, with an optional `jakarta.inject.Qualifier` annotation, used to identify the instance to create. `jakarta.inject.Provider<T>` is the factory that creates that instance of type `T`, that should be assignable to `I`.
-
 The injector within the container has a collection of bindings that associate an instance key with its respective provider. The instance key is a qualified type in Java, denoted by type I along with an optional `jakarta.inject.Qualifier` annotation. This key serves to uniquely identify the instance that is to be generated. The `jakarta.inject.Provider<T>` serves as a factory responsible for creating the instance of type T, which must be assignable to I.
 
 Be it a person interface and an specialized class, developer. 

@@ -2,7 +2,7 @@ Dependency injection is a mandatory service that Tiny Container provides, beside
 
 Tiny Container does not provide dependency injection by itself; instead it relies on external injector, that must implement `jakarta.inject` API. 
 
-When dealing with dependency injection there are two concerns:
+When dealing with dependency injection there are two major concerns:
 - bindings declaration linking a qualified type to an instance provider,
 - instance creation with dependency injection and optional life span control.
  

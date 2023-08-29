@@ -73,7 +73,7 @@ public class Service {
 ## Bindings Configuration
 There are two options for injector bindings declaration: declarative via XML descriptor and imperative using module classes, but both uses exact the same attributes set. See [Injector Bindings DSL](Injector-Bindings-DSL) for attributes description.
 
-Since it does not add non-standard dependencies XML descriptor file is the preferred way. Tiny Container searches for a hard coded file `/app.xml` in application resources root. On web applications it must be deployed on `WEB-INF/app.xml`. A binding XML element - direct child to root element, is used to declare an injector binding. All XML attributes are mapped one-to-one to bindings DSL attributes.
+Since it does not add non-standard dependencies, XML descriptor file is the preferred way. Tiny Container searches for a hard coded file `/app.xml` in application resources root. On web applications it must be deployed on `WEB-INF/app.xml`. A binding XML element - direct child to root element, is used to declare an injector binding. All XML attributes are mapped one-to-one to bindings DSL attributes.
 
 ```xml
 <app package="com.bussines">

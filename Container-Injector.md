@@ -1,4 +1,4 @@
-Dependency injection is the only mandatory service that Tiny Container provides, plus two injection related built-in services for managed instance [life cycle](Life-Cycle-Service) and [eager startup](Startup-Service).
+Dependency injection is a mandatory service that Tiny Container provides, besides two injection related built-in services for managed instance [life cycle](Life-Cycle-Service) and [eager startup](Startup-Service).
 
 Tiny Container does not provide dependency injection by itself; instead it relies on external injector, that must implement `jakarta.inject` API. 
 
